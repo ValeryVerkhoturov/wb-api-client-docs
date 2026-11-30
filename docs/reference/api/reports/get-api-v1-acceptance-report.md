@@ -121,7 +121,7 @@ import (
 	"context"
 	"fmt"
 
-	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v4/reports"
+	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v5/reports"
 )
 
 cfg := wbreports.NewConfiguration()

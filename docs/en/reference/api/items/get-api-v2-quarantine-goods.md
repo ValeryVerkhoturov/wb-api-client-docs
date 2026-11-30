@@ -143,7 +143,7 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v4/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v5/items"
 )
 
 cfg := wbitems.NewConfiguration()
