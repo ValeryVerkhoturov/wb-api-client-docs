@@ -9,7 +9,17 @@ Module `reports` has 22 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/reports) · [All modules](/en/reference/api/)
 
-Reports on items, retentions, and paid storage
+Using methods from this section, you can get:
+
+- [main reports](https://dev.wildberries.ru/openapi/reports#tag/mainReports)
+- [warehouses inventory](https://dev.wildberries.ru/openapi/reports#tag/warehousesInventoryReport) reports
+- [items with mandatory labeling](https://dev.wildberries.ru/openapi/reports#tag/reportOnItemsWithMandatoryLabeling) reports
+- [retentions](https://dev.wildberries.ru/openapi/reports#tag/retentionReports) reports
+- [acceptance expenses](https://dev.wildberries.ru/openapi/reports#tag/acceptanceExpenses) reports
+- [paid storage](https://dev.wildberries.ru/openapi/reports#tag/paidStorage) reports
+- [share of brand in sales](https://dev.wildberries.ru/openapi/reports#tag/shareOfBrandInSales) reports
+- [blocked items](https://dev.wildberries.ru/openapi/reports#tag/blockedItems) reports
+- [returns and item movement](https://dev.wildberries.ru/openapi/reports#tag/returnsAndItemMovementReport) reports
 
 ## Main Reports
 

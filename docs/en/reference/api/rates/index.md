@@ -9,7 +9,12 @@ Module `rates` has 5 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/rates) · [All modules](/en/reference/api/)
 
-Management of rates and fees.
+Using the methods in this section, you can get:
+
+- [fees](https://dev.wildberries.ru/openapi/rates#tag/fees)
+- [supply rates](https://dev.wildberries.ru/openapi/rates#tag/supplyRates)
+- [stock rates](https://dev.wildberries.ru/openapi/rates#tag/stockRates)
+- [return cost to seller rates](https://dev.wildberries.ru/openapi/rates#tag/returnCostToSeller)
 
 ## Fees
 

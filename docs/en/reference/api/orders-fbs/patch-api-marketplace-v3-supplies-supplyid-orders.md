@@ -18,7 +18,7 @@ It can also move the assembly orders:
 - from a closed to an active supply, if the assembly order requires [redispatch](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/getV3SuppliesOrdersReshipment).
 
 You can add any assembly orders that arrived at the same warehouse to an empty supply.
-The supply acquires the attributes of the first assembly order added to it from the [fields](https://dev.wildberries.ru/en/docs/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId):
+The supply acquires the attributes of the first assembly order added to it from the [fields](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId):
 
 - `crossBorderType` — crossborder or non-crossborder
 - `cargoType` — dimensional type
@@ -143,7 +143,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v5/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

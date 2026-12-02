@@ -9,7 +9,7 @@ description: "The method allows to get the number of questions for requested per
 GET /api/v1/questions/count
 ```
 
-**Base URL:** `https://feedbacks-api.wildberries.ru` · **Module:** [`communications`](/en/reference/api/communications/) · **Section:** Questions · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/communications#tag/questions/operation/getV1QuestionsCount)
+**Base URL:** `https://feedbacks-api.wildberries.ru` · **Module:** [`communications`](/en/reference/api/communications/) · **Section:** Questions · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/customer-communication#tag/questions/operation/getV1QuestionsCount)
 
 The method allows to get the number of questions for requested period
 
@@ -131,7 +131,7 @@ import (
 	"context"
 	"fmt"
 
-	wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v5/communications"
+	wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v6/communications"
 )
 
 cfg := wbcommunications.NewConfiguration()

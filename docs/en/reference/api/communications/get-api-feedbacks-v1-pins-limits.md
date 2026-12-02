@@ -9,7 +9,7 @@ description: "The method returns the pinned feedback limits for a rate and subsc
 GET /api/feedbacks/v1/pins/limits
 ```
 
-**Base URL:** `https://feedbacks-api.wildberries.ru` · **Module:** [`communications`](/en/reference/api/communications/) · **Section:** Pinned Feedbacks · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/communications#tag/pinnedFeedbacks/operation/getV1PinsLimits)
+**Base URL:** `https://feedbacks-api.wildberries.ru` · **Module:** [`communications`](/en/reference/api/communications/) · **Section:** Pinned Feedbacks · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/customer-communication#tag/pinnedFeedbacks/operation/getV1PinsLimits)
 
 The method returns the pinned feedback limits for a rate and subscription.
 
@@ -122,7 +122,7 @@ import (
 	"context"
 	"fmt"
 
-	wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v5/communications"
+	wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v6/communications"
 )
 
 cfg := wbcommunications.NewConfiguration()

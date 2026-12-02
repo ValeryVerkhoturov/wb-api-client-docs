@@ -9,7 +9,7 @@ description: "The method allows you to get a feedback by its ID"
 GET /api/v1/feedback
 ```
 
-**Base URL:** `https://feedbacks-api.wildberries.ru` · **Module:** [`communications`](/en/reference/api/communications/) · **Section:** Feedbacks · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/communications#tag/feedbacks/operation/getV1Feedback)
+**Base URL:** `https://feedbacks-api.wildberries.ru` · **Module:** [`communications`](/en/reference/api/communications/) · **Section:** Feedbacks · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/customer-communication#tag/feedbacks/operation/getV1Feedback)
 
 The method allows you to get a feedback by its ID
 
@@ -176,7 +176,7 @@ import (
 	"context"
 	"fmt"
 
-	wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v5/communications"
+	wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v6/communications"
 )
 
 cfg := wbcommunications.NewConfiguration()

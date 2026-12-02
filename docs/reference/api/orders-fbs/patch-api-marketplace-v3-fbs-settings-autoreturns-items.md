@@ -129,7 +129,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v5/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

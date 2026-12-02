@@ -15,7 +15,7 @@ The method lists items by merging it with existing individual listings and group
 
 The dimensions of the items can only be specified in `centimeters`, and the weight of packed items must be specified in `kilograms`.
 If this method response is Success (`200`) but listing was not updated, check errors using [failed listings with errors](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.
-Items are listed asynchronously. The process of synchronizing a new listing with services may take up to 30 minutes. During this time, you can't add inventory to warehouses and set prices. In the sandbox, the product card is created immediately, without waiting.
+Items are listed asynchronously. The process of synchronizing a new listing with services may take up to 30 minutes. During this time, you can't add inventory to warehouses and set prices. In the sandbox, the listing is created immediately, without waiting.
 
 To add documents to the listing, pass the document data in the `documents` request object.
 To confirm that no documents are required for the item, pass `true` in the `excludeDocuments` parameter.
@@ -193,7 +193,7 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v5/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v6/items"
 )
 
 cfg := wbitems.NewConfiguration()

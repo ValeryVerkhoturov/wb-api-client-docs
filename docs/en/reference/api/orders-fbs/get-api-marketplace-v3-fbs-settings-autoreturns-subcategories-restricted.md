@@ -22,10 +22,10 @@ The method returns the list of subcategory IDs those items cannot be stored in t
 
 ## Parameters
 
-| Name    | In    | Type             | Req. | Description                                                                                                                                                                                                                |
-| ------- | ----- | ---------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `next`  | query | `integer<int64>` | yes  | Pagination parameter. Sets the value from which to retrieve the next batch. It should start at 0 to get the full list of data. For the subsequent requests, you must take the value from the `next` field in the response. |
-| `limit` | query | `integer<int32>` | yes  | Number of subcategories in the response                                                                                                                                                                                    |
+| Name    | In    | Type             | Req. | Description                                                                                                                                                                                                           |
+| ------- | ----- | ---------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `next`  | query | `integer<int64>` | yes  | Pagination parameter. Sets the value from which to get the next batch. It should start at 0 to get the full list of data. For the subsequent requests, you must take the value from the `next` field in the response. |
+| `limit` | query | `integer<int32>` | yes  | Number of subcategories in the response                                                                                                                                                                               |
 
 ## Responses
 
@@ -123,7 +123,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v5/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

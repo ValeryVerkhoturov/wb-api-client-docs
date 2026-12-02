@@ -11,12 +11,12 @@ description: "Операций модуля `rates` — 5."
 
 Узнать больше о тарифах можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/material/fees-site-section)
 
-В разделе описаны методы получения:
+С помощью методов этого раздела вы можете получить:
 
-1. [Комиссий](https://dev.wildberries.ru/openapi/rates#tag/fees)
-2. [Тарифов на поставку](https://dev.wildberries.ru/openapi/rates#tag/supplyRates)
-3. [Тарифов на остаток](https://dev.wildberries.ru/openapi/rates#tag/stockRates)
-4. [Тарифов на возврат товаров продавцу](https://dev.wildberries.ru/openapi/rates#tag/returnCostToSeller)
+- [комиссии](https://dev.wildberries.ru/openapi/rates#tag/fees)
+- [тарифы на поставку](https://dev.wildberries.ru/openapi/rates#tag/supplyRates)
+- [тарифы на остаток](https://dev.wildberries.ru/openapi/rates#tag/stockRates)
+- [тарифы на возврат товаров продавцу](https://dev.wildberries.ru/openapi/rates#tag/returnCostToSeller)
 
 ## Комиссии
 

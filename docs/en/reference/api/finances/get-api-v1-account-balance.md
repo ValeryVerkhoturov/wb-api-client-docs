@@ -1,6 +1,6 @@
 ---
 title: "Get Seller Balance"
-description: "Balance widget data on the main page of the sellers portal."
+description: "The method returns balance widget data on the main page of the sellers portal."
 ---
 
 # Get Seller Balance
@@ -11,7 +11,7 @@ GET /api/v1/account/balance
 
 **Base URL:** `https://finance-api.wildberries.ru` · **Module:** [`finances`](/en/reference/api/finances/) · **Section:** Balance · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/documents-and-accounting#tag/balance/operation/getV1AccountBalance)
 
-Balance widget data on [the main page](https://seller.wildberries.ru) of the sellers portal.
+The method returns balance widget data on the [main page](https://seller.wildberries.ru) of the sellers portal.
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
 
@@ -112,7 +112,7 @@ import (
 	"context"
 	"fmt"
 
-	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v5/finances"
+	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v6/finances"
 )
 
 cfg := wbfinances.NewConfiguration()

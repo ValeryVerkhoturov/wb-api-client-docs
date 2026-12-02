@@ -9,7 +9,7 @@ description: "Sends an answer to the buyers application for item return."
 PATCH /api/v1/claim
 ```
 
-**Base URL:** `https://returns-api.wildberries.ru` · **Module:** [`communications`](/en/reference/api/communications/) · **Section:** Buyers Returns · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/communications#tag/buyersReturns/operation/patchV1Claim)
+**Base URL:** `https://returns-api.wildberries.ru` · **Module:** [`communications`](/en/reference/api/communications/) · **Section:** Buyers Returns · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/customer-communication#tag/buyersReturns/operation/patchV1Claim)
 
 Sends an answer to the buyers application for item return.
 
@@ -113,7 +113,7 @@ import (
 	"context"
 	"fmt"
 
-	wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v5/communications"
+	wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v6/communications"
 )
 
 cfg := wbcommunications.NewConfiguration()

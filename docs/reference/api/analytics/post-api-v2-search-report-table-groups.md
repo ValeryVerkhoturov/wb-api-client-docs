@@ -209,7 +209,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v5/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v6/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

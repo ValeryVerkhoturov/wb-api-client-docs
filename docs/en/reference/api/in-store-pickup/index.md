@@ -9,9 +9,11 @@ Module `in-store-pickup` has 18 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/in-store-pickup) · [All modules](/en/reference/api/)
 
-Management of [assembly orders](https://dev.wildberries.ru/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) and [order label identifiers](https://dev.wildberries.ru/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers) for the In-Store Pickup scheme.
+Using In-Store Pickup methods, you can:
 
-You can test the In-Store Pickup methods in the [sandbox](https://dev.wildberries.ru/en/sandbox). Also you can use [special methods](https://dev.wildberries.ru/en/docs/openapi-other/sandbox-environment#tag/marketplaceInStorePickup) in the sandbox for emulating user actions
+- manage [assembly orders](https://dev.wildberries.ru/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders)
+- add, edit, and delete [label identifiers](https://dev.wildberries.ru/openapi/in-store-pickup#tag/inStorePickupLabelIdentifiers)
+  You can test the In-Store Pickup methods in the [sandbox](https://dev.wildberries.ru/en/sandbox). Also you can use [special methods](https://dev.wildberries.ru/en/docs/openapi-other/sandbox-environment#tag/marketplaceInStorePickup) in the sandbox for emulating user actions
 
 ## In-Store Pickup Assembly Orders
 

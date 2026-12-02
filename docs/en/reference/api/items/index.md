@@ -9,7 +9,7 @@ Module `items` has 55 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/item-management) · [All modules](/en/reference/api/)
 
-Use the methods in this section to:
+Using the methods from this section, you can:
 
 - [list items](https://dev.wildberries.ru/openapi/item-management#tag/listingItems) and [edit listings](https://dev.wildberries.ru/openapi/item-management#tag/listings)
 - get [item categories, subcategories, characteristics, and brands](https://dev.wildberries.ru/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics)

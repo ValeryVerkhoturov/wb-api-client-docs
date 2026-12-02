@@ -50,7 +50,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 `application/json` — schema `object`, optional
 
-- `orders` `integer<int64>[]` — List of assembly order IDs
+- `orders` `integer<int64>[]` (required) — List of assembly order IDs
 
 ## Responses
 
@@ -154,7 +154,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v5/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

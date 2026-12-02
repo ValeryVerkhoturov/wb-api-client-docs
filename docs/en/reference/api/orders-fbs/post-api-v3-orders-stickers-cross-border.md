@@ -35,7 +35,7 @@ Method limitations:
 
 ## Request body
 
-`application/json` — schema `object`, optional
+`application/json` — schema `object`, required
 
 - `orders` `integer<int64>[]` — List of assembly order IDs
 
@@ -136,14 +136,14 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v5/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
 client := wbordersfbs.NewAPIClient(cfg)
 
-result, _, err := client.OrdersFbsAPI.PostV3OrdersStickersCrossBorder(context.Background()).Execute()
+result, _, err := client.OrdersFbsAPI.PostV3OrdersStickersCrossBorder(context.Background()).PostV3OrdersStickersCrossBorderRequest(postV3OrdersStickersCrossBorderRequest).Execute()
 if err != nil {
     panic(err)
 }
@@ -172,7 +172,7 @@ $config = (new Configuration())
     ->setAccessTokenSecret(new SecretString('<your WB JWT>'));
 $api = new OrdersFbsApi(new Client(), $config);
 
-print_r($api->postV3OrdersStickersCrossBorder());
+print_r($api->postV3OrdersStickersCrossBorder($post_v3_orders_stickers_cross_border_request));
 ```
 
 ```bsl [OneScript]
@@ -193,7 +193,7 @@ var config = new Configuration();
 config.AccessTokenSecret = new SecretString("<your WB JWT>");
 var api = new OrdersFbsApi(config);
 
-Console.WriteLine(api.PostV3OrdersStickersCrossBorder());
+Console.WriteLine(api.PostV3OrdersStickersCrossBorder(postV3OrdersStickersCrossBorderRequest));
 ```
 
 ```rust [Rust]

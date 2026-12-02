@@ -9,13 +9,13 @@ Module `orders-fbs` has 43 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/orders-fbs) · [All modules](/en/reference/api/)
 
-Use the FBS Orders (Fulfillment by Seller) methods to:
+Using the FBS Orders (Fulfillment by Seller) methods, you can:
 
 - get information about [assembly orders](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders) and their statuses, cancel assembly orders, and get stickers
 - get, add, edit, and delete [label identifiers](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers) for assembly orders
 - manage [supplies](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies)
 - create, edit, and delete [passes](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsPasses) to WB warehouses
-  You can test the FBS order methods in the [sandbox](https://dev.wildberries.ru/en/sandbox). Also you can use [special methods](https://dev.wildberries.ru/en/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) in the sandbox for emulating user actions
+  You can test the FBS order methods in the [sandbox](https://dev.wildberries.ru/en/sandbox). Also you can use [special methods](https://dev.wildberries.ru/en/docs/openapi-other/sandbox-environment#tag/marketplaceFbs) in the sandbox for emulating user actions.
 
 You can learn how to use methods in business cases in the [instructions](https://dev.wildberries.ru/en/knowledge-base/articles/019d49a4-0771-7571-aea9-11d5b597f34c/fbs-orders) on working with **FBS orders**
 

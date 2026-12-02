@@ -9,7 +9,7 @@ description: "The method allows you to get the number of unanswered feedbacks fo
 GET /api/v1/feedbacks/count-unanswered
 ```
 
-**Base URL:** `https://feedbacks-api.wildberries.ru` · **Module:** [`communications`](/en/reference/api/communications/) · **Section:** Feedbacks · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/communications#tag/feedbacks/operation/getV1FeedbacksCountUnanswered)
+**Base URL:** `https://feedbacks-api.wildberries.ru` · **Module:** [`communications`](/en/reference/api/communications/) · **Section:** Feedbacks · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/customer-communication#tag/feedbacks/operation/getV1FeedbacksCountUnanswered)
 
 The method allows you to get the number of unanswered feedbacks for today, for all time.
 
@@ -116,7 +116,7 @@ import (
 	"context"
 	"fmt"
 
-	wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v5/communications"
+	wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v6/communications"
 )
 
 cfg := wbcommunications.NewConfiguration()

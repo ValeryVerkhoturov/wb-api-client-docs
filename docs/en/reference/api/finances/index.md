@@ -9,7 +9,11 @@ Module `finances` has 11 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/documents-and-accounting) · [All modules](/en/reference/api/)
 
-View seller [balance](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/balance), [financial reports](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/financialReports), and [documents](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/documents).
+Using the methods in this section, you can:
+
+- view the seller [balance](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/balance)
+- get [financial reports](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/financialReports)
+- work with the seller [documents](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/documents)
 
 ## Balance
 

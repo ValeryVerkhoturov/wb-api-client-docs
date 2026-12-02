@@ -20,7 +20,7 @@ To get data for all items, do not set the item number, set `limit=1000`, and use
 Use separate methods to get data:
 
 - for [more than one item by item number](https://dev.wildberries.ru/openapi/item-management#tag/pricesAndDiscounts/operation/postV2ListGoodsFilter)
-- for [the size of the item](https://dev.wildberries.ru/openapi/item-management#tag/pricesAndDiscounts/operation/getV2ListGoodsSizeNm)
+- for the [size of the item](https://dev.wildberries.ru/openapi/item-management#tag/pricesAndDiscounts/operation/getV2ListGoodsSizeNm)
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for all methods in the **Prices and Discounts** category:
 
@@ -144,7 +144,7 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v5/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v6/items"
 )
 
 cfg := wbitems.NewConfiguration()

@@ -1,6 +1,6 @@
 ---
 title: "Changing Placements in Campaigns with Custom Bid"
-description: "The method allows you to change placements in campaigns with custom bid and per mille payment model — cpm."
+description: "The method changes placements in campaigns with a custom bid and payment models for impressions — cpm and for clicks — cpc."
 ---
 
 # Changing Placements in Campaigns with Custom Bid
@@ -11,7 +11,7 @@ PUT /adv/v0/auction/placements
 
 **Base URL:** `https://advert-api.wildberries.ru` · **Module:** [`promotion`](/en/reference/api/promotion/) · **Section:** Campaign Management · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/campaignManagement/operation/putV0AuctionPlacements)
 
-The method allows you to change placements in campaigns with custom bid and per mille payment model — `cpm`.
+The method changes placements in campaigns with a custom bid and payment models for impressions — `cpm` and for clicks — `cpc`.
 
 For campaigns in statuses `4`, `9` and `11`.
 
@@ -121,7 +121,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v5/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v6/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

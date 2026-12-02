@@ -9,8 +9,15 @@ Module `promotion` has 44 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/promotion) · [All modules](/en/reference/api/)
 
-Promo calendar, campaign management, bid settings, financial data accounting, and settings for with standard and custom bid and media campaigns.
-Data synchronization from the database occurs every 3 minutes. Status changes occur every 1 minute. The bid change occurs every 30 seconds. The latest changes are saved within the intervals.
+Using the methods from this section, you can:
+
+- get information about [promotion](https://dev.wildberries.ru/openapi/promotion#tag/campaigns) campaigns and [media campaigns](https://dev.wildberries.ru/openapi/promotion#tag/media)
+- [create](https://dev.wildberries.ru/openapi/promotion#tag/creatingCampaigns) campaigns
+- [manage](https://dev.wildberries.ru/openapi/promotion#tag/campaignManagement) campaigns and campaign [finances](https://dev.wildberries.ru/openapi/promotion#tag/finances)
+- set up campaign [search clusters](https://dev.wildberries.ru/openapi/promotion#tag/searchClusters)
+- export [statistics](https://dev.wildberries.ru/openapi/promotion#tag/statistics) for promotion campaigns and media campaigns
+- work with the [promo calendar](https://dev.wildberries.ru/openapi/promotion#tag/promoCalendar)
+  Data is synced with the database every 3 minutes. Campaign statuses are updated once a minute, and campaign bids — once every 30 seconds.
 
 ## Campaigns
 

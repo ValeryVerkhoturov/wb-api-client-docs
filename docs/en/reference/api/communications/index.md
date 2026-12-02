@@ -7,11 +7,15 @@ description: "Module `communications` has 25 operations."
 
 Module `communications` has 25 operations.
 
-[Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/communications) · [All modules](/en/reference/api/)
+[Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/customer-communication) · [All modules](/en/reference/api/)
 
-Management of customer inquiries and feedback, chats, and returns processing
+Using the methods in this section, you can work with:
 
-You can test the customer communication methods in the [sandbox](https://dev.wildberries.ru/en/sandbox). Also you can use [special methods](https://dev.wildberries.ru/en/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) in the sandbox for managing test feedbacks and questions
+- work with buyer [questions](https://dev.wildberries.ru/openapi/customer-communication#tag/questions) and [feedbacks](https://dev.wildberries.ru/openapi/customer-communication#tag/feedbacks)
+- manage [pinned feedbacks](https://dev.wildberries.ru/openapi/customer-communication#tag/pinnedFeedbacks)
+- reply in [chats with buyers](https://dev.wildberries.ru/openapi/customer-communication#tag/buyersChat) and get information about them
+- get [buyer return applications](https://dev.wildberries.ru/openapi/customer-communication#tag/buyersReturns) and respond to them
+  You can test the customer communication methods in the [sandbox](https://dev.wildberries.ru/en/sandbox). Also you can use [special methods](https://dev.wildberries.ru/en/docs/openapi-other/sandbox-environment#tag/questionsAndFeedbacks) in the sandbox for managing test feedbacks and questions
 
 You can learn how to use methods in business cases in the [instructions](https://dev.wildberries.ru/en/knowledge-base/articles/019d49a4-0b26-7620-8d0b-e3050b7cd01d/communicating-with-customers) on working with **Customer Communication** section
 

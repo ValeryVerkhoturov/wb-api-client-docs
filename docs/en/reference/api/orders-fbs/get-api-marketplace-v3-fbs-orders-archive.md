@@ -24,12 +24,12 @@ For example, this happens if the seller did not deliver one of the orders in the
 
 ## Parameters
 
-| Name    | In    | Type             | Req. | Description                                                                                                                                                                                                                |
-| ------- | ----- | ---------------- | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `year`  | query | `integer<int64>` | yes  | Year the order was created                                                                                                                                                                                                 |
-| `month` | query | `integer<int64>` | yes  | Month the order was created                                                                                                                                                                                                |
-| `next`  | query | `integer<int64>` | yes  | Pagination parameter. Sets the value from which to retrieve the next batch. It should start at 0 to get the full list of data. For the subsequent requests, you must take the value from the `next` field in the response. |
-| `limit` | query | `integer<int32>` | yes  | Number of assembly orders in the response                                                                                                                                                                                  |
+| Name    | In    | Type             | Req. | Description                                                                                                                                                                                                           |
+| ------- | ----- | ---------------- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `year`  | query | `integer<int64>` | yes  | Year the order was created                                                                                                                                                                                            |
+| `month` | query | `integer<int64>` | yes  | Month the order was created                                                                                                                                                                                           |
+| `next`  | query | `integer<int64>` | yes  | Pagination parameter. Sets the value from which to get the next batch. It should start at 0 to get the full list of data. For the subsequent requests, you must take the value from the `next` field in the response. |
+| `limit` | query | `integer<int32>` | yes  | Number of assembly orders in the response                                                                                                                                                                             |
 
 ## Responses
 
@@ -160,7 +160,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v5/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

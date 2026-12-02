@@ -9,10 +9,10 @@ Module `dbs` has 21 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/dbs) · [All modules](/en/reference/api/)
 
-Use DBS (Delivery by Seller) methods to:
+Using DBS (Delivery by Seller) methods, you can:
 
 - manage [assembly orders](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders)
-- add, update and delete [label identifiers](https://dev.wildberries.ru/openapi/dbs#tag/dbsLabelIdentifiers)
+- add, edit, and delete [label identifiers](https://dev.wildberries.ru/openapi/dbs#tag/dbsLabelIdentifiers)
   You can test the DBS methods in the [sandbox](https://dev.wildberries.ru/en/sandbox). Also you can use [special methods](https://dev.wildberries.ru/en/docs/openapi-other/sandbox-environment#tag/marketplaceDbs) in the sandbox for emulating user actions
 
 ## DBS Assembly Orders

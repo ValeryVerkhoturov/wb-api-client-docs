@@ -51,8 +51,6 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `lastName` `string` — Client's last name
   - `middleName` `string` — Client's patronymic
   - `orderID` `integer<int64>` — Order number
-  - `phone` `string` — Phone number for contacting the client
-  - `phoneCode` `string` — Not used
 
 **Structure `400`:**
 
@@ -135,7 +133,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v5/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

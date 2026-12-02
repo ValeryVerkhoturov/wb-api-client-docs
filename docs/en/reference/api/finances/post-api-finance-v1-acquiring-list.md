@@ -15,7 +15,7 @@ Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/aut
 **Personal** token,
 **Service** token
 
-The method returns acquiring expenses reports list in the [the report table](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) format.
+The method returns acquiring expenses reports list in the [report table](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) format.
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
 
@@ -131,7 +131,7 @@ import (
 	"context"
 	"fmt"
 
-	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v5/finances"
+	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v6/finances"
 )
 
 cfg := wbfinances.NewConfiguration()

@@ -17,7 +17,7 @@ In this section:
 - main [HTTP status codes](https://dev.wildberries.ru/openapi/api-information#tag/introduction/HTTP-status-codes)
 - [rate limits](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits)
 - how to contact [support](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Support)
-  Use the methods in this section to:
+  Using the methods from this section, you can:
 - check the [WB API connection](https://dev.wildberries.ru/openapi/api-information#tag/connectionCheck)
 - get seller portal [news](https://dev.wildberries.ru/openapi/api-information#tag/newsApi/operation/getV2News) and [notifications](https://dev.wildberries.ru/openapi/api-information#tag/newsApi/operation/getV1Notifications)
 - get [seller information](https://dev.wildberries.ru/openapi/api-information#tag/sellerInformation)

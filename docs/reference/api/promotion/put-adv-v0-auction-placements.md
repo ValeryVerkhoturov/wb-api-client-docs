@@ -1,6 +1,6 @@
 ---
 title: "Изменение мест размещения в кампаниях с ручной ставкой"
-description: "Метод меняет места размещения в кампаниях с ручной ставкой и моделью оплаты за показы — cpm."
+description: "Метод меняет места размещения в кампаниях с ручной ставкой и моделями оплаты за показы — cpm и за клики — cpc."
 ---
 
 # Изменение мест размещения в кампаниях с ручной ставкой
@@ -11,7 +11,7 @@ PUT /adv/v0/auction/placements
 
 **База:** `https://advert-api.wildberries.ru` · **Модуль:** [`promotion`](/reference/api/promotion/) · **Раздел:** Управление кампаниями · [Документация спецификации ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/campaignManagement/operation/putV0AuctionPlacements)
 
-Метод меняет места размещения в кампаниях с ручной ставкой и моделью оплаты за показы — `cpm`.
+Метод меняет места размещения в кампаниях с ручной ставкой и моделями оплаты за показы — `cpm` и за клики — `cpc`.
 
 Для кампаний в статусах `4`, `9` и `11`.
 
@@ -121,7 +121,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v5/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v6/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

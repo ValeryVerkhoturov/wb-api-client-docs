@@ -9,7 +9,7 @@ Module `orders-fbw` has 14 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/orders-fbw) · [All modules](/en/reference/api/)
 
-Use the FBW Supplies methods to:
+Using the FBW Supplies methods, you can:
 
 - get [information for forming supplies](https://dev.wildberries.ru/openapi/orders-fbw#tag/informationForFormingSupplies)
 - get [supplies information](https://dev.wildberries.ru/openapi/orders-fbw#tag/suppliesInformation)

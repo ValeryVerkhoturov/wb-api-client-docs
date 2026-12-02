@@ -14,7 +14,7 @@ DELETE /api/v1/user
 Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens) by
 **Personal** token
 
-The method removes a user from [the seller users list](https://dev.wildberries.ru/openapi/api-information#tag/sellerUserManagement/operation/getV1Users). This user will no longer have access to the seller account.
+The method removes a user from the [seller users list](https://dev.wildberries.ru/openapi/api-information#tag/sellerUserManagement/operation/getV1Users). This user will no longer have access to the seller account.
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
 
@@ -115,7 +115,7 @@ import (
 	"context"
 	"fmt"
 
-	wbgeneral "github.com/ValeryVerkhoturov/wb-api-client-go/v5/general"
+	wbgeneral "github.com/ValeryVerkhoturov/wb-api-client-go/v6/general"
 )
 
 cfg := wbgeneral.NewConfiguration()

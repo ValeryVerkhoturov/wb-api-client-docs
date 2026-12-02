@@ -40,7 +40,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 - `id` `string` — Supply ID
 - `isB2b` `boolean` — Indicator of a B2B sale: - `true` — B2B sale - `false` — not B2B sale - `null` — no value, no assembly orders added to the supply
-- `isPickupPointDispatchAllowed` `boolean` — Whether you can dispatch the order to a pickup point: - `false` — no - `true` — yes
+- `isPickupPointShipmentAllowed` `boolean` — Whether you can dispatch the order to a pickup point: - `false` — no - `true` — yes
 - `done` `boolean` — An indication that the supply is closed - `true` — closed - `false` — open
 - `createdAt` `string` — Supply creation date (RFC3339)
 - `closedAt` `string` — Supply close date (RFC3339)
@@ -137,7 +137,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v5/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

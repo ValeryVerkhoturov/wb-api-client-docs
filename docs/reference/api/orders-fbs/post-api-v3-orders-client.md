@@ -51,8 +51,6 @@ POST /api/v3/orders/client
   - `lastName` `string` — Фамилия клиента
   - `middleName` `string` — Отчество клиента
   - `orderID` `integer<int64>` — Номер заказа
-  - `phone` `string` — Телефон для связи с клиентом
-  - `phoneCode` `string` — Не используется
 
 **Структура `400`:**
 
@@ -135,7 +133,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v5/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

@@ -9,7 +9,7 @@ Module `orders-dbw` has 16 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/orders-dbw) · [All modules](/en/reference/api/)
 
-Use DBW (Delivery WB) orders methods to:
+Using DBW (Delivery WB) orders methods, you can:
 
 - get [assembly orders](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders) information, manage statuses, and cancel assembly orders
 - get, add, edit, and delete [label identifiers](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) for assembly orders

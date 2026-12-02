@@ -11,14 +11,14 @@ description: "Операций модуля `analytics` — 20."
 
 Узнать больше об аналитике и данных можно в [справочном центре](https://seller.wildberries.ru/instructions/ru/ru/subcategory/seller-analytics)
 
-В разделе описаны методы получения:
+С помощью методов этого раздела вы можете получить данные:
 
-1. [Воронки продаж](https://dev.wildberries.ru/openapi/analytics#tag/salesFunnel)
-2. [Ленты заказов](https://dev.wildberries.ru/openapi/analytics#tag/orderFeed)
-3. [Поисковых запросов по вашим товарам](https://dev.wildberries.ru/openapi/analytics#tag/searchQueriesForYourItems)
-4. [Истории остатков](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport)
-5. [Оценки товара](https://dev.wildberries.ru/openapi/analytics#tag/itemRating)
-6. [Аналитики продавца в формате CSV](https://dev.wildberries.ru/openapi/analytics#tag/sellerAnalyticsCsv)
+- [воронки продаж](https://dev.wildberries.ru/openapi/analytics#tag/salesFunnel)
+- [ленты заказов](https://dev.wildberries.ru/openapi/analytics#tag/orderFeed)
+- [поисковых запросов по вашим товарам](https://dev.wildberries.ru/openapi/analytics#tag/searchQueriesForYourItems)
+- [истории остатков](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport)
+- [оценки товара](https://dev.wildberries.ru/openapi/analytics#tag/itemRating)
+- [аналитики продавца в формате CSV](https://dev.wildberries.ru/openapi/analytics#tag/sellerAnalyticsCsv)
 
 ## Воронка продаж
 

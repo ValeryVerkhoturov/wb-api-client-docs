@@ -1,6 +1,6 @@
 ---
 title: "Создать кампанию"
-description: "Метод создаёт кампанию: - с ручной ставкой для продвижения товаров в поиске и/или рекомендациях - с единой ставкой для продвижения товаров одновременно в…"
+description: "Метод создаёт кампанию с оплатой за клики — cpc. Можно выбрать места размещения — поиск, рекомендации или оба."
 ---
 
 # Создать кампанию
@@ -11,10 +11,8 @@ POST /adv/v2/seacat/save-ad
 
 **База:** `https://advert-api.wildberries.ru` · **Модуль:** [`promotion`](/reference/api/promotion/) · **Раздел:** Создание кампаний · [Документация спецификации ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/creatingCampaigns/operation/postV2SeacatSaveAd)
 
-Метод создаёт кампанию:
-
-- с ручной ставкой для продвижения товаров в поиске и/или рекомендациях
-- с единой ставкой для продвижения товаров одновременно в поиске и рекомендациях
+Метод создаёт кампанию с оплатой за клики — `cpc`.
+Можно выбрать места размещения — поиск, рекомендации или оба.
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 
@@ -114,7 +112,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v5/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v6/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

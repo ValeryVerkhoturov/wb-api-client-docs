@@ -1,6 +1,6 @@
 ---
 title: "Create Campaign"
-description: "The method creates campaign: - with custom bid for promo items in search and/or recommendations - with standard bid for promo items both in search and…"
+description: "The method creates a campaign with cost-per-click payment — cpc. You can select placements — search, recommendations, or both."
 ---
 
 # Create Campaign
@@ -11,10 +11,8 @@ POST /adv/v2/seacat/save-ad
 
 **Base URL:** `https://advert-api.wildberries.ru` · **Module:** [`promotion`](/en/reference/api/promotion/) · **Section:** Creating Campaigns · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/creatingCampaigns/operation/postV2SeacatSaveAd)
 
-The method creates campaign:
-
-- with custom bid for promo items in search and/or recommendations
-- with standard bid for promo items both in search and recommendations
+The method creates a campaign with cost-per-click payment — `cpc`.
+You can select placements — search, recommendations, or both.
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
 
@@ -114,7 +112,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v5/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v6/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

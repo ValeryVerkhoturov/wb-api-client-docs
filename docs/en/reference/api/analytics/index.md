@@ -9,7 +9,14 @@ Module `analytics` has 20 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/analytics) · [All modules](/en/reference/api/)
 
-Data on seller analytics.
+Using the methods from this section, you can get the data on:
+
+- [sales funnel](https://dev.wildberries.ru/openapi/analytics#tag/salesFunnel)
+- [order feed](https://dev.wildberries.ru/openapi/analytics#tag/orderFeed)
+- [search queries for your products](https://dev.wildberries.ru/openapi/analytics#tag/searchQueriesForYourItems)
+- [stock history](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport)
+- [item rating](https://dev.wildberries.ru/openapi/analytics#tag/itemRating)
+- [seller analytics in CSV format](https://dev.wildberries.ru/openapi/analytics#tag/sellerAnalyticsCsv)
 
 ## Sales Funnel
 

@@ -14,7 +14,7 @@ PATCH /api/v3/orders/{orderId}/cancel
 Moves the assembly orders to `cancel` ("Canceled by the seller") status.
 
 You can cancel an assembly order before it is handed over to Wildberries.
-To check whether an assembly order can be canceled, use the method for getting [assembly order statuses](https://dev.wildberries.ru/en/docs/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus) and the `isCancellable` field.
+To check whether an assembly order can be canceled, use the method for getting [assembly order statuses](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders/operation/postV3OrdersStatus) and the `isCancellable` field.
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
 
@@ -127,7 +127,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v5/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()
