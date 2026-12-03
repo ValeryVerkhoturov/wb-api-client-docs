@@ -61,9 +61,9 @@ Specify the value of the `isInviteOnly` parameter to select the list:
   - `phone` `string` — User's phone number
   - `email` `string` — User's email
   - `isOwner` `boolean` — Is the user the seller account's owner
-  - `firstName` `string` — User's first name
-  - `secondName` `string` — User's last name
-  - `patronymic` `string` — User's patronymic
+  - `firstName` `string` — User's first name. The field will be deprecated on [December 21](https://dev.wildberries.ru/en/release-notes?id=619)
+  - `secondName` `string` — User's last name. The field will be deprecated on [December 21](https://dev.wildberries.ru/en/release-notes?id=619)
+  - `patronymic` `string` — User's patronymic. The field will be deprecated on [December 21](https://dev.wildberries.ru/en/release-notes?id=619)
   - `goodsReturn` `boolean` — Can user approve item returns
   - `isInvitee` `boolean` — Is the user invited
   - `inviteeInfo` `object` — Invitation information, if the user is invited
