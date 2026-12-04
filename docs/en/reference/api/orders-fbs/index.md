@@ -1,11 +1,11 @@
 ---
 title: "FBS Orders"
-description: "Module `orders-fbs` has 43 operations."
+description: "Module `orders-fbs` has 45 operations."
 ---
 
 # FBS Orders · `orders-fbs`
 
-Module `orders-fbs` has 43 operations.
+Module `orders-fbs` has 45 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/orders-fbs) · [All modules](/en/reference/api/)
 
@@ -70,6 +70,8 @@ You can learn how to use methods in business cases in the [instructions](https:/
 | `GET`    | `/api/marketplace/v3/supplies/{supplyId}/order-ids`           | [Get Supply Assembly Order IDs](/en/reference/api/orders-fbs/get-api-marketplace-v3-supplies-supplyid-order-ids)                       |
 | `GET`    | `/api/marketplace/v3/fbs/supplies/{supplyId}/shipping-points` | [Get Supply Dispatch Points](/en/reference/api/orders-fbs/get-api-marketplace-v3-fbs-supplies-supplyid-shipping-points)                |
 | `PATCH`  | `/api/marketplace/v3/fbs/supplies/shipping-method`            | [Set Supply Dispatch Method](/en/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method)                       |
+| `PATCH`  | `/api/marketplace/v3/fbs/supplies/waybill`                    | [Set Supply Waybill ID](/en/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-waybill)                                    |
+| `POST`   | `/api/marketplace/v3/fbs/supplies/waybill/status`             | [Get Supply Waybill Processing Statuses](/en/reference/api/orders-fbs/post-api-marketplace-v3-fbs-supplies-waybill-status)             |
 | `PATCH`  | `/api/v3/supplies/{supplyId}/deliver`                         | [Move the Supply to the Delivery](/en/reference/api/orders-fbs/patch-api-v3-supplies-supplyid-deliver)                                 |
 | `GET`    | `/api/v3/supplies/{supplyId}/barcode`                         | [Get the Supply QR Code](/en/reference/api/orders-fbs/get-api-v3-supplies-supplyid-barcode)                                            |
 | `GET`    | `/api/v3/supplies/{supplyId}/trbx`                            | [Get Supply Shipping Units List](/en/reference/api/orders-fbs/get-api-v3-supplies-supplyid-trbx)                                       |

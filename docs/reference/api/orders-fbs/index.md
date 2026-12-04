@@ -1,11 +1,11 @@
 ---
 title: "Заказы FBS"
-description: "Операций модуля `orders-fbs` — 43."
+description: "Операций модуля `orders-fbs` — 45."
 ---
 
 # Заказы FBS · `orders-fbs`
 
-Операций модуля `orders-fbs` — 43.
+Операций модуля `orders-fbs` — 45.
 
 [Документация спецификации ↗](https://dev.wildberries.ru/en/docs/openapi/orders-fbs) · [Все модули](/reference/api/)
 
@@ -72,6 +72,8 @@ description: "Операций модуля `orders-fbs` — 43."
 | `GET`    | `/api/marketplace/v3/supplies/{supplyId}/order-ids`           | [Получить ID сборочных заданий поставки](/reference/api/orders-fbs/get-api-marketplace-v3-supplies-supplyid-order-ids)                        |
 | `GET`    | `/api/marketplace/v3/fbs/supplies/{supplyId}/shipping-points` | [Получить список пунктов отгрузки поставки](/reference/api/orders-fbs/get-api-marketplace-v3-fbs-supplies-supplyid-shipping-points)           |
 | `PATCH`  | `/api/marketplace/v3/fbs/supplies/shipping-method`            | [Установить параметры отгрузки поставок](/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method)                     |
+| `PATCH`  | `/api/marketplace/v3/fbs/supplies/waybill`                    | [Установить ID ЭТрН поставок](/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-waybill)                                        |
+| `POST`   | `/api/marketplace/v3/fbs/supplies/waybill/status`             | [Получить статусы обработки ЭТрН поставок](/reference/api/orders-fbs/post-api-marketplace-v3-fbs-supplies-waybill-status)                     |
 | `PATCH`  | `/api/v3/supplies/{supplyId}/deliver`                         | [Передать поставку в доставку](/reference/api/orders-fbs/patch-api-v3-supplies-supplyid-deliver)                                              |
 | `GET`    | `/api/v3/supplies/{supplyId}/barcode`                         | [Получить QR-код поставки](/reference/api/orders-fbs/get-api-v3-supplies-supplyid-barcode)                                                    |
 | `GET`    | `/api/v3/supplies/{supplyId}/trbx`                            | [Получить список грузомест поставки](/reference/api/orders-fbs/get-api-v3-supplies-supplyid-trbx)                                             |

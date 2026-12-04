@@ -13,7 +13,11 @@ PATCH /api/marketplace/v3/fbs/supplies/shipping-method
 
 Метод устанавливает способ доставки, дату и пункт отгрузки у поставок.
 
-Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки и её коробов в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`.
+Для доставки транспортной компанией `"shippingType":"transportCompany"` укажите ID ЭТрН — электронной транспортной накладной — с помощью метода установки [ID ЭТрН поставки](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).
+
+Добавленная к поставке ЭТрН сбрасывается, если поменять способ доставки `"shippingType":"transportCompany"` на `selfShipping`. Если вы хотите изменить способ доставки обратно на `transportCompany`, [добавьте ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) заново.
+
+Параметры отгрузки нужно указать до передачи поставки в доставку. Вы можете обновлять параметры отгрузки до сканирования поставки или её грузомест в пункте отгрузки. Когда поставка будет отсканирована, метод начнёт возвращать ошибку `409`. ЭТрН обрабатывается [отдельно](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
 
 В запросе можно указать максимум 100 поставок. Результат обработки возвращается для каждой поставки отдельно.
 
@@ -33,7 +37,7 @@ PATCH /api/marketplace/v3/fbs/supplies/shipping-method
 - `data` `UpdateSupplyShippingMethod[]` (обязательно)
   - `shippingDt` `string` (обязательно) — Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
   - `shippingPointId` `integer<int64>` (обязательно) — ID пункта отгрузки. Можно получить с помощью [отдельного метода](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
-  - `shippingType` `string` = `selfShipping` | `transportCompany` (обязательно) — Способ доставки до пункта отгрузки: - `selfShipping` — доставка силами продавца - `transportCompany` — доставка через транспортную компанию
+  - `shippingType` `string` = `selfShipping` | `transportCompany` (обязательно) — Способ доставки до пункта отгрузки: - `selfShipping` — доставка силами продавца - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно [укажите ID ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) — электронной транспортной накладной — в поле `waybillUuid`
   - `supplyId` `string` (обязательно) — ID поставки
 
 ## Ответы
@@ -51,7 +55,7 @@ PATCH /api/marketplace/v3/fbs/supplies/shipping-method
 **Структура `200`:**
 
 - `results` `UpdatedSuppliesDispatchMethod[]`
-  - `error` `object` — Ошибка обработки запроса для поставки. Возможные варианты ошибок: - `400 IncorrectRequestBody`: - некорректный ID поставки - место отгрузки не найдено - склад назначения находится не в РФ - неизвестный `shippingType` - дата не соответствует формату `YYYY-MM-DD` - `400 FulfillmentRequired` — в месте отгрузки недоступна услуга **Фулфилмент в СЦ** - `404 NotFound` — поставка не найдена - `409 SupplyAlreadyScanned` — поставка или её короба уже отсканированы в пункте отгрузки - `409 InvalidShippingDt` — некорректная дата отгрузки поставки
+  - `error` `object` — Ошибка обработки запроса для поставки. Возможные варианты ошибок: - `400 IncorrectRequestBody`: - некорректный ID поставки - место отгрузки не найдено - склад назначения находится не в РФ - неизвестный `shippingType` - дата не соответствует формату `YYYY-MM-DD` - `400 FulfillmentRequired` — в месте отгрузки недоступна услуга **Фулфилмент в СЦ** - `404 NotFound` — поставка не найдена - `409 SupplyAlreadyScanned` — поставка или её грузоместа уже отсканированы в пункте отгрузки - `409 InvalidShippingDt` — некорректная дата отгрузки поставки
     - `code` `integer<int64>` — Код ошибки
     - `detail` `string` — Дополнительная информация об ошибке
   - `success` `boolean` — Успешна ли обработка запроса для данной поставки. Может быть только `true`

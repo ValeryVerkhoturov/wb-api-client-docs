@@ -420,6 +420,14 @@ export const apiSidebar: Record<string, DefaultTheme.SidebarItem[]> = {
           link: "/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method",
         },
         {
+          text: "Установить ID ЭТрН поставок",
+          link: "/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-waybill",
+        },
+        {
+          text: "Получить статусы обработки ЭТрН поставок",
+          link: "/reference/api/orders-fbs/post-api-marketplace-v3-fbs-supplies-waybill-status",
+        },
+        {
           text: "Передать поставку в доставку",
           link: "/reference/api/orders-fbs/patch-api-v3-supplies-supplyid-deliver",
         },
@@ -1722,6 +1730,14 @@ export const apiSidebar: Record<string, DefaultTheme.SidebarItem[]> = {
         {
           text: "Set Supply Dispatch Method",
           link: "/en/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-shipping-method",
+        },
+        {
+          text: "Set Supply Waybill ID",
+          link: "/en/reference/api/orders-fbs/patch-api-marketplace-v3-fbs-supplies-waybill",
+        },
+        {
+          text: "Get Supply Waybill Processing Statuses",
+          link: "/en/reference/api/orders-fbs/post-api-marketplace-v3-fbs-supplies-waybill-status",
         },
         {
           text: "Move the Supply to the Delivery",

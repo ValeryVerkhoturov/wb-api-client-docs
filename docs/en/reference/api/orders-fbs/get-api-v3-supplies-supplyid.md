@@ -52,8 +52,8 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 - `recommendedWhId` `integer<int64>` — ID of the recommended warehouse for acceptance of the supply for Moscow and Moscow region. The warehouse closest to the customers chain is defined automatically when the supply is transferred to delivery, taking into account the parameters of all assembly orders in the supply. If `0`, the recommended warehouse is not determined
 - `shippingDt` `string` — Planned supply dispatch date, format `YYYY-MM-DD`
 - `shippingPointId` `integer<int64>` — Dispatch point ID. You can get it using a method for getting [supply dispatch points](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
-- `shippingType` `string` = `selfShipping` | `transportCompany` — Type of dispatch to the dispatch point: - `selfShipping` — dispatch at the seller's expense - `transportCompany` — delivery via a transport company
-- `waybillUuid` `string` — Electronic waybill ID
+- `shippingType` `string` = `selfShipping` | `transportCompany` — Type of dispatch to the dispatch point: - `selfShipping` — dispatch at the seller's expense - `transportCompany` — delivery via a transport company. For this dispatch type, specify the electronic waybill ID in the `waybillUuid` field
+- `waybillUuid` `string` — Electronic waybill ID. Required when `"shippingType":"transportCompany"`
 - `spotAvailable` `boolean` — Whether SPOT is available for this supply: - `true` — yes - `false` — no
 
 **Structure `400`:**

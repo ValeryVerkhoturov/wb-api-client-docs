@@ -13,7 +13,11 @@ PATCH /api/marketplace/v3/fbs/supplies/shipping-method
 
 The method sets dispatch method, dispatch date, and dispatch point for the supplies.
 
-The dispatch method must be specified before transferring supply to delivery. You can update the dispatch method until the supply and its boxes are scanned at the dispatch point. Once the supply has been scanned, this method will start returning a `409` error.
+For dispatch by a transport company `"shippingType":"transportCompany"`, specify the ID of the electronic waybill using the method for setting [supply waybill ID](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).
+
+The waybill added to a supply is reset if the dispatch type is changed from `"shippingType":"transportCompany"` to `selfShipping`. If you want to change the dispatch type back to `transportCompany`, [re-add the waybill](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).
+
+The dispatch method must be specified before transferring supply to delivery. You can update the dispatch method until the supply or its shipping units are scanned at the dispatch point. Once the supply has been scanned, this method will start returning a `409` error. The waybill is processed [separately](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
 
 You can specify a maximum of 100 supplies per request. The processing result is returned for each supply separately.
 
@@ -33,7 +37,7 @@ Available only for sellers from the Russian Federation.
 - `data` `UpdateSupplyShippingMethod[]` (required)
   - `shippingDt` `string` (required) — Planned supply dispatch date, format `YYYY-MM-DD`
   - `shippingPointId` `integer<int64>` (required) — Dispatch point ID. You can get it using a [separate method](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
-  - `shippingType` `string` = `selfShipping` | `transportCompany` (required) — Type of dispatch to the dispatch point: - `selfShipping` — dispatch at the seller's expense - `transportCompany` — delivery via a transport company
+  - `shippingType` `string` = `selfShipping` | `transportCompany` (required) — Type of dispatch to the dispatch point: - `selfShipping` — dispatch at the seller's expense - `transportCompany` — delivery via a transport company. For this dispatch type, specify the [electronic waybill ID](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) in the `waybillUuid` field
   - `supplyId` `string` (required) — Supply ID
 
 ## Responses
@@ -51,7 +55,7 @@ Available only for sellers from the Russian Federation.
 **Structure `200`:**
 
 - `results` `UpdatedSuppliesDispatchMethod[]`
-  - `error` `object` — Error processing the request for the supply. Possible errors: - `400 IncorrectRequestBody`: - incorrect supply ID - dispatch point not found - destination warehouse is not located in the Russian Federation - unknown `shippingType` - date does not match the `YYYY-MM-DD` format - `400 FulfillmentRequired` — the **Fulfillment at SC** service is not available at the dispatch point - `404 NotFound` — supply not found - `409 SupplyAlreadyScanned` — the supply or its boxes have already been scanned at the dispatch point - `409 InvalidShippingDt` — invalid supply dispatch date
+  - `error` `object` — Error processing the request for the supply. Possible errors: - `400 IncorrectRequestBody`: - incorrect supply ID - dispatch point not found - destination warehouse is not located in the Russian Federation - unknown `shippingType` - date does not match the `YYYY-MM-DD` format - `400 FulfillmentRequired` — the **Fulfillment at SC** service is not available at the dispatch point - `404 NotFound` — supply not found - `409 SupplyAlreadyScanned` — the supply or its shipping units have already been scanned at the dispatch point - `409 InvalidShippingDt` — invalid supply dispatch date
     - `code` `integer<int64>` — Error code
     - `detail` `string` — Additional error data
   - `success` `boolean` — Whether the request was processed successfully for this supply. Can only be `true`

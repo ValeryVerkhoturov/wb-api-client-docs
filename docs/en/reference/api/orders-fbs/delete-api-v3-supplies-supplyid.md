@@ -13,6 +13,8 @@ DELETE /api/v3/supplies/{supplyId}
 
 Deleted the supply if it is active and does not contain any assembly orders.
 
+The [waybill](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) added to the supply is deleted together with the supply
+
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for **FBS assembly orders, supplies, passes and auto-return settings** methods:
 
 | Period                                                           | Limit        | Interval | Burst       |
