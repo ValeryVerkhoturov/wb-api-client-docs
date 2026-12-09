@@ -1,6 +1,6 @@
 ---
 title: "Details for the Sales Reports by Report ID"
-description: "Method is available by Personal token, Service token"
+description: "Method is available by Personal token, Service token, Base token with secret"
 ---
 
 # Details for the Sales Reports by Report ID
@@ -13,7 +13,8 @@ POST /api/finance/v1/sales-reports/detailed/{reportId}
 
 Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens) by
 **Personal** token,
-**Service** token
+**Service** token,
+**Base** token **with secret**
 
 The method returns details for the [sales reports](https://seller.wildberries.ru/suppliers-mutual-settlements) by report IDs.
 

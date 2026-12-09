@@ -1,6 +1,6 @@
 ---
 title: "Детализации к отчётам об издержках на приём платежей по ID отчётов"
-description: "Метод доступен по Персональному токену, Сервисному токену"
+description: "Метод доступен по Персональному токену, Сервисному токену, Базовому токену с секретом"
 ---
 
 # Детализации к отчётам об издержках на приём платежей по ID отчётов
@@ -13,7 +13,8 @@ POST /api/finance/v1/acquiring/detailed/{reportId}
 
 Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по
 **Персональному** токену,
-**Сервисному** токену
+**Сервисному** токену,
+**Базовому** токену **с секретом**
 
 Метод возвращает детализации к [отчётам об издержках на приём платежей](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) по ID отчётов.
 

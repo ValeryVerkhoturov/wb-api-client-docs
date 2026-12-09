@@ -1,6 +1,6 @@
 ---
 title: "Acquiring Expenses Reports List"
-description: "Method is available by Personal token, Service token"
+description: "Method is available by Personal token, Service token, Base token with secret"
 ---
 
 # Acquiring Expenses Reports List
@@ -13,7 +13,8 @@ POST /api/finance/v1/acquiring/list
 
 Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Rules-for-using-API-access-tokens) by
 **Personal** token,
-**Service** token
+**Service** token,
+**Base** token **with secret**
 
 The method returns acquiring expenses reports list in the [report table](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports) format.
 

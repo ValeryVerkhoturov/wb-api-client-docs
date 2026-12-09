@@ -1,6 +1,6 @@
 ---
 title: "Список отчётов об издержках на приём платежей"
-description: "Метод доступен по Персональному токену, Сервисному токену"
+description: "Метод доступен по Персональному токену, Сервисному токену, Базовому токену с секретом"
 ---
 
 # Список отчётов об издержках на приём платежей
@@ -13,7 +13,8 @@ POST /api/finance/v1/acquiring/list
 
 Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по
 **Персональному** токену,
-**Сервисному** токену
+**Сервисному** токену,
+**Базовому** токену **с секретом**
 
 Метод возвращает список отчётов об издержках на приём платежей по формату [таблицы отчётов](https://seller.wildberries.ru/suppliers-mutual-settlements/reports-implementations/acquiring-reports).
 
