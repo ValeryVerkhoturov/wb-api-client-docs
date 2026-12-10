@@ -65,6 +65,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `officeId` `integer<int64>` — ID of the WB warehouse associated with the seller warehouse
   - `nmId` `integer<int64>` — WB item number
   - `chrtId` `integer<int64>` — Item size ID in WB systems
+  - `userId` `integer<int64>` — ID for grouping orders from one buyer in one package. Returns for enabled [tariff option](https://seller.wildberries.ru/tariff-constructor)
   - `price` `integer<int64>` — The price in the currency of sale, including all discounts except the amount from the WB Wallet, multiplied by 100. The currency code of the sale is in the `currencyCode` field
   - `finalPrice` `integer<int64>` — The sum charged to the buyer in the currency of sale including all discounts, multiplied by 100. You can find a currency code in the `currencyCode` field. Provided for informational purposes only
   - `convertedPrice` `integer<int64>` — The price in the currency of the seller country including all discounts, except WB Wallet discount, multiplied by 100. Provided for informational purposes only.
@@ -147,7 +148,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

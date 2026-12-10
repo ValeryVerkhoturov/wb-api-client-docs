@@ -66,6 +66,7 @@ GET /api/v3/orders/new
   - `officeId` `integer<int64>` — ID склада WB, к которому привязан склад продавца
   - `nmId` `integer<int64>` — Артикул WB
   - `chrtId` `integer<int64>` — ID размера товара в системе WB
+  - `userId` `integer<int64>` — ID для группировки заказов одного покупателя в одну посылку. Возвращается при подключенной [тарифной опции](https://seller.wildberries.ru/tariff-constructor)
   - `price` `integer<int64>` — Цена в валюте продажи с учётом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи — в поле `currencyCode`. Предоставляется в информационных целях
   - `finalPrice` `integer<int64>` — Сумма к оплате покупателем в валюте продажи с учетом всех скидок, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
   - `convertedPrice` `integer<int64>` — Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Предоставляется в информационных целях
@@ -148,7 +149,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

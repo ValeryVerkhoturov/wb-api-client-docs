@@ -40,6 +40,7 @@ GET /api/v3/supplies/{supplyId}/trbx
 
 - `trbxes` `SupplyTrbx[]`
   - `id` `string` — ID грузоместа
+  - `orders` `integer<int64>[]` — ID сборочных заданий грузоместа
 
 **Структура `400`:**
 
@@ -122,7 +123,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

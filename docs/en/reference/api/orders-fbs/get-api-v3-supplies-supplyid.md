@@ -26,15 +26,15 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 ## Responses
 
-| Code  | Description       | Schema   |
-| ----- | ----------------- | -------- |
-| `200` | Success           | `Supply` |
-| `400` | Bad request       | `Error`  |
-| `401` | Unauthorized      | `object` |
-| `402` | Payment required  | `object` |
-| `403` | Access denied     | `Error`  |
-| `404` | Not found         | `Error`  |
-| `429` | Too many requests | `object` |
+| Code  | Description       | Schema                             |
+| ----- | ----------------- | ---------------------------------- |
+| `200` | Success           | `GetV3SuppliesSupplyIdResponse200` |
+| `400` | Bad request       | `Error`                            |
+| `401` | Unauthorized      | `object`                           |
+| `402` | Payment required  | `object`                           |
+| `403` | Access denied     | `Error`                            |
+| `404` | Not found         | `Error`                            |
+| `429` | Too many requests | `object`                           |
 
 **Structure `200`:**
 
@@ -55,6 +55,8 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 - `shippingType` `string` = `selfShipping` | `transportCompany` — Type of dispatch to the dispatch point: - `selfShipping` — dispatch at the seller's expense - `transportCompany` — delivery via a transport company. For this dispatch type, specify the electronic waybill ID in the `waybillUuid` field
 - `waybillUuid` `string` — Electronic waybill ID. Required when `"shippingType":"transportCompany"`
 - `spotAvailable` `boolean` — Whether SPOT is available for this supply: - `true` — yes - `false` — no
+- `rejectDt` `string` — Date and time of the supply rejection in the warehouse in RFC3339 format
+- `rejectReason` `string` — Reason of the supply rejection in the warehouse
 
 **Structure `400`:**
 
@@ -137,7 +139,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

@@ -40,6 +40,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 - `trbxes` `SupplyTrbx[]`
   - `id` `string` — Shipping unit ID
+  - `orders` `integer<int64>[]` — Assembly order IDs for the shipping unit
 
 **Structure `400`:**
 
@@ -122,7 +123,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

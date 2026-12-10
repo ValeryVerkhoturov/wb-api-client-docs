@@ -126,7 +126,7 @@ import (
 	"context"
 	"fmt"
 
-	wbrates "github.com/ValeryVerkhoturov/wb-api-client-go/v6/rates"
+	wbrates "github.com/ValeryVerkhoturov/wb-api-client-go/v7/rates"
 )
 
 cfg := wbrates.NewConfiguration()

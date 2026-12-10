@@ -165,7 +165,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbw "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbw"
+	wbordersfbw "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_fbw"
 )
 
 cfg := wbordersfbw.NewConfiguration()

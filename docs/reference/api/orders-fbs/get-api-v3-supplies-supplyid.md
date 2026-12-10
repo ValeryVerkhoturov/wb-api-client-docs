@@ -26,15 +26,15 @@ GET /api/v3/supplies/{supplyId}
 
 ## Ответы
 
-| Код   | Описание               | Схема    |
-| ----- | ---------------------- | -------- |
-| `200` | Успешно                | `Supply` |
-| `400` | Неправильный запрос    | `Error`  |
-| `401` | Не авторизован         | `object` |
-| `402` | Требуется платёж       | `object` |
-| `403` | Доступ запрещён        | `Error`  |
-| `404` | Не найдено             | `Error`  |
-| `429` | Слишком много запросов | `object` |
+| Код   | Описание               | Схема                              |
+| ----- | ---------------------- | ---------------------------------- |
+| `200` | Успешно                | `GetV3SuppliesSupplyIdResponse200` |
+| `400` | Неправильный запрос    | `Error`                            |
+| `401` | Не авторизован         | `object`                           |
+| `402` | Требуется платёж       | `object`                           |
+| `403` | Доступ запрещён        | `Error`                            |
+| `404` | Не найдено             | `Error`                            |
+| `429` | Слишком много запросов | `object`                           |
 
 **Структура `200`:**
 
@@ -55,6 +55,8 @@ GET /api/v3/supplies/{supplyId}
 - `shippingType` `string` = `selfShipping` | `transportCompany` — Способ доставки до пункта отгрузки: - `selfShipping` — доставка силами продавца - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно укажите ID ЭТрН — электронной транспортной накладной — в поле `waybillUuid`
 - `waybillUuid` `string` — ID ЭТрН — электронной транспортной накладной. Обязателен при `"shippingType":"transportCompany"`
 - `spotAvailable` `boolean` — Доступен ли СПОТ для этой поставки: - `true` — да - `false` — нет
+- `rejectDt` `string` — Дата и время отклонения поставки на складе в формате RFC3339
+- `rejectReason` `string` — Причина отклонения поставки на складе
 
 **Структура `400`:**
 
@@ -137,7 +139,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

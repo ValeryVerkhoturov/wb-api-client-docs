@@ -78,6 +78,7 @@ GET /api/v3/orders
   - `comment` `string` — Комментарий покупателя
   - `isZeroOrder` `boolean` — Признак заказа товара с нулевым остатком: - `false` — заказ сделан на товар с ненулевым остатком - `true` — заказ сделан на товар с нулевым остатком. Такой заказ можно отменить без штрафа за отмену
   - `trackNumber` `string` — Трек-номер для трансграничной поставки
+  - `isPickupPointShipmentAllowed` `boolean` — Не используется
   - `options` `object` — Опции заказа
     - `isB2B` `boolean` — Признак B2B-продажи: - `false` — не B2B-продажа - `true` — B2B-продажа
 
@@ -156,7 +157,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v6/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()
