@@ -498,6 +498,10 @@ export const apiSidebar: Record<string, DefaultTheme.SidebarItem[]> = {
           link: "/reference/api/orders-dbw/post-api-v3-dbw-orders-status",
         },
         {
+          text: "Перевести сборочные задания на сборку",
+          link: "/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-confirm",
+        },
+        {
           text: "Перевести на сборку",
           link: "/reference/api/orders-dbw/patch-api-v3-dbw-orders-orderid-confirm",
         },
@@ -512,6 +516,10 @@ export const apiSidebar: Record<string, DefaultTheme.SidebarItem[]> = {
         {
           text: "Информация о курьере",
           link: "/reference/api/orders-dbw/post-api-v3-dbw-orders-courier",
+        },
+        {
+          text: "Отменить сборочные задания",
+          link: "/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-cancel",
         },
         {
           text: "Отменить сборочное задание",
@@ -952,6 +960,18 @@ export const apiSidebar: Record<string, DefaultTheme.SidebarItem[]> = {
         {
           text: "Позиции карточек товаров в поисковой выдаче",
           link: "/reference/api/promotion/get-api-advert-v0-positions",
+        },
+        {
+          text: "Статистика медиакампаний",
+          link: "/reference/api/promotion/post-advert-v1-media-campaigns-stats",
+        },
+        {
+          text: "Статистика групп объявлений",
+          link: "/reference/api/promotion/post-advert-v1-media-groups-stats",
+        },
+        {
+          text: "Статистика креативов медиакампаний",
+          link: "/reference/api/promotion/post-advert-v1-media-creatives-stats",
         },
       ],
     },
@@ -1810,6 +1830,10 @@ export const apiSidebar: Record<string, DefaultTheme.SidebarItem[]> = {
           link: "/en/reference/api/orders-dbw/post-api-v3-dbw-orders-status",
         },
         {
+          text: "Transfer Assembly Orders to Assembly",
+          link: "/en/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-confirm",
+        },
+        {
           text: "Transfer to Assembly",
           link: "/en/reference/api/orders-dbw/patch-api-v3-dbw-orders-orderid-confirm",
         },
@@ -1824,6 +1848,10 @@ export const apiSidebar: Record<string, DefaultTheme.SidebarItem[]> = {
         {
           text: "Courier Info",
           link: "/en/reference/api/orders-dbw/post-api-v3-dbw-orders-courier",
+        },
+        {
+          text: "Cancel Assembly Orders",
+          link: "/en/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-cancel",
         },
         {
           text: "Cancel the Order",
@@ -2264,6 +2292,18 @@ export const apiSidebar: Record<string, DefaultTheme.SidebarItem[]> = {
         {
           text: "Listing Positions in Search Results",
           link: "/en/reference/api/promotion/get-api-advert-v0-positions",
+        },
+        {
+          text: "Media Campaign Statistics",
+          link: "/en/reference/api/promotion/post-advert-v1-media-campaigns-stats",
+        },
+        {
+          text: "Advertisement Groups Statistics",
+          link: "/en/reference/api/promotion/post-advert-v1-media-groups-stats",
+        },
+        {
+          text: "Creative Statistics",
+          link: "/en/reference/api/promotion/post-advert-v1-media-creatives-stats",
         },
       ],
     },

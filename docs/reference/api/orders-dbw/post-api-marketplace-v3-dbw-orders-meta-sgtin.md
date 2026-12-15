@@ -48,17 +48,13 @@ POST /api/marketplace/v3/dbw/orders/meta/sgtin
 
 **Структура `200`:**
 
-- `requestId` `string` — Уникальный ID запроса, содержащего ошибки.
+- `requestId` `string` — Уникальный ID запроса
 - `results` `api.StatusSetResponse[]`
   - `errors` `api.BatchErrorResponse[]` — Детали ошибки
     - `code` `integer<int64>` — Код ошибки: - `404` - `409`
-    - `detail` `string` — - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `MetaValidationFail` — ошибки валидации идентификаторов маркировки
-    - `metaDetails` `object[]` — Детали ошибки валидации идентификаторов маркировки
-      - `key` `string` — Идентификатор маркировки
-      - `value` `string` — Значение идентификатора маркировки
-      - `decision` `string` — Статус проверки: - `sgtin` - `sgtinInvalidFormat` — Неверный формат маркировки - `sgtinNotFound` — Маркировка не найдена в [Честном знаке](https://chestnyznak.ru) - `sgtinEmitted` — Маркировка эмитирована - `sgtinApplied` — Не пройдена процедура Ввод в оборот - `sgtinWrittenOff` — Списан - `sgtinRetired` — Выбыл - `sgtinWithdrawn` — Выбыл - `sgtinDisaggregation` — Расформирован - `sgtinDisaggregated` — Расформирован - `sgtinAppliedNotPaid` — Не оплачен - `pending` — Маркировка на проверке
+    - `detail` `string` — - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого [статуса](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) сборочного задания
   - `isError` `boolean` — Есть ли ошибки
-  - `orderId` `integer<int64>` — ID сборочного задания с успешно обновлёнными данными
+  - `orderId` `integer<int64>` — ID сборочного задания
 
 **Структура `400`:**
 
@@ -135,7 +131,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_dbw"
+	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_dbw"
 )
 
 cfg := wbordersdbw.NewConfiguration()

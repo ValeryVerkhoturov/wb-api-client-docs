@@ -1,11 +1,11 @@
 ---
 title: "DBW Orders"
-description: "Module `orders-dbw` has 16 operations."
+description: "Module `orders-dbw` has 18 operations."
 ---
 
 # DBW Orders · `orders-dbw`
 
-Module `orders-dbw` has 16 operations.
+Module `orders-dbw` has 18 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/orders-dbw) · [All modules](/en/reference/api/)
 
@@ -25,10 +25,12 @@ You can learn how to use methods in business cases in the [instructions](https:/
 | `POST`  | `/api/v3/dbw/orders/delivery-date`              | [Get Delivery Date and Time](/en/reference/api/orders-dbw/post-api-v3-dbw-orders-delivery-date)                        |
 | `POST`  | `/api/marketplace/v3/dbw/orders/client`         | [Buyer Information](/en/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-client)                            |
 | `POST`  | `/api/v3/dbw/orders/status`                     | [Get Orders Statuses](/en/reference/api/orders-dbw/post-api-v3-dbw-orders-status)                                      |
+| `POST`  | `/api/marketplace/v3/dbw/orders/status/confirm` | [Transfer Assembly Orders to Assembly](/en/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-confirm) |
 | `PATCH` | `/api/v3/dbw/orders/{orderId}/confirm`          | [Transfer to Assembly](/en/reference/api/orders-dbw/patch-api-v3-dbw-orders-orderid-confirm)                           |
 | `POST`  | `/api/v3/dbw/orders/stickers`                   | [Get Orders Stickers](/en/reference/api/orders-dbw/post-api-v3-dbw-orders-stickers)                                    |
 | `POST`  | `/api/marketplace/v3/dbw/orders/status/deliver` | [Transfer Assembly Orders to Delivery](/en/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-deliver) |
 | `POST`  | `/api/v3/dbw/orders/courier`                    | [Courier Info](/en/reference/api/orders-dbw/post-api-v3-dbw-orders-courier)                                            |
+| `POST`  | `/api/marketplace/v3/dbw/orders/status/cancel`  | [Cancel Assembly Orders](/en/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-cancel)                |
 | `PATCH` | `/api/v3/dbw/orders/{orderId}/cancel`           | [Cancel the Order](/en/reference/api/orders-dbw/patch-api-v3-dbw-orders-orderid-cancel)                                |
 
 ## DBW Label Identifiers

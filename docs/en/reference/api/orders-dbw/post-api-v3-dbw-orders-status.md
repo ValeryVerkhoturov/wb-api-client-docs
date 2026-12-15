@@ -15,10 +15,10 @@ Returns the statuses of orders based on the provided list of assembly order IDs
 `supplierStatus` is a status of an order. The trigger for its change is the action of the seller himself.
 Possible values for this field are:
 
-| Status                                                      | Description               | How to move an order to this status                                                                                                      |
-| ----------------------------------------------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `new`                                                       | \*\*New order\*\*         |                                                                                                                                          |
-| `confirm`                                                   | \*\*Order on assembly\*\* | [Transfer to assembly](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdConfirm)<br> | `complete` | \*\*Order on delivery\*\*<br> | [Transfer to delivery](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusDeliver)<br> | `receive` | \*\*Received by the buyer\*\*<br> | Changed by the courier<br> | `reject` | \*\*Declined upon receipt\*\*<br> | Changed by the courier<br> | `cancel` | \*\*Canceled by the seller\*\* | [Cancel the order](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdCancel)<br> | `cancel\_missed\_call` | \*\*Cancellation due to unreachable buyer\*\* | The status changes automatically |
+| Status                                                      | Description               | How to move an order to this status                                                                                                    |
+| ----------------------------------------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `new`                                                       | \*\*New order\*\*         |                                                                                                                                        |
+| `confirm`                                                   | \*\*Order on assembly\*\* | [Transfer to assembly](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusConfirm)<br> | `complete` | \*\*Order on delivery\*\*<br> | [Transfer to delivery](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusDeliver)<br> | `receive` | \*\*Received by the buyer\*\*<br> | Changed by the courier<br> | `reject` | \*\*Declined upon receipt\*\*<br> | Changed by the courier<br> | `cancel` | \*\*Canceled by the seller\*\* | [Cancel orders](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusCancel)<br> | `cancel\_missed\_call` | \*\*Cancellation due to unreachable buyer\*\* | The status changes automatically |
 | `wbStatus` is a status of an order on the Wildberries side. |
 | Possible values for this field are:                         |
 
@@ -142,7 +142,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_dbw"
+	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_dbw"
 )
 
 cfg := wbordersdbw.NewConfiguration()

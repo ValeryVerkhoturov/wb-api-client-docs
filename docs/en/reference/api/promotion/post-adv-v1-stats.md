@@ -1,6 +1,6 @@
 ---
 title: "Media Campaign Statistics"
-description: "The method allows to get statistics of WB Media campaigns"
+description: "The deprecated method will be disabled on February 15."
 ---
 
 # Media Campaign Statistics
@@ -11,7 +11,7 @@ POST /adv/v1/stats
 
 **Base URL:** `https://advert-media-api.wildberries.ru` · **Module:** [`promotion`](/en/reference/api/promotion/) · **Section:** Statistics · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/statistics/operation/postV1Stats)
 
-The method allows to get statistics of [WB Media](https://cmp.wildberries.ru/cmpf/statistics) campaigns
+The deprecated method will be disabled on [February 15](https://dev.wildberries.ru/en/release-notes?id=621).
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
 
@@ -115,7 +115,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v7/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v8/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

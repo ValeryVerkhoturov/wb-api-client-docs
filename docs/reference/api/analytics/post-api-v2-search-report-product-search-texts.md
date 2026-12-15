@@ -188,7 +188,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v7/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v8/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

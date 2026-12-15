@@ -13,8 +13,8 @@ POST /api/marketplace/v3/dbw/orders/status/deliver
 
 The method transfers [assembly orders](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) with the `confirm` [status](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) to the `complete` status — in delivery.
 
-Check the method response. Assembly orders that have been successfully transferred to delivery will be returned with the flag "isError": false.
-For all other assembly orders, see the error reason in the errors array.
+Check the method response. Assembly orders that have been successfully transferred to delivery will be returned with the flag `"isError": false`.
+For all other assembly orders, see the error reason in the `errors` array.
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for DBW methods:
 
@@ -35,20 +35,20 @@ For all other assembly orders, see the error reason in the errors array.
 
 ## Responses
 
-| Code  | Description       | Schema                   |
-| ----- | ----------------- | ------------------------ |
-| `200` | Success           | `api.StatusSetResponses` |
-| `400` | Bad request       | `Error`                  |
-| `401` | Unauthorized      | `object`                 |
-| `402` | Payment required  | `object`                 |
-| `403` | Access denied     | `Error`                  |
-| `429` | Too many requests | `object`                 |
+| Code  | Description       | Schema                          |
+| ----- | ----------------- | ------------------------------- |
+| `200` | Success           | `api.StatusSetDeliverResponses` |
+| `400` | Bad request       | `api.BatchError`                |
+| `401` | Unauthorized      | `object`                        |
+| `402` | Payment required  | `object`                        |
+| `403` | Access denied     | `api.BatchError`                |
+| `429` | Too many requests | `object`                        |
 
 **Structure `200`:**
 
-- `requestId` `string` — Unique ID of the request with errors.
-- `results` `api.StatusSetResponse[]`
-  - `errors` `api.BatchErrorResponse[]` — Error details
+- `requestId` `string` — Unique ID of the request
+- `results` `api.StatusSetDeliverResponse[]`
+  - `errors` `api.BatchErrorDeliverResponse[]` — Error details
     - `code` `integer<int64>` — Error code: - `404` - `409`
     - `detail` `string` — - `NotFound` — assembly order is not found - `StatusMismatch` — operation is not possible for this assembly order status - `ImeiIsNotFilled` — IMEI is not filled - `MetaValidationFail` — errors label identifier validation
     - `metaDetails` `object[]` — Label identifiers validation error details
@@ -56,13 +56,14 @@ For all other assembly orders, see the error reason in the errors array.
       - `value` `string` — Label identifier value
       - `decision` `string` — Статус проверки: - `sgtin` - `sgtinInvalidFormat` — Invalid format - `sgtinNotFound` — Label identifier not found in [Chestny ZNAK](https://chestnyznak.ru/en/) - `sgtinEmitted` — Label identifier has been issued - `sgtinApplied` — Putting into circulation not completed - `sgtinWrittenOff` — Written off - `sgtinRetired` — Retired - `sgtinWithdrawn` — Withdrawn - `sgtinDisaggregation` — Disaggregation - `sgtinDisaggregated` — Disaggregated - `sgtinAppliedNotPaid` — Not paid - `pending` — Label identifier for inspection
   - `isError` `boolean` — Are there any errors
-  - `orderId` `integer<int64>` — Assembly order ID with successfully set data
+  - `orderId` `integer<int64>` — Assembly order ID
 
 **Structure `400`:**
 
-- `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
+- `detail` `string` — Error details
+- `origin` `string` — WB internal service ID
+- `requestId` `string` — Unique request ID
+- `title` `string` — Error title
 
 **Structure `401`:**
 
@@ -82,9 +83,10 @@ For all other assembly orders, see the error reason in the errors array.
 
 **Structure `403`:**
 
-- `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
+- `detail` `string` — Error details
+- `origin` `string` — WB internal service ID
+- `requestId` `string` — Unique request ID
+- `title` `string` — Error title
 
 **Structure `429`:**
 
@@ -133,7 +135,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_dbw"
+	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_dbw"
 )
 
 cfg := wbordersdbw.NewConfiguration()

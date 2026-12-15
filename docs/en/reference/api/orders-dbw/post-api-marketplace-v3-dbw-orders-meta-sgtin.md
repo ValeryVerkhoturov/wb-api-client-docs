@@ -48,17 +48,13 @@ For more information about labeling code Chestny ZNAK please check: https://ches
 
 **Structure `200`:**
 
-- `requestId` `string` — Unique ID of the request with errors.
+- `requestId` `string` — Unique request ID
 - `results` `api.StatusSetResponse[]`
   - `errors` `api.BatchErrorResponse[]` — Error details
     - `code` `integer<int64>` — Error code: - `404` - `409`
-    - `detail` `string` — - `NotFound` — assembly order is not found - `StatusMismatch` — operation is not possible for this assembly order status - `ImeiIsNotFilled` — IMEI is not filled - `MetaValidationFail` — errors label identifier validation
-    - `metaDetails` `object[]` — Label identifiers validation error details
-      - `key` `string` — Label identifier
-      - `value` `string` — Label identifier value
-      - `decision` `string` — Статус проверки: - `sgtin` - `sgtinInvalidFormat` — Invalid format - `sgtinNotFound` — Label identifier not found in [Chestny ZNAK](https://chestnyznak.ru/en/) - `sgtinEmitted` — Label identifier has been issued - `sgtinApplied` — Putting into circulation not completed - `sgtinWrittenOff` — Written off - `sgtinRetired` — Retired - `sgtinWithdrawn` — Withdrawn - `sgtinDisaggregation` — Disaggregation - `sgtinDisaggregated` — Disaggregated - `sgtinAppliedNotPaid` — Not paid - `pending` — Label identifier for inspection
+    - `detail` `string` — - `NotFound` — assembly order is not found - `StatusMismatch` — operation is not possible for this assembly order [status](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
   - `isError` `boolean` — Are there any errors
-  - `orderId` `integer<int64>` — Assembly order ID with successfully set data
+  - `orderId` `integer<int64>` — Assembly order ID
 
 **Structure `400`:**
 
@@ -135,7 +131,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_dbw"
+	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_dbw"
 )
 
 cfg := wbordersdbw.NewConfiguration()

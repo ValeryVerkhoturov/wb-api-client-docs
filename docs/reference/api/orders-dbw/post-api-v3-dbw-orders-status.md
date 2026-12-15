@@ -17,11 +17,11 @@ POST /api/v3/dbw/orders/status
 Триггер его изменения — действие самого продавца.
 Возможные значения `supplierStatus`:
 
-| Статус    | Описание                        | Как перевести сборочное задание в данный статус                                                                                                           |
-| --------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `new`     | \*\*Новое сборочное задание\*\* |                                                                                                                                                           |
-| `confirm` | \*\*На сборке\*\*               | [Перевести сборочное задание на сборку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdConfirm)<br> | `complete` | \*\*В доставке\*\*                     | [Перевести сборочное задание в доставку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusDeliver) |
-| `receive` | \*\*Получено покупателем\*\*    | Переводится курьером<br>                                                                                                                                  | `reject`   | \*\*Отказ покупателя при получении\*\* | Переводится курьером<br>                                                                                                                             | `cancel` | \*\*Отменено продавцом\*\* | [Отменить сборочное задание](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdCancel)<br> | `cancel\_missed\_call` | \*\*Отмена по причине недозвона\*\*<br> | Статус меняется автоматически |
+| Статус    | Описание                        | Как перевести сборочное задание в данный статус                                                                                                         |
+| --------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `new`     | \*\*Новое сборочное задание\*\* |                                                                                                                                                         |
+| `confirm` | \*\*На сборке\*\*               | [Перевести сборочные задания на сборку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusConfirm)<br> | `complete` | \*\*В доставке\*\*                     | [Перевести сборочное задание в доставку](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusDeliver) |
+| `receive` | \*\*Получено покупателем\*\*    | Переводится курьером<br>                                                                                                                                | `reject`   | \*\*Отказ покупателя при получении\*\* | Переводится курьером<br>                                                                                                                             | `cancel` | \*\*Отменено продавцом\*\* | [Отменить сборочные задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatusCancel)<br> | `cancel\_missed\_call` | \*\*Отмена по причине недозвона\*\*<br> | Статус меняется автоматически |
 
 `wbStatus` — статус системы Wildberries.
 Возможные значения `wbStatus`:
@@ -148,7 +148,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_dbw"
+	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_dbw"
 )
 
 cfg := wbordersdbw.NewConfiguration()

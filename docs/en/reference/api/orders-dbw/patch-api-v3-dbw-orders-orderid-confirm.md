@@ -1,6 +1,6 @@
 ---
 title: "Transfer to Assembly"
-description: "Transfers the assembly order to the confirm status — on assembly."
+description: "The deprecated method will be disabled on February 8."
 ---
 
 # Transfer to Assembly
@@ -11,7 +11,7 @@ PATCH /api/v3/dbw/orders/{orderId}/confirm
 
 **Base URL:** `https://marketplace-api.wildberries.ru` · **Module:** [`orders-dbw`](/en/reference/api/orders-dbw/) · **Section:** DBW Assembly Orders · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/patchV3DbwOrdersOrderIdConfirm)
 
-Transfers the assembly order to the `confirm` status — on assembly.
+The deprecated method will be disabled on [February 8](https://dev.wildberries.ru/en/release-notes?id=623).
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for DBW methods:
 
@@ -124,7 +124,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_dbw"
+	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_dbw"
 )
 
 cfg := wbordersdbw.NewConfiguration()

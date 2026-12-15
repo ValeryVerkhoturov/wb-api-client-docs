@@ -1,11 +1,11 @@
 ---
 title: "Marketing and Promotion"
-description: "Module `promotion` has 44 operations."
+description: "Module `promotion` has 47 operations."
 ---
 
 # Marketing and Promotion · `promotion`
 
-Module `promotion` has 44 operations.
+Module `promotion` has 47 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/promotion) · [All modules](/en/reference/api/)
 
@@ -65,14 +65,17 @@ Using the methods from this section, you can:
 
 ## Statistics
 
-| Method | Path                       | Operation                                                                                      |
-| ------ | -------------------------- | ---------------------------------------------------------------------------------------------- |
-| `POST` | `/adv/v0/normquery/stats`  | [Search Clusters Statistics](/en/reference/api/promotion/post-adv-v0-normquery-stats)          |
-| `GET`  | `/adv/v3/fullstats`        | [Campaigns Statistics](/en/reference/api/promotion/get-adv-v3-fullstats)                       |
-| `POST` | `/adv/v1/stats`            | [Media Campaign Statistics](/en/reference/api/promotion/post-adv-v1-stats)                     |
-| `POST` | `/adv/v1/normquery/stats`  | [Daily Search Clusters Statistics](/en/reference/api/promotion/post-adv-v1-normquery-stats)    |
-| `GET`  | `/api/advert/v4/fullstats` | [Flat Campaign Statistics](/en/reference/api/promotion/get-api-advert-v4-fullstats)            |
-| `GET`  | `/api/advert/v0/positions` | [Listing Positions in Search Results](/en/reference/api/promotion/get-api-advert-v0-positions) |
+| Method | Path                               | Operation                                                                                        |
+| ------ | ---------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `POST` | `/adv/v0/normquery/stats`          | [Search Clusters Statistics](/en/reference/api/promotion/post-adv-v0-normquery-stats)            |
+| `GET`  | `/adv/v3/fullstats`                | [Campaigns Statistics](/en/reference/api/promotion/get-adv-v3-fullstats)                         |
+| `POST` | `/adv/v1/stats`                    | [Media Campaign Statistics](/en/reference/api/promotion/post-adv-v1-stats)                       |
+| `POST` | `/adv/v1/normquery/stats`          | [Daily Search Clusters Statistics](/en/reference/api/promotion/post-adv-v1-normquery-stats)      |
+| `GET`  | `/api/advert/v4/fullstats`         | [Flat Campaign Statistics](/en/reference/api/promotion/get-api-advert-v4-fullstats)              |
+| `GET`  | `/api/advert/v0/positions`         | [Listing Positions in Search Results](/en/reference/api/promotion/get-api-advert-v0-positions)   |
+| `POST` | `/advert/v1/media/campaigns/stats` | [Media Campaign Statistics](/en/reference/api/promotion/post-advert-v1-media-campaigns-stats)    |
+| `POST` | `/advert/v1/media/groups/stats`    | [Advertisement Groups Statistics](/en/reference/api/promotion/post-advert-v1-media-groups-stats) |
+| `POST` | `/advert/v1/media/creatives/stats` | [Creative Statistics](/en/reference/api/promotion/post-advert-v1-media-creatives-stats)          |
 
 ## Search Clusters
 

@@ -13,7 +13,7 @@ POST /api/marketplace/v3/dbw/orders/status/deliver
 
 Метод переводит [сборочные задания](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/getV3DbwOrders) из [статуса](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) `confirm` в статус `complete` — в доставке.
 
-Проверяйте ответ метода. Сборочные задания, переведённые в доставку, вернутся с признаком `"isError":false`. Для остальных сборочных заданий смотрите причину ошибки в массиве `errors`
+Проверяйте ответ метода. Сборочные задания, переведённые в доставку, вернутся с признаком `"isError":false`. Для остальных сборочных заданий смотрите причину ошибки в массиве `errors`.
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для следующих методов DBW:
 
@@ -34,20 +34,20 @@ POST /api/marketplace/v3/dbw/orders/status/deliver
 
 ## Ответы
 
-| Код   | Описание               | Схема                    |
-| ----- | ---------------------- | ------------------------ |
-| `200` | Успешно                | `api.StatusSetResponses` |
-| `400` | Неправильный запрос    | `Error`                  |
-| `401` | Не авторизован         | `object`                 |
-| `402` | Требуется платёж       | `object`                 |
-| `403` | Доступ запрещён        | `Error`                  |
-| `429` | Слишком много запросов | `object`                 |
+| Код   | Описание               | Схема                           |
+| ----- | ---------------------- | ------------------------------- |
+| `200` | Успешно                | `api.StatusSetDeliverResponses` |
+| `400` | Неправильный запрос    | `api.BatchError`                |
+| `401` | Не авторизован         | `object`                        |
+| `402` | Требуется платёж       | `object`                        |
+| `403` | Доступ запрещён        | `api.BatchError`                |
+| `429` | Слишком много запросов | `object`                        |
 
 **Структура `200`:**
 
-- `requestId` `string` — Уникальный ID запроса, содержащего ошибки.
-- `results` `api.StatusSetResponse[]`
-  - `errors` `api.BatchErrorResponse[]` — Детали ошибки
+- `requestId` `string` — Уникальный ID запроса
+- `results` `api.StatusSetDeliverResponse[]`
+  - `errors` `api.BatchErrorDeliverResponse[]` — Детали ошибки
     - `code` `integer<int64>` — Код ошибки: - `404` - `409`
     - `detail` `string` — - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `MetaValidationFail` — ошибки валидации идентификаторов маркировки
     - `metaDetails` `object[]` — Детали ошибки валидации идентификаторов маркировки
@@ -55,13 +55,14 @@ POST /api/marketplace/v3/dbw/orders/status/deliver
       - `value` `string` — Значение идентификатора маркировки
       - `decision` `string` — Статус проверки: - `sgtin` - `sgtinInvalidFormat` — Неверный формат маркировки - `sgtinNotFound` — Маркировка не найдена в [Честном знаке](https://chestnyznak.ru) - `sgtinEmitted` — Маркировка эмитирована - `sgtinApplied` — Не пройдена процедура Ввод в оборот - `sgtinWrittenOff` — Списан - `sgtinRetired` — Выбыл - `sgtinWithdrawn` — Выбыл - `sgtinDisaggregation` — Расформирован - `sgtinDisaggregated` — Расформирован - `sgtinAppliedNotPaid` — Не оплачен - `pending` — Маркировка на проверке
   - `isError` `boolean` — Есть ли ошибки
-  - `orderId` `integer<int64>` — ID сборочного задания с успешно обновлёнными данными
+  - `orderId` `integer<int64>` — ID сборочного задания
 
 **Структура `400`:**
 
-- `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные ошибки
+- `detail` `string` — Детали ошибки
+- `origin` `string` — ID внутреннего сервиса WB
+- `requestId` `string` — Уникальный ID запроса
+- `title` `string` — Заголовок ошибки
 
 **Структура `401`:**
 
@@ -81,9 +82,10 @@ POST /api/marketplace/v3/dbw/orders/status/deliver
 
 **Структура `403`:**
 
-- `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные ошибки
+- `detail` `string` — Детали ошибки
+- `origin` `string` — ID внутреннего сервиса WB
+- `requestId` `string` — Уникальный ID запроса
+- `title` `string` — Заголовок ошибки
 
 **Структура `429`:**
 
@@ -132,7 +134,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v7/orders_dbw"
+	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_dbw"
 )
 
 cfg := wbordersdbw.NewConfiguration()

@@ -1,18 +1,18 @@
 ---
 title: "Заказы DBW"
-description: "Операций модуля `orders-dbw` — 16."
+description: "Операций модуля `orders-dbw` — 18."
 ---
 
 # Заказы DBW · `orders-dbw`
 
-Операций модуля `orders-dbw` — 16.
+Операций модуля `orders-dbw` — 18.
 
 [Документация спецификации ↗](https://dev.wildberries.ru/en/docs/openapi/orders-dbw) · [Все модули](/reference/api/)
 
 С помощью методов Заказы DBW (Деливери WB) вы можете:
 
 - получать информацию о [сборочных заданиях](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders), управлять статусами и отменять сборочные задания
-- получать, добавлять, редактировать и удалять [метаданные](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий
+- получать, добавлять, редактировать и удалять [идентификаторы маркировки](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwLabelIdentifiers) сборочных заданий
 
 Узнать, как использовать методы в бизнес-кейсах, можно в [инструкции](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-036a-7721-98e8-bed5f1a4f72d/zakazy-dbw) по работе с **заказами DBW**
 
@@ -25,10 +25,12 @@ description: "Операций модуля `orders-dbw` — 16."
 | `POST`  | `/api/v3/dbw/orders/delivery-date`              | [Получить дату и время доставки](/reference/api/orders-dbw/post-api-v3-dbw-orders-delivery-date)                      |
 | `POST`  | `/api/marketplace/v3/dbw/orders/client`         | [Информация о покупателе](/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-client)                        |
 | `POST`  | `/api/v3/dbw/orders/status`                     | [Получить статусы сборочных заданий](/reference/api/orders-dbw/post-api-v3-dbw-orders-status)                         |
+| `POST`  | `/api/marketplace/v3/dbw/orders/status/confirm` | [Перевести сборочные задания на сборку](/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-confirm)  |
 | `PATCH` | `/api/v3/dbw/orders/{orderId}/confirm`          | [Перевести на сборку](/reference/api/orders-dbw/patch-api-v3-dbw-orders-orderid-confirm)                              |
 | `POST`  | `/api/v3/dbw/orders/stickers`                   | [Получить стикеры сборочных заданий](/reference/api/orders-dbw/post-api-v3-dbw-orders-stickers)                       |
 | `POST`  | `/api/marketplace/v3/dbw/orders/status/deliver` | [Перевести сборочные задания в доставку](/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-deliver) |
 | `POST`  | `/api/v3/dbw/orders/courier`                    | [Информация о курьере](/reference/api/orders-dbw/post-api-v3-dbw-orders-courier)                                      |
+| `POST`  | `/api/marketplace/v3/dbw/orders/status/cancel`  | [Отменить сборочные задания](/reference/api/orders-dbw/post-api-marketplace-v3-dbw-orders-status-cancel)              |
 | `PATCH` | `/api/v3/dbw/orders/{orderId}/cancel`           | [Отменить сборочное задание](/reference/api/orders-dbw/patch-api-v3-dbw-orders-orderid-cancel)                        |
 
 ## Идентификаторы маркировки DBW
