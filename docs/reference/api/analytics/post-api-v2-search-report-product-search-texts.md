@@ -80,7 +80,7 @@ POST /api/v2/search-report/product/search-texts
       - `current` `integer<int64>` — Текущее количество
       - `dynamics` `integer<int64>` — Динамика по сравнению с предыдущим периодом, %
     - `weekFrequency` `integer<int64>` — Количество обращений с поисковым запросом за неделю
-    - `medianPosition` `object` — Медианная позиция. Учитываются только те позиции, из которых пользователи добавляли товар в корзину или переходили в его карточку. Серединное значение позиции в поисковой выдаче, которое исключает сильные отклонения данных от среднего значения
+    - `medianPosition` `object` — Медианная позиция. Учитываются только те позиции, из которых покупатели добавляли товар в корзину или переходили в его карточку. Серединное значение позиции в поисковой выдаче, которое исключает сильные отклонения данных от среднего значения
       - `current` `integer<int64>` — Текущая медианная позиция
       - `dynamics` `integer<int64>` — Динамика по сравнению с предыдущим периодом, %
     - `avgPosition` `object` — Средняя позиция товара в результатах поиска
@@ -188,7 +188,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v8/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v9/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

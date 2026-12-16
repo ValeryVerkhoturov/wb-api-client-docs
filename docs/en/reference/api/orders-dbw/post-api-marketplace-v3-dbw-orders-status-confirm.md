@@ -40,7 +40,6 @@ For all other assembly orders, see the error reason in the `errors` array.
 | `200` | Success           | `api.StatusSetResponses` |
 | `400` | Bad request       | `api.BatchError`         |
 | `401` | Unauthorized      | `object`                 |
-| `402` | Payment required  | `object`                 |
 | `403` | Access denied     | `api.BatchError`         |
 | `429` | Too many requests | `object`                 |
 
@@ -71,11 +70,6 @@ For all other assembly orders, see the error reason in the `errors` array.
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
 - `timestamp` `string` — Request date and time
-
-**Structure `402`:**
-
-- `title` `string` — Error title
-- `detail` `string` — Error details. The error is only returned to services from the [Solutions for business Catalog](https://dev.wildberries.ru/business-solutions)
 
 **Structure `403`:**
 
@@ -131,7 +125,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_dbw"
+	wbordersdbw "github.com/ValeryVerkhoturov/wb-api-client-go/v9/orders_dbw"
 )
 
 cfg := wbordersdbw.NewConfiguration()

@@ -26,7 +26,7 @@ The method returns a report with [substitutions and incorrect attachments](https
 
 | Name       | In    | Type             | Req. | Description                                                                                              |
 | ---------- | ----- | ---------------- | ---- | -------------------------------------------------------------------------------------------------------- |
-| `dateFrom` | query | `string`         | no   | Report period start. By default the date and time when data for the report was first received is used    |
+| `dateFrom` | query | `string`         | no   | Report period start. By default the date and time when data for the report was first got is used         |
 | `dateTo`   | query | `string`         | yes  | Report period end                                                                                        |
 | `sort`     | query | `string`         | no   | Sorting: - `nmId` — by WB item number - `dtBonus` — by fine date and time - `bonusSumm` — by fine amount |
 | `order`    | query | `string`         | no   | Data order: - `desc` — descending - `asc` — ascending                                                    |
@@ -144,7 +144,7 @@ import (
 	"context"
 	"fmt"
 
-	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v8/reports"
+	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v9/reports"
 )
 
 cfg := wbreports.NewConfiguration()

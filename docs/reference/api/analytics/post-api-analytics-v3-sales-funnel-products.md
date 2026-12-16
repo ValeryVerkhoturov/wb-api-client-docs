@@ -89,7 +89,7 @@ POST /api/analytics/v3/sales-funnel/products
         - `id` `integer<int64>` — ID ярлыка
         - `name` `string` — Название ярлыка
       - `productRating` `number<float32>` — Оценка карточки
-      - `feedbackRating` `number<float32>` — Оценка пользователей
+      - `feedbackRating` `number<float32>` — Оценка покупателей
       - `stocks` `object` — Остатки
         - `wb` `integer<int64>` — Общее количество остатков на складах WB на текущий день, шт.
         - `mp` `integer<int64>` — Общее количество остатков на складах продавца на текущий день, шт.
@@ -325,7 +325,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v8/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v9/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

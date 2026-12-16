@@ -13,7 +13,7 @@ GET /api/v1/analytics/antifraud-details
 
 Returns report with self-purchase deductions. The report is generated on Wednesdays at 7:00 UTC+4 and contains weekly data. Also you can get all data starting from August 2023.
 
-Self-purchase deduction is 30% of item price. Minimum deduction is 100,000 ₽, if the total item cost delivered to the pick-up point is more than 100,000 ₽ per one week.
+Self-purchase deduction is 30% of item price. Minimum deduction is 100,000 ₽, if the total item cost delivered to the pickup point is more than 100,000 ₽ per one week.
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
 
@@ -125,7 +125,7 @@ import (
 	"context"
 	"fmt"
 
-	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v8/reports"
+	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v9/reports"
 )
 
 cfg := wbreports.NewConfiguration()

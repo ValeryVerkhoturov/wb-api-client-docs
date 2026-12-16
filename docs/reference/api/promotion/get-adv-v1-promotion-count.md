@@ -34,7 +34,7 @@ GET /adv/v1/promotion/count
 **Структура `200`:**
 
 - `adverts` `object[]` — Данные по кампаниям
-  - `type` `integer<int64>` — Тип кампании: - `8` — кампания с единой ставкой (**устаревший тип**) - `9` — кампания с единой или ручной ставкой. Тип ставки вы можете получить с помощью метода [Информация о кампаниях](https://dev.wildberries.ru/openapi/promotion#tag/campaigns/operation/getV3Adverts), поле `bid_type`
+  - `type` `integer<int64>` — Тип кампании: - `8` — кампания с единой ставкой (**устаревший тип**) - `9` — кампания с единой или ручной ставкой
   - `status` `integer<int64>` — Статус кампании
   - `count` `integer<int64>` — Количество кампаний
   - `advert_list` `object[]` — Список кампаний
@@ -111,7 +111,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v8/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v9/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

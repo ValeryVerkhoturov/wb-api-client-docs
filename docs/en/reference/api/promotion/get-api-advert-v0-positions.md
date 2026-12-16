@@ -36,7 +36,7 @@ The method returns the median positions of listings in search results and the di
 | `200` | Success             | `V0PositionsResponse`    |
 | `400` | Неправильный запрос | `StandardizedBatchError` |
 | `401` | Unauthorized        | `object`                 |
-| `403` | Access denied       | `object`                 |
+| `403` | Access denied       | `Response4XX`            |
 | `429` | Too many requests   | `object`                 |
 
 **Structure `200`:**
@@ -120,7 +120,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v8/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v9/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

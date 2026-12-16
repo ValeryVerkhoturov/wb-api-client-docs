@@ -62,8 +62,8 @@ POST /api/v2/stocks-report/offices
       - `saleRate` `object` — Оборачиваемость текущих остатков. Особые случаи: 1. `"hours":-1` — бесконечная длительность 2. `"hours":-2` — нулевая длительность 3. `"hours":-3` — нерассчитанная длительность
         - `days` `integer<int32>` — Количество дней
         - `hours` `integer<int32>` — Количество часов
-      - `toClientCount` `integer<int64>` — В пути к клиенту, шт.
-      - `fromClientCount` `integer<int64>` — В пути от клиента, шт.
+      - `toClientCount` `integer<int64>` — В пути к покупателю, шт.
+      - `fromClientCount` `integer<int64>` — В пути от покупателя, шт.
     - `offices` `object[]` — [Данные по складам](https://dev.wildberries.ru/release-notes?id=605)
       - `officeID` `integer<int64>` — [ID склада](https://dev.wildberries.ru/release-notes?id=605)
       - `officeName` `string` — [Название склада](https://dev.wildberries.ru/release-notes?id=605)
@@ -75,8 +75,8 @@ POST /api/v2/stocks-report/offices
             - …
           - `hours` `integer<int32>` — Количество часов
             - …
-        - `toClientCount` `integer<int64>` — В пути к клиенту, шт.
-        - `fromClientCount` `integer<int64>` — В пути от клиента, шт.
+        - `toClientCount` `integer<int64>` — В пути к покупателю, шт.
+        - `fromClientCount` `integer<int64>` — В пути от покупателя, шт.
   - `currency` `Currency`
 
 **Структура `400`:**
@@ -156,7 +156,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v8/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v9/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

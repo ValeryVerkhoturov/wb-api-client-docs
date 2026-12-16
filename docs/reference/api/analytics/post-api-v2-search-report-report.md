@@ -102,7 +102,7 @@ POST /api/v2/search-report/report
         - `current` `integer<int64>` — Текущее количество товаров
         - `dynamics` `integer<int64>` — Динамика по сравнению с предыдущим периодом, %
   - `visibilityInfo` `VisibilityInfo`
-    - `visibility` `object` — Видимость — процент вероятности, что пользователь увидит карточку товара. Зависит от средней позиции
+    - `visibility` `object` — Видимость — процент вероятности, что покупатель увидит карточку товара. Зависит от средней позиции
       - `current` `integer<int64>` — Видимость в текущий период
       - `dynamics` `integer<int64>` — Динамика по сравнению с предыдущим периодом, %
     - `openCard` `object` — Количество переходов в карточку товара из поиска
@@ -263,7 +263,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v8/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v9/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

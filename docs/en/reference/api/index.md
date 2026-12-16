@@ -1,11 +1,11 @@
 ---
 title: "API reference"
-description: "All 312 Wildberries Seller API operations, grouped into the package's 13 modules. Pages are generated from the OpenAPI specs and from the generated client sources, so every call example matches the code of the same release."
+description: "All 314 Wildberries Seller API operations, grouped into the package's 13 modules. Pages are generated from the OpenAPI specs and from the generated client sources, so every call example matches the code of the same release."
 ---
 
 # API reference
 
-All 312 Wildberries Seller API operations, grouped into the package's 13 modules. Pages are generated from the OpenAPI specs and from the generated client sources, so every call example matches the code of the same release.
+All 314 Wildberries Seller API operations, grouped into the package's 13 modules. Pages are generated from the OpenAPI specs and from the generated client sources, so every call example matches the code of the same release.
 
 | Module                                                  | Category                 | Operations |
 | ------------------------------------------------------- | ------------------------ | ---------- |
@@ -16,7 +16,7 @@ All 312 Wildberries Seller API operations, grouped into the package's 13 modules
 | [`dbs`](/en/reference/api/dbs/)                         | DBS                      | 21         |
 | [`in-store-pickup`](/en/reference/api/in-store-pickup/) | In-Store Pickup          | 18         |
 | [`orders-fbw`](/en/reference/api/orders-fbw/)           | FBW Supplies             | 14         |
-| [`promotion`](/en/reference/api/promotion/)             | Marketing and Promotion  | 47         |
+| [`promotion`](/en/reference/api/promotion/)             | Marketing and Promotion  | 49         |
 | [`communications`](/en/reference/api/communications/)   | Customer Communication   | 25         |
 | [`rates`](/en/reference/api/rates/)                     | Rates                    | 5          |
 | [`analytics`](/en/reference/api/analytics/)             | Analytics and Data       | 20         |

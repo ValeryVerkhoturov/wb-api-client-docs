@@ -1,11 +1,11 @@
 ---
 title: "Маркетинг и продвижение"
-description: "Операций модуля `promotion` — 47."
+description: "Операций модуля `promotion` — 49."
 ---
 
 # Маркетинг и продвижение · `promotion`
 
-Операций модуля `promotion` — 47.
+Операций модуля `promotion` — 49.
 
 [Документация спецификации ↗](https://dev.wildberries.ru/en/docs/openapi/promotion) · [Все модули](/reference/api/)
 
@@ -54,6 +54,8 @@ description: "Операций модуля `promotion` — 47."
 | `GET`   | `/api/advert/v1/config`               | [Конфигурационные значения продвижения](/reference/api/promotion/get-api-advert-v1-config)                                         |
 | `GET`   | `/api/advert/v0/daily-limits`         | [Получить настройки дневных лимитов кампаний](/reference/api/promotion/get-api-advert-v0-daily-limits)                             |
 | `PUT`   | `/api/advert/v0/daily-limits`         | [Настройка дневных лимитов кампаний](/reference/api/promotion/put-api-advert-v0-daily-limits)                                      |
+| `GET`   | `/api/advert/v0/autobid`              | [Получить настройки автобиддера](/reference/api/promotion/get-api-advert-v0-autobid)                                               |
+| `PUT`   | `/api/advert/v0/autobid`              | [Управление автобиддером](/reference/api/promotion/put-api-advert-v0-autobid)                                                      |
 
 ## Финансы
 

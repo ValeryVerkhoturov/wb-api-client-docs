@@ -57,7 +57,7 @@ POST /api/analytics/v1/stocks-report/seller-warehouses
     - `warehouseId` `integer<int64>` — ID склада
     - `warehouseName` `string` — Название склада
     - `regionName` `string` — Регион отгрузки
-    - `quantity` `integer<int64>` — Количество товара на складе, доступное клиентам для добавления в корзину
+    - `quantity` `integer<int64>` — Количество товара на складе, доступное покупателям для добавления в корзину
 
 **Структура `400`:**
 
@@ -136,7 +136,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v8/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v9/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

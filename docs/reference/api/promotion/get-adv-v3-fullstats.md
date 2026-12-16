@@ -1,6 +1,6 @@
 ---
 title: "Статистика кампаний"
-description: "Метод формирует статистику для кампаний независимо от типа."
+description: "Метод будет отключен 8 февраля."
 ---
 
 # Статистика кампаний
@@ -11,11 +11,7 @@ GET /adv/v3/fullstats
 
 **База:** `https://advert-api.wildberries.ru` · **Модуль:** [`promotion`](/reference/api/promotion/) · **Раздел:** Статистика · [Документация спецификации ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/statistics/operation/getV3Fullstats)
 
-Метод формирует статистику для кампаний независимо от типа.
-
-Максимальный период в запросе — 31 день.
-
-Для кампаний в статусах `7`, `9` и `11`.
+Метод будет отключен [8 февраля](https://dev.wildberries.ru/release-notes?id=624).
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 
@@ -185,7 +181,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v8/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v9/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

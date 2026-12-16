@@ -34,12 +34,14 @@ Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/aut
 
 **Structure `200`:**
 
+- `cpcMaxBid` `integer<int64>` — Maximum bid in minor currency units — 0.01 of the base unit of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency for CPC campaigns
+- `cpcStep` `integer<int64>` — Bid step in minor currency units — 0.01 of the base unit of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency for CPC campaigns
+- `cpmMaxBid` `integer<int64>` — Maximum bid in minor currency units — 0.01 of the base unit of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency for CPM campaigns
+- `cpmStep` `integer<int64>` — Bid step in minor currency units — 0.01 of the base unit of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency for CPM campaigns
 - `currency` `string<ISO 4217>` — Currency of the [seller account](https://cmp.wildberries.ru/campaigns/finances)
 - `currencyCode` `integer<int64>` — Currency code of the [seller account](https://cmp.wildberries.ru/campaigns/finances)
-- `cpmStep` `integer<int64>` — Bid step in minor currency units — 0.01 of the base unit of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency for CPM campaigns
-- `cpcStep` `integer<int64>` — Bid step in minor currency units — 0.01 of the base unit of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency for CPC campaigns
-- `minTopUp` `integer<int64>` — Minimum amount of replenishment of the campaign budget in minor currency units — 0.01 of the base unit of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency. For example, the minimum budget top-up amount with `"minTopUp": 10000` and `"currency": "UZS"` — 100 Uzbek sums
 - `minDailyLimit` `integer<int64>` — Minimum allowed daily limit amount, regardless of the campaign bids. Specified in minor currency units — 0.01 of the base currency of the [seller account](https://cmp.wildberries.ru/campaigns/finances)
+- `minTopUp` `integer<int64>` — Minimum amount of replenishment of the campaign budget in minor currency units — 0.01 of the base unit of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency. For example, the minimum budget top-up amount with `"minTopUp": 10000` and `"currency": "UZS"` — 100 Uzbek sums
 
 **Structure `401`:**
 
@@ -110,7 +112,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v8/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v9/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

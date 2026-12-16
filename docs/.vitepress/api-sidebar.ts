@@ -962,6 +962,14 @@ export const apiSidebar: Record<string, DefaultTheme.SidebarItem[]> = {
           link: "/reference/api/promotion/get-api-advert-v0-positions",
         },
         {
+          text: "Получить настройки автобиддера",
+          link: "/reference/api/promotion/get-api-advert-v0-autobid",
+        },
+        {
+          text: "Управление автобиддером",
+          link: "/reference/api/promotion/put-api-advert-v0-autobid",
+        },
+        {
           text: "Статистика медиакампаний",
           link: "/reference/api/promotion/post-advert-v1-media-campaigns-stats",
         },
@@ -2292,6 +2300,14 @@ export const apiSidebar: Record<string, DefaultTheme.SidebarItem[]> = {
         {
           text: "Listing Positions in Search Results",
           link: "/en/reference/api/promotion/get-api-advert-v0-positions",
+        },
+        {
+          text: "Get Autobidder Settings",
+          link: "/en/reference/api/promotion/get-api-advert-v0-autobid",
+        },
+        {
+          text: "Manage Autobidder",
+          link: "/en/reference/api/promotion/put-api-advert-v0-autobid",
         },
         {
           text: "Media Campaign Statistics",

@@ -58,9 +58,9 @@ POST /api/analytics/v1/stocks-report/wb-warehouses
     - `warehouseId` `integer<int64>` — [ID склада](https://dev.wildberries.ru/release-notes?id=605)
     - `warehouseName` `string` — [Название склада](https://dev.wildberries.ru/release-notes?id=605)
     - `regionName` `string` — [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
-    - `quantity` `integer<int64>` — Количество товара на складе, доступное клиентам для добавления в корзину
-    - `inWayToClient` `integer<int64>` — В пути к клиенту
-    - `inWayFromClient` `integer<int64>` — В пути от клиента
+    - `quantity` `integer<int64>` — Количество товара на складе, доступное покупателям для добавления в корзину
+    - `inWayToClient` `integer<int64>` — В пути к покупателю
+    - `inWayFromClient` `integer<int64>` — В пути от покупателя
 
 **Структура `400`:**
 
@@ -139,7 +139,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v8/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v9/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

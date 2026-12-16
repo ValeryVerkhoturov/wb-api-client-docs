@@ -1,6 +1,6 @@
 ---
 title: "Add Shipping Units to the Supply"
-description: "Adds the required number of shipping units to the supply."
+description: "Adds the required number of shipping units to the supply. One shipping unit can contain only one order."
 ---
 
 # Add Shipping Units to the Supply
@@ -11,10 +11,10 @@ POST /api/v3/supplies/{supplyId}/trbx
 
 **Base URL:** `https://marketplace-api.wildberries.ru` · **Module:** [`orders-fbs`](/en/reference/api/orders-fbs/) · **Section:** FBS Supplies · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/orders-fbs#tag/fbsSupplies/operation/postV3SuppliesSupplyIdTrbx)
 
-Adds the required number of shipping units to the supply.
+Adds the required number of shipping [units](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx) to the [supply](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId). One shipping unit can contain only one order.
 
 You should add shipping units only to supplies dispatched to the pickup points.
-You can add shipping units to an open supply only. One shipping unit can contain several orders. For example, if a supply has 10 orders, distribute them into boxes: the system will allow creating no more than 5 shipping units. For 20 orders — no more than 10 shipping units, for 100 — no more than 50.
+You can add shipping units to an open supply only.
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for **FBS assembly orders, supplies, passes and auto-return settings** methods:
 
@@ -130,7 +130,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

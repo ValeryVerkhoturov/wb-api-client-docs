@@ -84,8 +84,8 @@ POST /api/v2/stocks-report/products/sizes
       - `avgStockTurnover` `object` — Оборачиваемость средних остатков. Особые случаи: 1. `"hours":-1` — бесконечная длительность 2. `"hours":-2` — нулевая длительность 3. `"hours":-3` — нерассчитанная длительность
         - `days` `integer<int32>` — Количество дней
         - `hours` `integer<int32>` — Количество часов
-      - `toClientCount` `integer<int64>` — В пути к клиенту, шт.
-      - `fromClientCount` `integer<int64>` — В пути от клиента, шт.
+      - `toClientCount` `integer<int64>` — В пути к покупателю, шт.
+      - `fromClientCount` `integer<int64>` — В пути от покупателя, шт.
       - `officeMissingTime` `object` — Время отсутствия товара на складе. Особые случаи: 1. `"hours":-1` — бесконечная длительность 2. `"hours":-2` — нулевая длительность 3. `"hours":-3` — нерассчитанная длительность 4. `"hours":-4` — отсутствие в течение всего периода
         - `days` `integer<int32>` — Количество дней
         - `hours` `integer<int32>` — Количество часов
@@ -126,8 +126,8 @@ POST /api/v2/stocks-report/products/sizes
             - …
           - `hours` `integer<int32>` — Количество часов
             - …
-        - `toClientCount` `integer<int64>` — В пути к клиенту, шт.
-        - `fromClientCount` `integer<int64>` — В пути от клиента, шт.
+        - `toClientCount` `integer<int64>` — В пути к покупателю, шт.
+        - `fromClientCount` `integer<int64>` — В пути от покупателя, шт.
         - `officeMissingTime` `object` — Время отсутствия товара на складе. Особые случаи: 1. `"hours":-1` — бесконечная длительность 2. `"hours":-2` — нулевая длительность 3. `"hours":-3` — нерассчитанная длительность 4. `"hours":-4` — отсутствие в течение всего периода
           - `days` `integer<int32>` — Количество дней
             - …
@@ -156,8 +156,8 @@ POST /api/v2/stocks-report/products/sizes
       - `avgStockTurnover` `object` — Оборачиваемость средних остатков. Особые случаи: 1. `"hours":-1` — бесконечная длительность 2. `"hours":-2` — нулевая длительность 3. `"hours":-3` — нерассчитанная длительность
         - `days` `integer<int32>` — Количество дней
         - `hours` `integer<int32>` — Количество часов
-      - `toClientCount` `integer<int64>` — В пути к клиенту, шт.
-      - `fromClientCount` `integer<int64>` — В пути от клиента, шт.
+      - `toClientCount` `integer<int64>` — В пути к покупателю, шт.
+      - `fromClientCount` `integer<int64>` — В пути от покупателя, шт.
       - `officeMissingTime` `object` — Время отсутствия товара на складе. Особые случаи: 1. `"hours":-1` — бесконечная длительность 2. `"hours":-2` — нулевая длительность 3. `"hours":-3` — нерассчитанная длительность 4. `"hours":-4` — отсутствие в течение всего периода
         - `days` `integer<int32>` — Количество дней
         - `hours` `integer<int32>` — Количество часов
@@ -247,7 +247,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v8/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v9/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

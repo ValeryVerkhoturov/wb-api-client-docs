@@ -35,7 +35,7 @@ PATCH /api/marketplace/v3/fbs/supplies/shipping-method
 `application/json` — схема `object`, обязательно
 
 - `data` `UpdateSupplyShippingMethod[]` (обязательно)
-  - `shippingDt` `string` (обязательно) — Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`
+  - `shippingDt` `string` — Планируемая дата отгрузки поставки, формат `YYYY-MM-DD`. Обязательно для заказов МГТ ("cargoType":1) и КГТ+ ("cargoType":3)
   - `shippingPointId` `integer<int64>` (обязательно) — ID пункта отгрузки. Можно получить с помощью [отдельного метода](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
   - `shippingType` `string` = `selfShipping` | `transportCompany` (обязательно) — Способ доставки до пункта отгрузки: - `selfShipping` — доставка силами продавца - `transportCompany` — доставка через транспортную компанию. Для этого способа обязательно [укажите ID ЭТрН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) — электронной транспортной накладной — в поле `waybillUuid`
   - `supplyId` `string` (обязательно) — ID поставки
@@ -142,7 +142,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

@@ -1,11 +1,11 @@
 ---
 title: "Marketing and Promotion"
-description: "Module `promotion` has 47 operations."
+description: "Module `promotion` has 49 operations."
 ---
 
 # Marketing and Promotion · `promotion`
 
-Module `promotion` has 47 operations.
+Module `promotion` has 49 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/promotion) · [All modules](/en/reference/api/)
 
@@ -52,6 +52,8 @@ Using the methods from this section, you can:
 | `GET`   | `/api/advert/v1/config`               | [Promotion Configuration Values](/en/reference/api/promotion/get-api-advert-v1-config)                               |
 | `GET`   | `/api/advert/v0/daily-limits`         | [Get Campaign Daily Limits Settings](/en/reference/api/promotion/get-api-advert-v0-daily-limits)                     |
 | `PUT`   | `/api/advert/v0/daily-limits`         | [Set Campaign Daily Limits](/en/reference/api/promotion/put-api-advert-v0-daily-limits)                              |
+| `GET`   | `/api/advert/v0/autobid`              | [Get Autobidder Settings](/en/reference/api/promotion/get-api-advert-v0-autobid)                                     |
+| `PUT`   | `/api/advert/v0/autobid`              | [Manage Autobidder](/en/reference/api/promotion/put-api-advert-v0-autobid)                                           |
 
 ## Finances
 

@@ -28,11 +28,11 @@ For campaigns in statuses `7`, `9` and `11`.
 
 ## Parameters
 
-| Name        | In    | Type               | Req. | Description                      |
-| ----------- | ----- | ------------------ | ---- | -------------------------------- |
-| `advertIds` | query | `integer<int64>[]` | yes  | List of advertising campaign IDs |
-| `beginDate` | query | `string`           | yes  | Start date for the interval      |
-| `endDate`   | query | `string`           | yes  | End date for the interval        |
+| Name        | In    | Type               | Req. | Description                 |
+| ----------- | ----- | ------------------ | ---- | --------------------------- |
+| `advertIds` | query | `integer<int64>[]` | yes  | List of campaign IDs        |
+| `beginDate` | query | `string`           | yes  | Start date for the interval |
+| `endDate`   | query | `string`           | yes  | End date for the interval   |
 
 ## Responses
 
@@ -143,7 +143,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v8/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v9/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

@@ -50,7 +50,7 @@ Returns the report by task ID
 - `barcode` `string` — SKU
 - `techSize` `string` — Size
 - `volume` `number` — Volume, L
-- `warehouses` `object[]` — Inventory and to and from the client. It will be included in the response only if `quantity` is non-zero
+- `warehouses` `object[]` — Warehouses inventory and items to and from the buyer. It will be included in the response only if `quantity` is non-zero
   - `warehouseName` `string` — Warehouse name
   - `quantity` `integer<int64>` — Quantity
 
@@ -142,7 +142,7 @@ import (
 	"context"
 	"fmt"
 
-	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v8/reports"
+	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v9/reports"
 )
 
 cfg := wbreports.NewConfiguration()

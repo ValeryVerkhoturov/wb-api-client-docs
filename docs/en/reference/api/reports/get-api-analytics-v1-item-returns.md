@@ -24,13 +24,14 @@ Returns a list of [item returns to the seller](https://seller.wildberries.ru/ret
 
 ## Parameters
 
-| Name       | In    | Type            | Req. | Description                                                                                          |
-| ---------- | ----- | --------------- | ---- | ---------------------------------------------------------------------------------------------------- |
-| `dateFrom` | query | `string`        | yes  | Beginning date of the reporting period                                                               |
-| `dateTo`   | query | `string`        | yes  | End date of the reporting period                                                                     |
-| `status`   | query | `string`        | no   | Return status: - `archive` — archive - `active` — active                                             |
-| `limit`    | query | `integer<date>` | no   | Number of returns in the response                                                                    |
-| `offset`   | query | `integer<date>` | no   | How many results to skip. For example, for the value 10, the response will start with the 11 element |
+| Name       | In    | Type            | Req. | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ---------- | ----- | --------------- | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dateFrom` | query | `string`        | yes  | Beginning date of the reporting period                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `dateTo`   | query | `string`        | yes  | End date of the reporting period                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `status`   | query | `string`        | no   | Return status: - `archive` — archive - `active` — active                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `limit`    | query | `integer<date>` | no   | Number of returns in the response                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `offset`   | query | `integer<date>` | no   | How many results to skip. For example, for the value 10, the response will start with the 11 element                                                                                                                                                                                                                                                                                                                                                                                  |
+| `locale`   | query | `string`        | no   | Language of the `returnType`, `returnStatus`, `subjectName`, and `repaymentMethod` response fields: - `ru` — Russian - `en` — English - `zh` — Chinese - `hy` — Armenian - `ka` — Georgian - `kk` — Kazakh - `tg` — Tajik - `tr` — Turkish - `uz` — Uzbek At the same time, in the `dstOfficeAddress` field: - addresses outside the Russian Federation are returned in English for any `locale' other than `ru` - addresses in the Russian Federation are always returned in Russian |
 
 ## Responses
 
@@ -49,11 +50,11 @@ Returns a list of [item returns to the seller](https://seller.wildberries.ru/ret
 - `report` `object[]` — Report
   - `sku` `string` — SKU
   - `brand` `string` — Brand
-  - `completedDt` `string` — Date and time the seller received the return
-  - `dstOfficeAddress` `string` — Address of pick-up point where the seller receives returns
-  - `kiz` `string` — Labeling code [Chestny ZNAK](https://chestnyznak.ru/en)
-  - `dstOfficeId` `integer<int64>` — ID of pick-up point where the seller receives returns
+  - `completedDt` `string` — Date and time the seller got the return
+  - `dstOfficeAddress` `string` — Address of pickup point where the seller gets returns
+  - `dstOfficeId` `integer<int64>` — ID of pickup point where the seller gets returns
   - `expiredDt` `string` — Expiration date and time of the storage period
+  - `kiz` `string` — Labeling code [Chestny ZNAK](https://chestnyznak.ru/en)
   - `nmId` `integer<int64>` — WB item number
   - `orderDt` `string` — Date of the return order
   - `orderId` `integer<int64>` — Assembly order ID
@@ -66,6 +67,8 @@ Returns a list of [item returns to the seller](https://seller.wildberries.ru/ret
   - `stickerId` `string` — Sticker of the return order
   - `subjectName` `string` — Subcategory
   - `techSize` `string` — Size
+  - `repaymentMethod` `string` — Return method. Only for cross-border returns
+  - `trackingNumber` `string` — Tracking No. Only for cross-border returns
 
 **Structure `400`:**
 
@@ -114,7 +117,7 @@ from wb_api_client.reports.api import ReportsApi
 cfg = Configuration(access_token="<your WB JWT>")
 api = ReportsApi(ApiClient(cfg))
 
-result = api.get_v1_item_returns(date_from=..., date_to=..., status=..., limit=..., offset=...)
+result = api.get_v1_item_returns(date_from=..., date_to=..., status=..., limit=..., offset=..., locale=...)
 print(result)
 ```
 
@@ -128,7 +131,7 @@ const cfg = new Configuration({});
 cfg.setAccessToken("<your WB JWT>");
 const api = new ReportsApi(cfg);
 
-const { data } = await api.getV1ItemReturns(dateFrom, dateTo, status, limit, offset);
+const { data } = await api.getV1ItemReturns(dateFrom, dateTo, status, limit, offset, locale);
 console.log(data);
 ```
 
@@ -137,7 +140,7 @@ import (
 	"context"
 	"fmt"
 
-	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v8/reports"
+	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v9/reports"
 )
 
 cfg := wbreports.NewConfiguration()
@@ -160,7 +163,7 @@ ApiClient client = new ApiClient();
 client.setAccessToken(new SecretString("<your WB JWT>"));
 ReportsApi api = new ReportsApi(client);
 
-System.out.println(api.getV1ItemReturns(dateFrom, dateTo, status, limit, offset));
+System.out.println(api.getV1ItemReturns(dateFrom, dateTo, status, limit, offset, locale));
 ```
 
 ```php [PHP]
@@ -205,7 +208,7 @@ async fn main() {
     let mut cfg = Configuration::new();
     cfg.set_access_token("<your WB JWT>");
 
-    let result = reports_api::get_v1_item_returns(&cfg, date_from, date_to, status, limit, offset).await;
+    let result = reports_api::get_v1_item_returns(&cfg, date_from, date_to, status, limit, offset, locale).await;
     println!("{:#?}", result);
 }
 ```

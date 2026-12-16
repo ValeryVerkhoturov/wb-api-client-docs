@@ -45,6 +45,7 @@ GET /api/advert/v3/adverts
 | `200` | Успешно                | `V3GetAdvertsResponse` |
 | `400` | Неправильный запрос    | `response400`          |
 | `401` | Не авторизован         | `object`               |
+| `403` | Доступ запрещён        | `object`               |
 | `429` | Слишком много запросов | `object`               |
 
 **Структура `200`:**
@@ -68,7 +69,7 @@ GET /api/advert/v3/adverts
       - `name` `string` — Название предмета
     - `bids` `V3AdvertBidsKopecks[]` — Ставки
       - `type` `V3Placements`
-      - `value` `integer<int64>` — Ставка
+      - `value` `integer<int64>` — Ставка в разменных единицах — 0,01 от базовой валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
   - `currency` `string<ISO 4217>` — Код валюты
   - `restrictions` `object` — Ограничения кампании
     - `canChangeNms` `boolean` — Можно ли изменять список товаров кампании: - `true` — да - `false` — нет
@@ -88,6 +89,17 @@ GET /api/advert/v3/adverts
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
 - `requestId` `string` — Уникальный ID запроса
+- `origin` `string` — ID внутреннего сервиса WB
+- `status` `number` — HTTP статус-код
+- `statusText` `string` — Расшифровка HTTP статус-кода
+- `timestamp` `string` — Дата и время запроса
+
+**Структура `403`:**
+
+- `title` `string` — Заголовок ошибки
+- `detail` `string` — Детали ошибки
+- `code` `string` — Внутренний код ошибки
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -140,7 +152,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v8/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v9/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

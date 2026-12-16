@@ -24,13 +24,14 @@ GET /api/analytics/v1/item-returns
 
 ## Параметры
 
-| Имя        | Где   | Тип             | Обяз. | Описание                                                                             |
-| ---------- | ----- | --------------- | ----- | ------------------------------------------------------------------------------------ |
-| `dateFrom` | query | `string`        | да    | Дата начала отчётного периода                                                        |
-| `dateTo`   | query | `string`        | да    | Дата окончания отчётного периода                                                     |
-| `status`   | query | `string`        | нет   | Статус возврата: - `archive` — архивный - `active` — активный                        |
-| `limit`    | query | `integer<date>` | нет   | Количество возвратов в ответе                                                        |
-| `offset`   | query | `integer<date>` | нет   | Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента |
+| Имя        | Где   | Тип             | Обяз. | Описание                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ---------- | ----- | --------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dateFrom` | query | `string`        | да    | Дата начала отчётного периода                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `dateTo`   | query | `string`        | да    | Дата окончания отчётного периода                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `status`   | query | `string`        | нет   | Статус возврата: - `archive` — архивный - `active` — активный                                                                                                                                                                                                                                                                                                                                                                                 |
+| `limit`    | query | `integer<date>` | нет   | Количество возвратов в ответе                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `offset`   | query | `integer<date>` | нет   | Сколько элементов пропустить. Например, для значения 10 ответ начнется с 11 элемента                                                                                                                                                                                                                                                                                                                                                          |
+| `locale`   | query | `string`        | нет   | Язык полей ответа `returnType`, `returnStatus`, `subjectName` и `repaymentMethod`: - `ru` — русский - `en` — английский - `zh` — китайский - `hy` — армянский - `ka` — грузинский - `kk` — казахский - `tg` — таджикский - `tr` — турецкий - `uz` — узбекский При этом в поле `dstOfficeAddress`: - адреса за пределами РФ возвращаются на английском языке при любом `locale`, кроме `ru` - адреса в РФ всегда возвращаются на русском языке |
 
 ## Ответы
 
@@ -51,9 +52,9 @@ GET /api/analytics/v1/item-returns
   - `brand` `string` — Бренд
   - `completedDt` `string` — Дата и время выдачи возврата продавцу
   - `dstOfficeAddress` `string` — Адрес ПВЗ для выдачи возврата продавцу
-  - `kiz` `string` — Код маркировки [Честного знака](https://честныйзнак.рф/)
   - `dstOfficeId` `integer<int64>` — ID ПВЗ для выдачи возврата продавцу
   - `expiredDt` `string` — Дата и время истечения срока хранения возврата
+  - `kiz` `string` — Код маркировки [Честного знака](https://честныйзнак.рф/)
   - `nmId` `integer<int64>` — Артикул WB
   - `orderDt` `string` — Дата заказа на возврат
   - `orderId` `integer<int64>` — ID сборочного задания
@@ -66,6 +67,8 @@ GET /api/analytics/v1/item-returns
   - `stickerId` `string` — Стикер заказа на возврат
   - `subjectName` `string` — Предмет
   - `techSize` `string` — Размер
+  - `repaymentMethod` `string` — Способ возврата. Только для трансграничных возвратов
+  - `trackingNumber` `string` — Трек-номер. Только для трансграничных возвратов
 
 **Структура `400`:**
 
@@ -114,7 +117,7 @@ from wb_api_client.reports.api import ReportsApi
 cfg = Configuration(access_token="<ваш JWT WB>")
 api = ReportsApi(ApiClient(cfg))
 
-result = api.get_v1_item_returns(date_from=..., date_to=..., status=..., limit=..., offset=...)
+result = api.get_v1_item_returns(date_from=..., date_to=..., status=..., limit=..., offset=..., locale=...)
 print(result)
 ```
 
@@ -128,7 +131,7 @@ const cfg = new Configuration({});
 cfg.setAccessToken("<ваш JWT WB>");
 const api = new ReportsApi(cfg);
 
-const { data } = await api.getV1ItemReturns(dateFrom, dateTo, status, limit, offset);
+const { data } = await api.getV1ItemReturns(dateFrom, dateTo, status, limit, offset, locale);
 console.log(data);
 ```
 
@@ -137,7 +140,7 @@ import (
 	"context"
 	"fmt"
 
-	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v8/reports"
+	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v9/reports"
 )
 
 cfg := wbreports.NewConfiguration()
@@ -160,7 +163,7 @@ ApiClient client = new ApiClient();
 client.setAccessToken(new SecretString("<ваш JWT WB>"));
 ReportsApi api = new ReportsApi(client);
 
-System.out.println(api.getV1ItemReturns(dateFrom, dateTo, status, limit, offset));
+System.out.println(api.getV1ItemReturns(dateFrom, dateTo, status, limit, offset, locale));
 ```
 
 ```php [PHP]
@@ -205,7 +208,7 @@ async fn main() {
     let mut cfg = Configuration::new();
     cfg.set_access_token("<ваш JWT WB>");
 
-    let result = reports_api::get_v1_item_returns(&cfg, date_from, date_to, status, limit, offset).await;
+    let result = reports_api::get_v1_item_returns(&cfg, date_from, date_to, status, limit, offset, locale).await;
     println!("{:#?}", result);
 }
 ```

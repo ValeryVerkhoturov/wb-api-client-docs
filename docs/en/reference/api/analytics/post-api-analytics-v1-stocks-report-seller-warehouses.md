@@ -57,7 +57,7 @@ The data is updated once every 30 minutes.
     - `warehouseId` `integer<int64>` — Warehouse ID
     - `warehouseName` `string` — Warehouse name
     - `regionName` `string` — Dispatch region
-    - `quantity` `integer<int64>` — Warehouse inventory available to clients to add to cart
+    - `quantity` `integer<int64>` — Warehouse inventory available to buyers to add to cart
 
 **Structure `400`:**
 
@@ -136,7 +136,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v8/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v9/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

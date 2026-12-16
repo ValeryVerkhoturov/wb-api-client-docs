@@ -35,7 +35,7 @@ Available only for sellers from the Russian Federation.
 `application/json` — schema `object`, required
 
 - `data` `UpdateSupplyShippingMethod[]` (required)
-  - `shippingDt` `string` (required) — Planned supply dispatch date, format `YYYY-MM-DD`
+  - `shippingDt` `string` — Planned supply dispatch date, format `YYYY-MM-DD`. Required for orders for small-sized items ("cargoType":1) and dimensional cargo+ ("cargoType":3)
   - `shippingPointId` `integer<int64>` (required) — Dispatch point ID. You can get it using a [separate method](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3FbsShippingPoints)
   - `shippingType` `string` = `selfShipping` | `transportCompany` (required) — Type of dispatch to the dispatch point: - `selfShipping` — dispatch at the seller's expense - `transportCompany` — delivery via a transport company. For this dispatch type, specify the [electronic waybill ID](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill) in the `waybillUuid` field
   - `supplyId` `string` (required) — Supply ID
@@ -142,7 +142,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v8/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

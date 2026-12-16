@@ -62,8 +62,8 @@ The report data is updated once every 2 hours.
       - `saleRate` `object` — Current DSI. Special cases: 1) `"hours":-1` — infinite duration 2) `"hours":-2` — zero duration 3) `"hours":-3` — uncalculated duration
         - `days` `integer<int32>` — Number of days
         - `hours` `integer<int32>` — Number of hours
-      - `toClientCount` `integer<int64>` — On the way to user
-      - `fromClientCount` `integer<int64>` — On the way from user
+      - `toClientCount` `integer<int64>` — On the way to buyer
+      - `fromClientCount` `integer<int64>` — On the way from buyer
     - `offices` `object[]` — [Warehouse data](https://dev.wildberries.ru/en/release-notes?id=605)
       - `officeID` `integer<int64>` — [Warehouse ID](https://dev.wildberries.ru/en/release-notes?id=605)
       - `officeName` `string` — [Warehouse name](https://dev.wildberries.ru/en/release-notes?id=605)
@@ -75,8 +75,8 @@ The report data is updated once every 2 hours.
             - …
           - `hours` `integer<int32>` — Number of hours
             - …
-        - `toClientCount` `integer<int64>` — On the way to user
-        - `fromClientCount` `integer<int64>` — On the way from user
+        - `toClientCount` `integer<int64>` — On the way to buyer
+        - `fromClientCount` `integer<int64>` — On the way from buyer
   - `currency` `Currency`
 
 **Structure `400`:**
@@ -156,7 +156,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v8/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v9/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

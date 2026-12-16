@@ -36,7 +36,7 @@ GET /api/advert/v0/positions
 | `200` | Успешно                | `V0PositionsResponse`    |
 | `400` | Неправильный запрос    | `StandardizedBatchError` |
 | `401` | Не авторизован         | `object`                 |
-| `403` | Доступ запрещён        | `object`                 |
+| `403` | Доступ запрещён        | `Response4XX`            |
 | `429` | Слишком много запросов | `object`                 |
 
 **Структура `200`:**
@@ -120,7 +120,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v8/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v9/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

@@ -132,7 +132,7 @@ import (
 	"context"
 	"fmt"
 
-	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v8/finances"
+	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v9/finances"
 )
 
 cfg := wbfinances.NewConfiguration()

@@ -80,7 +80,7 @@ The report data is updated once every 2 hours.
       - `current` `integer<int64>` — Current number
       - `dynamics` `integer<int64>` — Dynamics compared to the previous period (%)
     - `weekFrequency` `integer<int64>` — Number of the search text requests per week
-    - `medianPosition` `object` — Median position. Only positions from which users added the item to the cart or visited its page are considered. It is the middle value of the position in search results, which excludes significant deviations from the average
+    - `medianPosition` `object` — Median position. Only positions from which buyers added the item to the cart or visited its page are considered. It is the middle value of the position in search results, which excludes significant deviations from the average
       - `current` `integer<int64>` — Current number
       - `dynamics` `integer<int64>` — Dynamics compared to the previous period (%)
     - `avgPosition` `object` — Average item position in search results
@@ -188,7 +188,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v8/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v9/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

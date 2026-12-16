@@ -20,7 +20,7 @@ The `srid` field should be used to identify the order.
 Data storage is guaranteed for no more than 90 days from the date of order.
 
 The responses do not include orders for which payment was not confirmed. For example, it could be orders with delayed payments or installment payments. However, if there are sales for such orders, you can get it using [details for the sales reports](https://dev.wildberries.ru/openapi/documents-and-accounting#tag/financialReports).
-To receive all completed orders, use [Order Feed](https://dev.wildberries.ru/openapi/analytics#tag/orderFeed).
+To get all completed orders, use [Order Feed](https://dev.wildberries.ru/openapi/analytics#tag/orderFeed).
 
 The data in this report is preliminary and is used for operational monitoring
 
@@ -161,7 +161,7 @@ import (
 	"context"
 	"fmt"
 
-	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v8/reports"
+	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v9/reports"
 )
 
 cfg := wbreports.NewConfiguration()

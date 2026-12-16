@@ -1,6 +1,6 @@
 ---
 title: "Campaigns Statistics"
-description: "The method generates statistics for campaigns, regardless of their type."
+description: "The deprecated method will be disabled on February 8."
 ---
 
 # Campaigns Statistics
@@ -11,11 +11,7 @@ GET /adv/v3/fullstats
 
 **Base URL:** `https://advert-api.wildberries.ru` · **Module:** [`promotion`](/en/reference/api/promotion/) · **Section:** Statistics · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/statistics/operation/getV3Fullstats)
 
-The method generates statistics for campaigns, regardless of their type.
-
-The maximum period in a request is 31 days.
-
-For campaigns in statuses `7`, `9` and `11`.
+The deprecated method will be disabled on [February 8](https://dev.wildberries.ru/en/release-notes?id=624).
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
 
@@ -185,7 +181,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v8/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v9/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

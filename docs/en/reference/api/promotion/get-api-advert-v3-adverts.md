@@ -45,6 +45,7 @@ To get all campaigns:
 | `200` | Success           | `V3GetAdvertsResponse` |
 | `400` | Bad request       | `response400`          |
 | `401` | Unauthorized      | `object`               |
+| `403` | Access denied     | `object`               |
 | `429` | Too many requests | `object`               |
 
 **Structure `200`:**
@@ -68,7 +69,7 @@ To get all campaigns:
       - `name` `string` — Subcategory name
     - `bids` `V3AdvertBidsKopecks[]` — Bids
       - `type` `V3Placements`
-      - `value` `integer<int64>` — Bid in recommendations
+      - `value` `integer<int64>` — Bid in minor currency units — 0.01 of the base unit of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency
   - `currency` `string<ISO 4217>` — Currency code
   - `restrictions` `object` — Campaign restrictions
     - `canChangeNms` `boolean` — Whether the list of campaign items can be changed: - `true` — yes - `false` — no
@@ -88,6 +89,17 @@ To get all campaigns:
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
 - `requestId` `string` — Unique request ID
+- `origin` `string` — WB internal service ID
+- `status` `number` — HTTP status code
+- `statusText` `string` — Text of the HTTP status code
+- `timestamp` `string` — Request date and time
+
+**Structure `403`:**
+
+- `title` `string` — Error title
+- `detail` `string` — Error details
+- `code` `string` — Internal error code
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -140,7 +152,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v8/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v9/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

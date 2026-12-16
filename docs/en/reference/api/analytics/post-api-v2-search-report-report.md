@@ -102,7 +102,7 @@ The report data is updated once every 2 hours.
         - `current` `integer<int64>` — Current number of items
         - `dynamics` `integer<int64>` — Dynamics compared to the previous period (%)
   - `visibilityInfo` `VisibilityInfo`
-    - `visibility` `object` — Probability percentage that a user will see the listing. Depends on the average position
+    - `visibility` `object` — Probability percentage that a buyer will see the listing. Depends on the average position
       - `current` `integer<int64>` — Visibility in search results in the current period
       - `dynamics` `integer<int64>` — Dynamics compared to the previous period (%)
     - `openCard` `object` — Click-throughs from search
@@ -263,7 +263,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v8/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v9/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

@@ -26,7 +26,7 @@ The method returns a report with [logistics and storage costs multiplier](https:
 
 | Name       | In    | Type             | Req. | Description                                                                                         |
 | ---------- | ----- | ---------------- | ---- | --------------------------------------------------------------------------------------------------- |
-| `dateFrom` | query | `string`         | no   | Report period start. By default the date when data for the report was first received is used        |
+| `dateFrom` | query | `string`         | no   | Report period start. By default the date when data for the report was first got is used             |
 | `dateTo`   | query | `string`         | yes  | Report period end                                                                                   |
 | `limit`    | query | `integer<int64>` | yes  | Number of retentions in the response                                                                |
 | `offset`   | query | `integer<int64>` | no   | How many results to skip. For example, with value `10`, the response will start with the 11 element |
@@ -147,7 +147,7 @@ import (
 	"context"
 	"fmt"
 
-	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v8/reports"
+	wbreports "github.com/ValeryVerkhoturov/wb-api-client-go/v9/reports"
 )
 
 cfg := wbreports.NewConfiguration()

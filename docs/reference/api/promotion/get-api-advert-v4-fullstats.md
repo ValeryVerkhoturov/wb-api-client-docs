@@ -28,11 +28,11 @@ GET /api/advert/v4/fullstats
 
 ## Параметры
 
-| Имя         | Где   | Тип                | Обяз. | Описание                     |
-| ----------- | ----- | ------------------ | ----- | ---------------------------- |
-| `advertIds` | query | `integer<int64>[]` | да    | Список ID рекламных кампаний |
-| `beginDate` | query | `string`           | да    | Дата начала интервала        |
-| `endDate`   | query | `string`           | да    | Дата окончания интервала     |
+| Имя         | Где   | Тип                | Обяз. | Описание                 |
+| ----------- | ----- | ------------------ | ----- | ------------------------ |
+| `advertIds` | query | `integer<int64>[]` | да    | Список ID кампаний       |
+| `beginDate` | query | `string`           | да    | Дата начала интервала    |
+| `endDate`   | query | `string`           | да    | Дата окончания интервала |
 
 ## Ответы
 
@@ -143,7 +143,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v8/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v9/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()
