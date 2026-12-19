@@ -17,7 +17,7 @@ For dispatch by a transport company `"shippingType":"transportCompany"`, specify
 
 The waybill added to a supply is reset if the dispatch type is changed from `"shippingType":"transportCompany"` to `selfShipping`. If you want to change the dispatch type back to `transportCompany`, [re-add the waybill](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill).
 
-The dispatch method must be specified before transferring supply to delivery. You can update the dispatch method until the supply or its shipping units are scanned at the dispatch point. Once the supply has been scanned, this method will start returning a `409` error. The waybill is processed [separately](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus).
+The dispatch method must be specified before [transferring supply to delivery](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver). You can update the dispatch method until the supply or its shipping units are scanned at the dispatch point. Once the supply has been scanned, this method will start returning a `409` error in the supply objects of the `200` response. Use the [method for getting statuses](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) to get the waybill processing status.
 
 You can specify a maximum of 100 supplies per request. The processing result is returned for each supply separately.
 
@@ -142,7 +142,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v10/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

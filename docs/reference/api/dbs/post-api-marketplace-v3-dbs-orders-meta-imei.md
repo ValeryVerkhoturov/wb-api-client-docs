@@ -52,7 +52,7 @@ POST /api/marketplace/v3/dbs/orders/meta/imei
 - `results` `api.StatusSetResponse[]`
   - `errors` `api.BatchErrorResponse[]` — Детали ошибки
     - `code` `integer<int64>` — Код ошибки: - `404` - `409` - `400`
-    - `detail` `string` — - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `OrderNotB2B` — операция доступна только для сборочных заданий с признаком B2B-продажи `"isB2b":true` - `InvalidOriginCountryCode` — некорректный код страны происхождения товара
+    - `detail` `string` — - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `OrderNotB2B` — операция доступна только для сборочных заданий с признаком B2B-продажи `"isB2B":true` - `InvalidOriginCountryCode` — некорректный код страны происхождения товара
   - `isError` `boolean` — Есть ли ошибки
   - `orderId` `integer<int64>` — ID сборочного задания с успешно обновлёнными данными
 
@@ -140,7 +140,7 @@ import (
 	"context"
 	"fmt"
 
-	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/dbs"
+	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v10/dbs"
 )
 
 cfg := wbdbs.NewConfiguration()

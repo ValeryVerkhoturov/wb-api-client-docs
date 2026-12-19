@@ -41,7 +41,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `requiredMeta` `string[]` — List of label identifiers available for the assembly order. [Specifying the IMEI](https://dev.wildberries.ru/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaImei) is required for `Smartphones` [subcategory](https://dev.wildberries.ru/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectAll), `"subjectId":515`
   - `comment` `string` — Buyer comment
   - `options` `object` — Order options
-    - `isB2b` `boolean` — Indicator of a B2B sale: - `false` — not B2B sale - `true` — B2B sale
+    - `isB2B` `boolean` — Indicator of a B2B sale: - `false` — not B2B sale - `true` — B2B sale
   - `address` `object` — When delivering orders to a pickup point, the address of the pickup point is specified
     - `fullAddress` `string` — Delivery address
     - `longitude` `number<float64>` — Longitude
@@ -137,7 +137,7 @@ import (
 	"context"
 	"fmt"
 
-	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/dbs"
+	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v10/dbs"
 )
 
 cfg := wbdbs.NewConfiguration()

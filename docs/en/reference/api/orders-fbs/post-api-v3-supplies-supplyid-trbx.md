@@ -1,6 +1,6 @@
 ---
 title: "Add Shipping Units to the Supply"
-description: "Adds the required number of shipping units to the supply. One shipping unit can contain only one order."
+description: "Adds the required number of shipping units to the supply."
 ---
 
 # Add Shipping Units to the Supply
@@ -11,10 +11,10 @@ POST /api/v3/supplies/{supplyId}/trbx
 
 **Base URL:** `https://marketplace-api.wildberries.ru` · **Module:** [`orders-fbs`](/en/reference/api/orders-fbs/) · **Section:** FBS Supplies · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/orders-fbs#tag/fbsSupplies/operation/postV3SuppliesSupplyIdTrbx)
 
-Adds the required number of shipping [units](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx) to the [supply](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId). One shipping unit can contain only one order.
+Adds the required number of shipping [units](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx) to the [supply](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId).
 
 You should add shipping units only to supplies dispatched to the pickup points.
-You can add shipping units to an open supply only.
+You can add shipping units to an open supply only. One shipping unit can contain several orders. The number of shipping units in a supply depends on the number of orders in it: the maximum number of shipping units must be half the number of orders. For example, if a supply has 10 orders, distribute them into boxes: the system will allow creating no more than 5 shipping units. For 20 orders — no more than 10 shipping units, for 21 — no more than 11.
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for **FBS assembly orders, supplies, passes and auto-return settings** methods:
 
@@ -35,15 +35,16 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 ## Responses
 
-| Code  | Description       | Schema                                  |
-| ----- | ----------------- | --------------------------------------- |
-| `201` | Created           | `PostV3SuppliesSupplyIdTrbxResponse201` |
-| `400` | Bad request       | `Error`                                 |
-| `401` | Unauthorized      | `object`                                |
-| `402` | Payment required  | `object`                                |
-| `403` | Access denied     | `Error`                                 |
-| `404` | Not found         | `Error`                                 |
-| `429` | Too many requests | `object`                                |
+| Code  | Description                 | Schema                                  |
+| ----- | --------------------------- | --------------------------------------- |
+| `201` | Created                     | `PostV3SuppliesSupplyIdTrbxResponse201` |
+| `400` | Bad request                 | `Error`                                 |
+| `401` | Unauthorized                | `object`                                |
+| `402` | Payment required            | `object`                                |
+| `403` | Access denied               | `Error`                                 |
+| `404` | Not found                   | `Error`                                 |
+| `409` | Error adding shipping units | `Http409SupplyDeliverError`             |
+| `429` | Too many requests           | `object`                                |
 
 **Structure `201`:**
 
@@ -82,6 +83,18 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 - `code` `string` — Error code
 - `message` `string` — Error description
 - `data` `object` — Additional data for the error
+
+**Structure `409`:**
+
+- `code` `string` — Error code
+- `message` `string` — Error description
+- `data` `object` — Additional data for the error
+  - `orders` `object[]` — Assembly orders those label identifiers has not passed or has not yet completed validation
+    - `id` `integer<int64>` — Assembly order ID
+    - `metaDetails` `object[]` — Errors info
+      - `key` `string` — Label identifier
+      - `value` `string` — Label identifier value
+      - `decision` `string` — State: - `imei` - `pending` — Label identifier validation continues. Wait for the validation status to change - `required` — Required label identifier is not added to the assembly order - `imeiInvalidFormat` — Invalid format - `imeiAlreadySold` — The item with this IMEI has already been sold - `uin` - `required` — Required label identifier is not added to the assembly order - `pending` — Label identifier validation continues. Wait for the validation status to change - `uinInvalidFormat` — Invalid format - `uinBadStatus` — Invalid batch status - `uinBadProcess` — Invalid processing stage - `uinBadStatusAndBadProcess` — Invalid batch status. Invalid processing stage - `uinNotFound` — Not found in GIIS DMDK [https://minfin.gov.ru/ru/perfomance/jewels/dmdk]. When you receive this error, make sure that the UIN: - is specified in the uploaded Delivery Contract Specification. If the specification was uploaded more than 30 minutes ago, [delete UIN](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers/operation/deleteV3OrdersOrderIdMeta) from the assembly order and [add it](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaUin) again - is registered in GIIS DMDK - is specified correctly and is read from the tag without errors - is in circulation - `sgtin` - `pending` — Label identifier validation continues. Wait for the validation status to change - `required` — Required label identifier is not added to the assembly order - `sgtinInvalidFormat` — Invalid format - `sgtinNoGS` — Label identifier does not contain the GS separator `\u001d` - `sgtinHasInvalidSymbols` — Label identifier contains incorrect characters or spaces - `sgtinHasNonLatinSymbols` — Label identifier contains non-special or Latin characters - `sgtinInvalidPattern` — Label identifier structure is incorrect - `sgtinNotFound` — Label identifier not found in [Chestny ZNAK](https://chestnyznak.ru/en/) - `sgtinEmitted` — Label identifier has been issued - `sgtinApplied` — Putting into circulation not completed - `sgtinWrittenOff` — Written off - `sgtinRetired` — Retired - `sgtinWithdrawn` — Withdrawn - `sgtinDisaggregation` — Disaggregation - `sgtinDisaggregated` — Disaggregated - `sgtinAppliedNotPaid` — Not paid - `gtin` - `required` — Required label identifier is not added to the assembly order - `expiration` - `required` — Required label identifier is not added to the assembly order - `customsDeclaration` - `required` — Required label identifier is not added to the assembly order
 
 **Structure `429`:**
 
@@ -130,7 +143,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v10/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

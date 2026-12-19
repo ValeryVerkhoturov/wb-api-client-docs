@@ -1,6 +1,6 @@
 ---
 title: "Добавить грузоместа к поставке"
-description: "Метод добавляет требуемое количество грузомест в поставку. В одном грузоместе может быть только один заказ."
+description: "Метод добавляет требуемое количество грузомест в поставку."
 ---
 
 # Добавить грузоместа к поставке
@@ -11,11 +11,11 @@ POST /api/v3/supplies/{supplyId}/trbx
 
 **База:** `https://marketplace-api.wildberries.ru` · **Модуль:** [`orders-fbs`](/reference/api/orders-fbs/) · **Раздел:** Поставки FBS · [Документация спецификации ↗](https://dev.wildberries.ru/en/docs/openapi/orders-fbs#tag/fbsSupplies/operation/postV3SuppliesSupplyIdTrbx)
 
-Метод добавляет требуемое количество [грузомест](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx) в [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId). В одном грузоместе может быть только один заказ.
+Метод добавляет требуемое количество [грузомест](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyIdTrbx) в [поставку](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/getV3SuppliesSupplyId).
 
 Грузоместа необходимо добавлять только в поставки, отгружаемые на ПВЗ.
 
-Грузоместа можно добавить только в открытую поставку.
+Грузоместа можно добавить только в открытую поставку. В одном грузоместе может быть несколько заказов. Количество грузомест в поставке зависит от количества заказов в ней — максимальное количество грузомест должно быть вдвое меньше, чем количество заказов. Например, если в поставке 10 заказов, распределите их по коробам: система позволит создать не больше 5 грузомест. Для 20 заказов — не больше 10 грузомест, для 21 — не больше 11.
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для методов **сборочных заданий, поставок, пропусков и настроек автовозврата FBS**:
 
@@ -36,15 +36,16 @@ POST /api/v3/supplies/{supplyId}/trbx
 
 ## Ответы
 
-| Код   | Описание               | Схема                                   |
-| ----- | ---------------------- | --------------------------------------- |
-| `201` | Создано                | `PostV3SuppliesSupplyIdTrbxResponse201` |
-| `400` | Неправильный запрос    | `Error`                                 |
-| `401` | Не авторизован         | `object`                                |
-| `402` | Требуется платёж       | `object`                                |
-| `403` | Доступ запрещён        | `Error`                                 |
-| `404` | Не найдено             | `Error`                                 |
-| `429` | Слишком много запросов | `object`                                |
+| Код   | Описание                    | Схема                                   |
+| ----- | --------------------------- | --------------------------------------- |
+| `201` | Создано                     | `PostV3SuppliesSupplyIdTrbxResponse201` |
+| `400` | Неправильный запрос         | `Error`                                 |
+| `401` | Не авторизован              | `object`                                |
+| `402` | Требуется платёж            | `object`                                |
+| `403` | Доступ запрещён             | `Error`                                 |
+| `404` | Не найдено                  | `Error`                                 |
+| `409` | Ошибка добавления грузомест | `Http409SupplyDeliverError`             |
+| `429` | Слишком много запросов      | `object`                                |
 
 **Структура `201`:**
 
@@ -83,6 +84,18 @@ POST /api/v3/supplies/{supplyId}/trbx
 - `code` `string` — Код ошибки
 - `message` `string` — Описание ошибки
 - `data` `object` — Дополнительные данные ошибки
+
+**Структура `409`:**
+
+- `code` `string` — Код ошибки
+- `message` `string` — Описание ошибки
+- `data` `object` — Дополнительные данные ошибки
+  - `orders` `object[]` — Сборочные задания, идентификаторы маркировки которых не прошли или ещё не завершили проверку
+    - `id` `integer<int64>` — ID сборочного задания
+    - `metaDetails` `object[]` — Информация об ошибках
+      - `key` `string` — Идентификатор маркировки
+      - `value` `string` — Значение идентификатора маркировки
+      - `decision` `string` — [Статус проверки](https://dev.wildberries.ru/knowledge-base/articles/019e9273-118b-7b69-a25a-ea1d756f05d9/rabota-s-markirovkoi-po-modeli-fbs): - `imei` - `pending` — Проверка маркировки продолжается. Дождитесь изменения статуса проверки - `required` — Маркировка обязательна и не закреплена за сборочным заданием - `imeiInvalidFormat` — Неверный формат маркировки - `imeiAlreadySold` — Товар с этим IMEI уже продан - `uin` - `required` — Маркировка обязательна и не закреплена за сборочным заданием - `pending` — Проверка маркировки продолжается. Дождитесь изменения статуса проверки - `uinInvalidFormat` — Неверный формат маркировки - `uinBadStatus` — Некорректный статус партии - `uinBadProcess` — Некорректная стадия обработки - `uinBadStatusAndBadProcess` — Некорректный статус партии. Некорректная стадия обработки - `uinNotFound` — Не найден в [ГИИС](https://minfin.gov.ru/ru/perfomance/jewels/dmdk). При получении этой ошибки убедитесь, что УИН: - указан в загруженной спецификации с договором на доставку. Если спецификация загружена более 30 минут назад, [удалите УИН](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers/operation/deleteV3OrdersOrderIdMeta) из сборочного задания и [добавьте его](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsLabelIdentifiers/operation/putV3OrdersOrderIdMetaUin) заново - зарегистрирован в ГИИС ДМДК - указан корректно и считывается с бирки без ошибок - находится в обороте - `sgtin` - `required` — Маркировка обязательна и не закреплена за сборочным заданием - `pending` — Проверка маркировки продолжается. Дождитесь изменения статуса проверки - `sgtinInvalidFormat` — Неверный формат маркировки - `sgtinNoGS` — Маркировка не содержит GS-разделитель `\u001d` - `sgtinHasInvalidSymbols` — Маркировка содержит некорректные символы или пробелы - `sgtinHasNonLatinSymbols` — Маркировка содержит символы, не относящиеся к специальным или латинице - `sgtinInvalidPattern` — Структура маркировки некорректна - `sgtinNotFound` — Маркировка не найдена в [Честном знаке](https://chestnyznak.ru) - `sgtinEmitted` — Маркировка эмитирована - `sgtinApplied` — Не пройдена процедура Ввод в оборот - `sgtinWrittenOff` — Списан - `sgtinRetired` — Выбыл - `sgtinWithdrawn` — Выбыл - `sgtinDisaggregation` — Расформирован - `sgtinDisaggregated` — Расформирован - `sgtinAppliedNotPaid` — Не оплачен - `gtin` - `required` — Маркировка обязательна и не закреплена за сборочным заданием - `expiration` - `required` — Маркировка обязательна и не закреплена за сборочным заданием - `customsDeclaration` - `required` — Маркировка обязательна и не закреплена за сборочным заданием
 
 **Структура `429`:**
 
@@ -131,7 +144,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v10/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

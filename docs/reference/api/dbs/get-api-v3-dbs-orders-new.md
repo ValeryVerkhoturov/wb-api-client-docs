@@ -41,7 +41,7 @@ GET /api/v3/dbs/orders/new
   - `requiredMeta` `string[]` — Список идентификаторов маркировки, доступных для сборочного задания. [Указывать IMEI](https://dev.wildberries.ru/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaImei) обязательно для [предмета](https://dev.wildberries.ru/openapi/item-management#tag/categoriesSubcategoriesAndCharacteristics/operation/getV2ObjectAll) `Смартфоны`, `"subjectId":515`
   - `comment` `string` — Комментарий покупателя
   - `options` `object` — Опции заказа
-    - `isB2b` `boolean` — Признак B2B-продажи: - `false` — не B2B-продажа - `true` — B2B-продажа
+    - `isB2B` `boolean` — Признак B2B-продажи: - `false` — не B2B-продажа - `true` — B2B-продажа
   - `address` `object` — Адрес покупателя для доставки. При доставке заказов в ПВЗ указан адрес ПВЗ
     - `fullAddress` `string` — Адрес доставки
     - `longitude` `number<float64>` — Долгота
@@ -137,7 +137,7 @@ import (
 	"context"
 	"fmt"
 
-	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/dbs"
+	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v10/dbs"
 )
 
 cfg := wbdbs.NewConfiguration()

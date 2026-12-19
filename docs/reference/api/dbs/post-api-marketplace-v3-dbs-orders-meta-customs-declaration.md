@@ -14,7 +14,7 @@ POST /api/marketplace/v3/dbs/orders/meta/customs-declaration
 Метод обновляет номера ДТ — деклараций на товары — и коды стран происхождения товаров в [идентификаторах маркировки сборочных заданий](https://dev.wildberries.ru/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails). У одного сборочного задания может быть только один номер ДТ.
 Закрепить номер ДТ можно, только если выполняются все условия:
 
-- сборочное задание имеет признак B2B-продажи — `"isB2b":true` в ответе метода [получения новых сборочных заданий](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew)
+- сборочное задание имеет признак B2B-продажи — `"isB2B":true` в ответе метода [получения новых сборочных заданий](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew)
 - сборочное задание находится в [статусах](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo) `confirm` или `deliver`
 - поле `customsDeclaration` есть в [идентификаторах маркировки сборочных заданий](https://dev.wildberries.ru/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails)
 
@@ -36,7 +36,7 @@ POST /api/marketplace/v3/dbs/orders/meta/customs-declaration
 - `orders` `object[]` (обязательно)
   - `customsDeclaration` `string` (обязательно) — Номер ДТ
   - `orderId` `integer<int64>` (обязательно) — ID сборочного задания
-  - `originCountryCode` `string` (обязательно) — Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи `"isB2b":true`
+  - `originCountryCode` `string` (обязательно) — Числовой код страны происхождения товара из [Общероссийского классификатора стран мира](https://esnsi.gosuslugi.ru/classifiers/16269). Необходимо указывать только для сборочных заданий с признаком B2B-продажи `"isB2B":true`
 
 ## Ответы
 
@@ -57,7 +57,7 @@ POST /api/marketplace/v3/dbs/orders/meta/customs-declaration
 - `results` `api.StatusSetResponse[]`
   - `errors` `api.BatchErrorResponse[]` — Детали ошибки
     - `code` `integer<int64>` — Код ошибки: - `404` - `409` - `400`
-    - `detail` `string` — - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `OrderNotB2B` — операция доступна только для сборочных заданий с признаком B2B-продажи `"isB2b":true` - `InvalidOriginCountryCode` — некорректный код страны происхождения товара
+    - `detail` `string` — - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `OrderNotB2B` — операция доступна только для сборочных заданий с признаком B2B-продажи `"isB2B":true` - `InvalidOriginCountryCode` — некорректный код страны происхождения товара
   - `isError` `boolean` — Есть ли ошибки
   - `orderId` `integer<int64>` — ID сборочного задания с успешно обновлёнными данными
 
@@ -148,7 +148,7 @@ import (
 	"context"
 	"fmt"
 
-	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/dbs"
+	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v10/dbs"
 )
 
 cfg := wbdbs.NewConfiguration()

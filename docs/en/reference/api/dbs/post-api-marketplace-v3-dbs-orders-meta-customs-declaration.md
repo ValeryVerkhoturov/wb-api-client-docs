@@ -14,7 +14,7 @@ POST /api/marketplace/v3/dbs/orders/meta/customs-declaration
 Sets the customs declaration numbers and numeric codes of the countries of origin for [assembly order label identifiers](https://dev.wildberries.ru/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails). One assembly order can have only one customs declaration number.
 Customs declaration number can only be added if all the conditions are met:
 
-- the assembly order has the B2B sale attribute — `"isB2b": true` in the response of the method [getting new assembly orders](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew)
+- the assembly order has the B2B sale attribute — `"isB2B": true` in the response of the method [getting new assembly orders](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew)
 - the assembly order is in `confirm` or `deliver` [statuses](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersStatusInfo)
 - the `customsDeclaration` field is returned in the response of the [Get order label identifiers](https://dev.wildberries.ru/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaDetails) method
 
@@ -36,7 +36,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 - `orders` `object[]` (required)
   - `customsDeclaration` `string` (required) — Customs declaration number
   - `orderId` `integer<int64>` (required) — Assembly order ID
-  - `originCountryCode` `string` (required) — Numeric code of the country of origin according to [Russian classification of countries of the world](https://esnsi.gosuslugi.ru/classifiers/16269). Required only for assembly orders with the B2B sale indicator `"isB2b": true`
+  - `originCountryCode` `string` (required) — Numeric code of the country of origin according to [Russian classification of countries of the world](https://esnsi.gosuslugi.ru/classifiers/16269). Required only for assembly orders with the B2B sale indicator `"isB2B": true`
 
 ## Responses
 
@@ -57,7 +57,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 - `results` `api.StatusSetResponse[]`
   - `errors` `api.BatchErrorResponse[]` — Error details
     - `code` `integer<int64>` — Error code: - `404` - `409` - `400`
-    - `detail` `string` — - `NotFound` — assembly order is not found - `StatusMismatch` — operation is not possible for this assembly order status - `ImeiIsNotFilled` — IMEI is not filled - `OrderNotB2B` — operation is available only for assembly orders with the B2B sale indicator `"isB2b": true` - `InvalidOriginCountryCode` — invalid country of origin code
+    - `detail` `string` — - `NotFound` — assembly order is not found - `StatusMismatch` — operation is not possible for this assembly order status - `ImeiIsNotFilled` — IMEI is not filled - `OrderNotB2B` — operation is available only for assembly orders with the B2B sale indicator `"isB2B": true` - `InvalidOriginCountryCode` — invalid country of origin code
   - `isError` `boolean` — Are there any errors
   - `orderId` `integer<int64>` — Assembly order ID with successfully set data
 
@@ -148,7 +148,7 @@ import (
 	"context"
 	"fmt"
 
-	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/dbs"
+	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v10/dbs"
 )
 
 cfg := wbdbs.NewConfiguration()

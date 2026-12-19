@@ -113,7 +113,7 @@ import (
 	"context"
 	"fmt"
 
-	wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v9/communications"
+	wbcommunications "github.com/ValeryVerkhoturov/wb-api-client-go/v10/communications"
 )
 
 cfg := wbcommunications.NewConfiguration()

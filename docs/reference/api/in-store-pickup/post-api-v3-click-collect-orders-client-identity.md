@@ -137,7 +137,7 @@ import (
 	"context"
 	"fmt"
 
-	wbinstorepickup "github.com/ValeryVerkhoturov/wb-api-client-go/v9/in_store_pickup"
+	wbinstorepickup "github.com/ValeryVerkhoturov/wb-api-client-go/v10/in_store_pickup"
 )
 
 cfg := wbinstorepickup.NewConfiguration()

@@ -66,7 +66,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 - `orders` `api.OrderStatusV2[]` — Status data
   - `errors` `api.BatchErrorResponse[]` — Error detail
     - `code` `integer<int64>` — Error code: - `404` - `409` - `400`
-    - `detail` `string` — - `NotFound` — assembly order is not found - `StatusMismatch` — operation is not possible for this assembly order status - `ImeiIsNotFilled` — IMEI is not filled - `OrderNotB2B` — operation is available only for assembly orders with the B2B sale indicator `"isB2b": true` - `InvalidOriginCountryCode` — invalid country of origin code
+    - `detail` `string` — - `NotFound` — assembly order is not found - `StatusMismatch` — operation is not possible for this assembly order status - `ImeiIsNotFilled` — IMEI is not filled - `OrderNotB2B` — operation is available only for assembly orders with the B2B sale indicator `"isB2B": true` - `InvalidOriginCountryCode` — invalid country of origin code
   - `orderId` `integer<int64>` — Assembly order ID
   - `supplierStatus` `string` — Assembly order status set by the seller
   - `wbStatus` `string` — Assembly order status set by WB system
@@ -155,7 +155,7 @@ import (
 	"context"
 	"fmt"
 
-	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/dbs"
+	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v10/dbs"
 )
 
 cfg := wbdbs.NewConfiguration()

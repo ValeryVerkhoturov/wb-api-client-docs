@@ -53,7 +53,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
     - `latitude` `number<float64>` — Latitude
   - `deliveryType` `string` — Delivery type: - `dbs` — Delivery By Seller - `dbsPickupPoint` — Delivery By Seller to Pickup Point - `edbs` — Express Delivery By Seller
   - `options` `object` — Order options
-    - `isB2b` `boolean` — Indicator of a B2B sale: - `false` — not B2B sale - `true` — B2B sale
+    - `isB2B` `boolean` — Indicator of a B2B sale: - `false` — not B2B sale - `true` — B2B sale
   - `orderUid` `string` — Transaction ID for order grouping. Orders in the same buyer's cart will have the same `orderUid`.
   - `groupId` `string<UUID>` — Assembly order group ID. It unites assembly orders received at a single warehouse (`warehouseId`) as part of a single buyer transaction (`orderUid`)
   - `article` `string` — Seller item number
@@ -152,7 +152,7 @@ import (
 	"context"
 	"fmt"
 
-	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/dbs"
+	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v10/dbs"
 )
 
 cfg := wbdbs.NewConfiguration()

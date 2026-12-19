@@ -12,12 +12,13 @@ PATCH /api/marketplace/v3/fbs/supplies/waybill
 **Base URL:** `https://marketplace-api.wildberries.ru` · **Module:** [`orders-fbs`](/en/reference/api/orders-fbs/) · **Section:** FBS Supplies · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesWaybill)
 
 This method sets the ID of the electronic waybill. To use this method, ensure that the supply's dispatch method is set to `"shippingType": "transportCompany"` by updating the [supply dispatch method](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3FbsSuppliesShippingMethod).
-The waybill ID must be specified before the supply or its shipping units are scanned at the dispatch point. Once the supply is scanned, the method will start returning a `409` error.
+The waybill ID must be specified before [transferring supply to delivery](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/patchV3SuppliesSupplyIdDeliver).
+
 You can change the waybill:
 
 - if there is an error during processing or signing
 - before signing, the `processing` [status](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus)
-- before the supply or its shipping units are scanned at the dispatch point
+- before the supply or its shipping units are scanned at the dispatch point. Once the supply is scanned, the method will start returning a `409` error in the supply objects of the `200` response
 
 Check [the waybill processing status](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsSupplies/operation/postV3FbsSuppliesWaybillStatus) after setup
 
@@ -135,7 +136,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v10/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

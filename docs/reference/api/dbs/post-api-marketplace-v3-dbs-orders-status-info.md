@@ -70,7 +70,7 @@ POST /api/marketplace/v3/dbs/orders/status/info
 - `orders` `api.OrderStatusV2[]` — Информация о статусах
   - `errors` `api.BatchErrorResponse[]` — Информация об ошибке
     - `code` `integer<int64>` — Код ошибки: - `404` - `409` - `400`
-    - `detail` `string` — - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `OrderNotB2B` — операция доступна только для сборочных заданий с признаком B2B-продажи `"isB2b":true` - `InvalidOriginCountryCode` — некорректный код страны происхождения товара
+    - `detail` `string` — - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `ImeiIsNotFilled` — не заполнен IMEI - `OrderNotB2B` — операция доступна только для сборочных заданий с признаком B2B-продажи `"isB2B":true` - `InvalidOriginCountryCode` — некорректный код страны происхождения товара
   - `orderId` `integer<int64>` — ID сборочного задания
   - `supplierStatus` `string` — Статус сборочного задания, установленный продавцом
   - `wbStatus` `string` — Статус сборочного задания в системе Wildberries
@@ -159,7 +159,7 @@ import (
 	"context"
 	"fmt"
 
-	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v9/dbs"
+	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v10/dbs"
 )
 
 cfg := wbdbs.NewConfiguration()
