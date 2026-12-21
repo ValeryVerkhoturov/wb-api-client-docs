@@ -190,6 +190,10 @@ export const apiSidebar: Record<string, DefaultTheme.SidebarItem[]> = {
           link: "/reference/api/items/post-content-v3-media-save",
         },
         {
+          text: "Проверить статус загрузки медиафайлов",
+          link: "/reference/api/items/get-api-content-v3-media-taskid-status",
+        },
+        {
           text: "Список рекомендаций в карточках товаров",
           link: "/reference/api/items/post-api-content-v1-recommendations-list",
         },
@@ -1528,6 +1532,10 @@ export const apiSidebar: Record<string, DefaultTheme.SidebarItem[]> = {
         {
           text: "Upload Media Files via Links",
           link: "/en/reference/api/items/post-content-v3-media-save",
+        },
+        {
+          text: "Check Media File Upload Status",
+          link: "/en/reference/api/items/get-api-content-v3-media-taskid-status",
         },
         {
           text: "Item Recommendations List",

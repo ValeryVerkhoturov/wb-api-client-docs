@@ -61,9 +61,6 @@ GET /api/v1/users
   - `phone` `string` — Номер телефона пользователя
   - `email` `string` — Email пользователя
   - `isOwner` `boolean` — Является ли пользователь владельцем профиля продавца
-  - `firstName` `string` — Имя пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
-  - `secondName` `string` — Фамилия пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
-  - `patronymic` `string` — Отчество пользователя. Поле будет отключено [21 декабря](https://dev.wildberries.ru/release-notes?id=619)
   - `goodsReturn` `boolean` — Может ли пользователь одобрять возвраты товаров
   - `isInvitee` `boolean` — Приглашён ли пользователь
   - `inviteeInfo` `object` — Информация о приглашении, если пользователь приглашён
@@ -153,7 +150,7 @@ import (
 	"context"
 	"fmt"
 
-	wbgeneral "github.com/ValeryVerkhoturov/wb-api-client-go/v10/general"
+	wbgeneral "github.com/ValeryVerkhoturov/wb-api-client-go/v11/general"
 )
 
 cfg := wbgeneral.NewConfiguration()

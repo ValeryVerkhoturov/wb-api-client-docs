@@ -1,6 +1,6 @@
 ---
 title: "Статистика медиакампаний"
-description: "Метод будет отключен 15 февраля."
+description: "Только для кампаний сервиса WB Медиа. Метод будет отключен 15 февраля."
 ---
 
 # Статистика медиакампаний
@@ -11,6 +11,7 @@ POST /adv/v1/stats
 
 **База:** `https://advert-media-api.wildberries.ru` · **Модуль:** [`promotion`](/reference/api/promotion/) · **Раздел:** Статистика · [Документация спецификации ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/statistics/operation/postV1Stats)
 
+Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf).
 Метод будет отключен [15 февраля](https://dev.wildberries.ru/release-notes?id=621).
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
@@ -115,7 +116,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v10/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v11/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

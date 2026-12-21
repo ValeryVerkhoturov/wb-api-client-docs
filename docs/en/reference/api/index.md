@@ -1,16 +1,16 @@
 ---
 title: "API reference"
-description: "All 314 Wildberries Seller API operations, grouped into the package's 13 modules. Pages are generated from the OpenAPI specs and from the generated client sources, so every call example matches the code of the same release."
+description: "All 315 Wildberries Seller API operations, grouped into the package's 13 modules. Pages are generated from the OpenAPI specs and from the generated client sources, so every call example matches the code of the same release."
 ---
 
 # API reference
 
-All 314 Wildberries Seller API operations, grouped into the package's 13 modules. Pages are generated from the OpenAPI specs and from the generated client sources, so every call example matches the code of the same release.
+All 315 Wildberries Seller API operations, grouped into the package's 13 modules. Pages are generated from the OpenAPI specs and from the generated client sources, so every call example matches the code of the same release.
 
 | Module                                                  | Category                 | Operations |
 | ------------------------------------------------------- | ------------------------ | ---------- |
 | [`general`](/en/reference/api/general/)                 | General                  | 11         |
-| [`items`](/en/reference/api/items/)                     | Item Management          | 55         |
+| [`items`](/en/reference/api/items/)                     | Item Management          | 56         |
 | [`orders-fbs`](/en/reference/api/orders-fbs/)           | FBS Orders               | 45         |
 | [`orders-dbw`](/en/reference/api/orders-dbw/)           | DBW Orders               | 18         |
 | [`dbs`](/en/reference/api/dbs/)                         | DBS                      | 21         |

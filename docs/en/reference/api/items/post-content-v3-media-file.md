@@ -1,6 +1,6 @@
 ---
 title: "Upload Media File"
-description: "Uploads and adds one media file for the listing. Requirements for images: \\ maximum images for each listing — 30, \\ minimal resolution – 700 × 900 pixels, \\…"
+description: "Uploads and adds one media file for the listing. Requirements for images: \\ maximum images for each listing — 30 \\ minimal resolution — 700x900 pixels \\…"
 ---
 
 # Upload Media File
@@ -13,17 +13,17 @@ POST /content/v3/media/file
 
 Uploads and adds one media file for the listing.
 Requirements for images:
-\* maximum images for each listing  — 30,
-\* minimal resolution – 700 × 900 pixels,
-\* maximum size — 32 МB,
-\* minimal quality — 65%,
-\* formats — JPG, PNG, BMP, GIF (static), WebP.
+\* maximum images for each listing — 30
+\* minimal resolution — 700x900 pixels
+\* maximum size — 32 MB
+\* minimal quality — 65%
+\* formats — JPG, PNG, BMP, GIF (static), WebP
 Requirements for video:
-\* maximum one video for each listing
-\* maximum size — 50 MB
-\* formats — MOV, MP4
+\* maximum one video for each listing
+\* maximum size — 50 MB
+\* formats — MOV, MP4
 
-[Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for all **Media Files** methods:
+[Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for both **Media Files** upload methods:
 
 | Type             | Period | Limit        | Interval | Burst      |
 | ---------------- | ------ | ------------ | -------- | ---------- |
@@ -38,38 +38,33 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 ## Parameters
 
-| Name             | In     | Type             | Req. | Description                                                                                                                                                       |
-| ---------------- | ------ | ---------------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `X-Nm-Id`        | header | `string`         | yes  | WB item number                                                                                                                                                    |
-| `X-Photo-Number` | header | `integer<int64>` | yes  | Number of media file, starting from `1`. To add the video set `1`. To add the image to the uploaded ones, set file the number more then number of uploaded files. |
-
-## Request body
-
-`multipart/form-data` — schema `object`, required
-
-- `uploadfile` `string<binary>`
+| Name             | In     | Type             | Req. | Description                                                                                                                                                      |
+| ---------------- | ------ | ---------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `X-Nm-Id`        | header | `string`         | yes  | WB item number                                                                                                                                                   |
+| `X-Photo-Number` | header | `integer<int64>` | yes  | Number of media file, starting from `1`. To add the video set `1`. To add the image to the uploaded ones, set file the number more then number of uploaded files |
 
 ## Responses
 
-| Code  | Description       | Schema                       |
-| ----- | ----------------- | ---------------------------- |
-| `200` | Success           | `PostV3MediaFileResponse200` |
-| `400` | Bad request       | `mediaErrors`                |
-| `401` | Unauthorized      | `object`                     |
-| `402` | Payment required  | `object`                     |
-| `403` | Access denied     | `mediaErrors`                |
-| `429` | Too many requests | `object`                     |
+| Code  | Description       | Schema        |
+| ----- | ----------------- | ------------- |
+| `200` | Success           | `object`      |
+| `400` | Bad request       | `MediaErrors` |
+| `401` | Unauthorized      | `object`      |
+| `402` | Payment required  | `object`      |
+| `403` | Access denied     | `MediaErrors` |
+| `429` | Too many requests | `object`      |
 
 **Structure `200`:**
 
-- `data` `object`
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
-- `additionalErrors` `object` — Additional errors
+- `data` `object` (required)
+  - `taskId` `string<uuid>` (required) — Upload task ID
+- `error` `boolean` (required) — Error flag
+- `errorText` `string` (required) — Error description
+- `additionalErrors` `string` (required) — Additional errors
 
 **Structure `400`:**
 
-- `additionalErrors` `object` — Additional errors
+- `additionalErrors` `string` — Additional errors
 - `data` `object` — Error data
 - `error` `boolean` — Error flag
 - `errorText` `string` — Error description
@@ -92,7 +87,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 **Structure `403`:**
 
-- `additionalErrors` `object` — Additional errors
+- `additionalErrors` `string` — Additional errors
 - `data` `object` — Error data
 - `error` `boolean` — Error flag
 - `errorText` `string` — Error description
@@ -144,14 +139,14 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v10/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v11/items"
 )
 
 cfg := wbitems.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
 client := wbitems.NewAPIClient(cfg)
 
-result, _, err := client.ItemsAPI.PostV3MediaFile(context.Background()).XNmId(xNmId).XPhotoNumber(xPhotoNumber).Uploadfile(uploadfile).Execute()
+result, _, err := client.ItemsAPI.PostV3MediaFile(context.Background()).Execute()
 if err != nil {
     panic(err)
 }
@@ -180,7 +175,7 @@ $config = (new Configuration())
     ->setAccessTokenSecret(new SecretString('<your WB JWT>'));
 $api = new ItemsApi(new Client(), $config);
 
-print_r($api->postV3MediaFile($x_nm_id, $x_photo_number));
+print_r($api->postV3MediaFile($x_nm_id, $x_photo_number, $uploadfile));
 ```
 
 ```bsl [OneScript]
@@ -190,7 +185,7 @@ print_r($api->postV3MediaFile($x_nm_id, $x_photo_number));
 Настройки.УстановитьТокен("<your WB JWT>");
 Клиент = Новый ItemsApi(Настройки);
 
-Сообщить(Клиент.PostV3MediaFile(XNmId, XPhotoNumber).Тело);
+Сообщить(Клиент.PostV3MediaFile(XNmId, XPhotoNumber, uploadfile).Тело);
 ```
 
 ```csharp [C#]
@@ -201,7 +196,7 @@ var config = new Configuration();
 config.AccessTokenSecret = new SecretString("<your WB JWT>");
 var api = new ItemsApi(config);
 
-Console.WriteLine(api.PostV3MediaFile(xNmId, xPhotoNumber));
+Console.WriteLine(api.PostV3MediaFile(xNmId, xPhotoNumber, uploadfile));
 ```
 
 ```rust [Rust]

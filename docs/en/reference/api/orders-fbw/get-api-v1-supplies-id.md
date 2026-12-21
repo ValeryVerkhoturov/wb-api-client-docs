@@ -70,7 +70,7 @@ The method returns supply details by ID.
 - `depersonalizedQuantity` `integer<int64>` — Quantity of depersonalized items, pcs
 - `discrepancies` `integer<int64>` — Discrepancies between the declared and actual quantity of the item in the supply. Only when `"statusID":5`
 - `isBoxOnPallet` `boolean` — **Pallet with Single Items** — supply type: - `true` — yes - `false` — no The field is returned only when `"boxTypeID": 2`
-- `correctedQuantity` `integer<int64>` — Number of items per Adjustment Certificate that is not included in the `acceptedQuantity`. Returned if discrepancies were found during the acceptance of the supply
+- `correctedQuantity` `integer<int64>` — Number of items per Adjustment Certificate that is not included in the `acceptedQuantity`. Returned only for supplies with `"boxTypeID": 2` delivered to sorting centers and warehouses if discrepancies were found during the acceptance of the supply. If discrepancies are found after the supply has been accepted, the value will be changed
 
 **Structure `400`:**
 
@@ -162,7 +162,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbw "github.com/ValeryVerkhoturov/wb-api-client-go/v10/orders_fbw"
+	wbordersfbw "github.com/ValeryVerkhoturov/wb-api-client-go/v11/orders_fbw"
 )
 
 cfg := wbordersfbw.NewConfiguration()

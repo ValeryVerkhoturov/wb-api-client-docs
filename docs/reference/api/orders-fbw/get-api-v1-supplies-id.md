@@ -70,7 +70,7 @@ GET /api/v1/supplies/{ID}
 - `depersonalizedQuantity` `integer<int64>` — Количество обезличенного товара, шт
 - `discrepancies` `integer<int64>` — Расхождения между заявленным и фактическим количеством товара в поставке. Только при `"statusID":5`
 - `isBoxOnPallet` `boolean` — Тип поставки — **Поштучная палета**: - `true` — да - `false` — нет Поле возвращается только при `"boxTypeID": 2`
-- `correctedQuantity` `integer<int64>` — Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`. Возвращается, если есть расхождения, зафиксированные при приёмке поставки
+- `correctedQuantity` `integer<int64>` — Количество товаров по Акту корректировки, которое не входит в `acceptedQuantity`. Возвращается только для поставок `"boxTypeID": 5` в сортировочные центры и на склады, если есть расхождения, зафиксированные при приёмке поставки. Если расхождения обнаружатся после приёмки поставки, значение будет изменено
 
 **Структура `400`:**
 
@@ -162,7 +162,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbw "github.com/ValeryVerkhoturov/wb-api-client-go/v10/orders_fbw"
+	wbordersfbw "github.com/ValeryVerkhoturov/wb-api-client-go/v11/orders_fbw"
 )
 
 cfg := wbordersfbw.NewConfiguration()

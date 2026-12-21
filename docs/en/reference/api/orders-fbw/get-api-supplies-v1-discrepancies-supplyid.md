@@ -15,7 +15,7 @@ Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/aut
 **Personal** token,
 **Service** token
 
-The method returns information about discrepancies between the declared and actual item quantity in the supply.
+The method returns information about discrepancies between the declared and actual item quantity in the supply, except for supplies to pickup points and partner fulfillment centers (PFC).
 
 Available for supplies accepted no more than one year ago.
 
@@ -165,7 +165,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbw "github.com/ValeryVerkhoturov/wb-api-client-go/v10/orders_fbw"
+	wbordersfbw "github.com/ValeryVerkhoturov/wb-api-client-go/v11/orders_fbw"
 )
 
 cfg := wbordersfbw.NewConfiguration()

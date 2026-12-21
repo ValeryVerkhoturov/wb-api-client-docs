@@ -20,18 +20,18 @@ Requirements for links:
 \* the link must point directly to the file. Ensure the link does not lead to a preview or authentication page. The link must end with the file name including its extension — for example, `/file\_name.jpg`. If the link opens a TXT or HTML page, it is considered invalid.
 Note that some storage services do not generate direct links and therefore are not suitable for use. \*\*Google Drive\*\* is an example of such a service, as it only generates links to a file preview or internal service pages.
 Requirements for images:
-\* maximum images for each listing — 30
-\* minimal resolution – 700 × 900 pixels
-\* maximum size — 32 MB
-\* minimal quality — 65%
-\* formats — JPG, PNG, BMP, GIF (static), WebP
+\* maximum images for each listing — 30
+\* minimal resolution — 700x900 pixels
+\* maximum size — 32 MB
+\* minimal quality — 65%
+\* formats — JPG, PNG, BMP, GIF (static), WebP
 Requirements for video:
-\* maximum one video for each listing
-\* maximum size — 50 MB
-\* formats — MOV, MP4
+\* maximum one video for each listing
+\* maximum size — 50 MB
+\* formats — MOV, MP4
 If one or several images or a video do not meet the requirements, no images and a video will be uploaded even if you have the success response (`200`)
 
-[Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for all **Media Files** methods:
+[Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for both **Media Files** upload methods:
 
 | Type             | Period | Limit        | Interval | Burst      |
 | ---------------- | ------ | ------------ | -------- | ---------- |
@@ -44,36 +44,29 @@ If one or several images or a video do not meet the requirements, no images and 
 
 In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per second for all **Content** methods in total.
 
-## Request body
-
-`application/json` — schema `object`, required
-
-- `nmId` `integer<int64>` — WB item number
-- `data` `string[]` — Links to images in the order that they are on the listing, and a video at any position of the array
-
 ## Responses
 
-| Code  | Description                    | Schema                       |
-| ----- | ------------------------------ | ---------------------------- |
-| `200` | Success                        | `PostV3MediaSaveResponse200` |
-| `400` | Bad request                    | `mediaErrors`                |
-| `401` | Unauthorized                   | `object`                     |
-| `402` | Payment required               | `object`                     |
-| `403` | Access denied                  | `mediaErrors`                |
-| `409` | Error saving some of the links | `mediaErrors`                |
-| `422` | The parameter nmId is missing  | `mediaErrors`                |
-| `429` | Too many requests              | `object`                     |
+| Code  | Description       | Schema        |
+| ----- | ----------------- | ------------- |
+| `200` | Success           | `object`      |
+| `400` | Bad request       | `MediaErrors` |
+| `401` | Unauthorized      | `object`      |
+| `402` | Payment required  | `object`      |
+| `403` | Access denied     | `MediaErrors` |
+| `409` | Conflict          | `MediaErrors` |
+| `429` | Too many requests | `object`      |
 
 **Structure `200`:**
 
-- `data` `object`
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
-- `additionalErrors` `object` — Additional errors
+- `data` `object` (required)
+  - `taskId` `string<uuid>` (required) — Upload task ID
+- `error` `boolean` (required) — Error flag
+- `errorText` `string` (required) — Error description
+- `additionalErrors` `string` (required) — Additional errors
 
 **Structure `400`:**
 
-- `additionalErrors` `object` — Additional errors
+- `additionalErrors` `string` — Additional errors
 - `data` `object` — Error data
 - `error` `boolean` — Error flag
 - `errorText` `string` — Error description
@@ -96,21 +89,14 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 **Structure `403`:**
 
-- `additionalErrors` `object` — Additional errors
+- `additionalErrors` `string` — Additional errors
 - `data` `object` — Error data
 - `error` `boolean` — Error flag
 - `errorText` `string` — Error description
 
 **Structure `409`:**
 
-- `additionalErrors` `object` — Additional errors
-- `data` `object` — Error data
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
-
-**Structure `422`:**
-
-- `additionalErrors` `object` — Additional errors
+- `additionalErrors` `string` — Additional errors
 - `data` `object` — Error data
 - `error` `boolean` — Error flag
 - `errorText` `string` — Error description
@@ -162,14 +148,14 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v10/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v11/items"
 )
 
 cfg := wbitems.NewConfiguration()
 cfg.SetAccessToken("<your WB JWT>")
 client := wbitems.NewAPIClient(cfg)
 
-result, _, err := client.ItemsAPI.PostV3MediaSave(context.Background()).PostV3MediaSaveRequest(postV3MediaSaveRequest).Execute()
+result, _, err := client.ItemsAPI.PostV3MediaSave(context.Background()).Execute()
 if err != nil {
     panic(err)
 }

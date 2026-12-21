@@ -13,17 +13,17 @@ POST /content/v3/media/file
 
 Метод загружает и добавляет один медиафайл к карточке товара.
 Требования к изображениям:
-\* максимум изображений для одной карточки товара — 30
+\* максимум изображений для одной карточки товара — 30
 \* минимальное разрешение — 700x900 px
-\* максимальный размер — 32 Мб
-\* минимальное качество — 65%
-\* форматы — JPG, PNG, BMP, GIF (статичные), WebP
+\* максимальный размер — 32 Мб
+\* минимальное качество — 65%
+\* форматы — JPG, PNG, BMP, GIF (статичные), WebP
 Требования к видео:
-\* максимум одно видео для одной карточки товара
-\* максимальный размер — 50 Мб
-\* форматы — MOV, MP4
+\* максимум одно видео для одной карточки товара
+\* максимальный размер — 50 Мб
+\* форматы — MOV, MP4
 
-[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **Медиафайлов**:
+[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для обоих методов загрузки **Медиафайлов**:
 
 | Тип                | Период | Лимит        | Интервал | Всплеск    |
 | ------------------ | ------ | ------------ | -------- | ---------- |
@@ -38,38 +38,33 @@ POST /content/v3/media/file
 
 ## Параметры
 
-| Имя              | Где    | Тип              | Обяз. | Описание                                                                                                                                                                                                            |
-| ---------------- | ------ | ---------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `X-Nm-Id`        | header | `string`         | да    | Артикул WB                                                                                                                                                                                                          |
-| `X-Photo-Number` | header | `integer<int64>` | да    | Номер медиафайла на загрузку, начинается с `1`. При загрузке видео всегда указывайте `1`. Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов. |
-
-## Тело запроса
-
-`multipart/form-data` — схема `object`, обязательно
-
-- `uploadfile` `string<binary>`
+| Имя              | Где    | Тип              | Обяз. | Описание                                                                                                                                                                                                           |
+| ---------------- | ------ | ---------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `X-Nm-Id`        | header | `string`         | да    | Артикул WB                                                                                                                                                                                                         |
+| `X-Photo-Number` | header | `integer<int64>` | да    | Номер медиафайла на загрузку, начинается с `1`. При загрузке видео всегда указывайте `1`. Чтобы добавить изображение к уже загруженным, номер медиафайла должен быть больше количества уже загруженных медиафайлов |
 
 ## Ответы
 
-| Код   | Описание               | Схема                        |
-| ----- | ---------------------- | ---------------------------- |
-| `200` | Успешно                | `PostV3MediaFileResponse200` |
-| `400` | Неправильный запрос    | `mediaErrors`                |
-| `401` | Не авторизован         | `object`                     |
-| `402` | Требуется платёж       | `object`                     |
-| `403` | Доступ запрещён        | `mediaErrors`                |
-| `429` | Слишком много запросов | `object`                     |
+| Код   | Описание               | Схема         |
+| ----- | ---------------------- | ------------- |
+| `200` | Успешно                | `object`      |
+| `400` | Неправильный запрос    | `MediaErrors` |
+| `401` | Не авторизован         | `object`      |
+| `402` | Требуется платёж       | `object`      |
+| `403` | Доступ запрещён        | `MediaErrors` |
+| `429` | Слишком много запросов | `object`      |
 
 **Структура `200`:**
 
-- `data` `object`
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
-- `additionalErrors` `object` — Дополнительные ошибки
+- `data` `object` (обязательно)
+  - `taskId` `string<uuid>` (обязательно) — ID задания на загрузку
+- `error` `boolean` (обязательно) — Флаг ошибки
+- `errorText` `string` (обязательно) — Описание ошибки
+- `additionalErrors` `string` (обязательно) — Дополнительные ошибки
 
 **Структура `400`:**
 
-- `additionalErrors` `object` — Дополнительные ошибки
+- `additionalErrors` `string` — Дополнительные ошибки
 - `data` `object` — Данные ошибки
 - `error` `boolean` — Флаг ошибки
 - `errorText` `string` — Описание ошибки
@@ -92,7 +87,7 @@ POST /content/v3/media/file
 
 **Структура `403`:**
 
-- `additionalErrors` `object` — Дополнительные ошибки
+- `additionalErrors` `string` — Дополнительные ошибки
 - `data` `object` — Данные ошибки
 - `error` `boolean` — Флаг ошибки
 - `errorText` `string` — Описание ошибки
@@ -144,14 +139,14 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v10/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v11/items"
 )
 
 cfg := wbitems.NewConfiguration()
 cfg.SetAccessToken("<ваш JWT WB>")
 client := wbitems.NewAPIClient(cfg)
 
-result, _, err := client.ItemsAPI.PostV3MediaFile(context.Background()).XNmId(xNmId).XPhotoNumber(xPhotoNumber).Uploadfile(uploadfile).Execute()
+result, _, err := client.ItemsAPI.PostV3MediaFile(context.Background()).Execute()
 if err != nil {
     panic(err)
 }
@@ -180,7 +175,7 @@ $config = (new Configuration())
     ->setAccessTokenSecret(new SecretString('<ваш JWT WB>'));
 $api = new ItemsApi(new Client(), $config);
 
-print_r($api->postV3MediaFile($x_nm_id, $x_photo_number));
+print_r($api->postV3MediaFile($x_nm_id, $x_photo_number, $uploadfile));
 ```
 
 ```bsl [OneScript]
@@ -190,7 +185,7 @@ print_r($api->postV3MediaFile($x_nm_id, $x_photo_number));
 Настройки.УстановитьТокен("<ваш JWT WB>");
 Клиент = Новый ItemsApi(Настройки);
 
-Сообщить(Клиент.PostV3MediaFile(XNmId, XPhotoNumber).Тело);
+Сообщить(Клиент.PostV3MediaFile(XNmId, XPhotoNumber, uploadfile).Тело);
 ```
 
 ```csharp [C#]
@@ -201,7 +196,7 @@ var config = new Configuration();
 config.AccessTokenSecret = new SecretString("<ваш JWT WB>");
 var api = new ItemsApi(config);
 
-Console.WriteLine(api.PostV3MediaFile(xNmId, xPhotoNumber));
+Console.WriteLine(api.PostV3MediaFile(xNmId, xPhotoNumber, uploadfile));
 ```
 
 ```rust [Rust]

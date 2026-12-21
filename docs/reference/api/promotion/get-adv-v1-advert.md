@@ -1,6 +1,6 @@
 ---
 title: "Информация о медиакампании"
-description: "Метод возвращает информацию о кампании WB Медиа. Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB."
+description: "Метод возвращает информацию о медиакампании. Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.…"
 ---
 
 # Информация о медиакампании
@@ -11,7 +11,8 @@ GET /adv/v1/advert
 
 **База:** `https://advert-media-api.wildberries.ru` · **Модуль:** [`promotion`](/reference/api/promotion/) · **Раздел:** Медиа · [Документация спецификации ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/media/operation/getV1Advert)
 
-Метод возвращает информацию о кампании [WB Медиа](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.
+Метод возвращает информацию о [медиакампании](https://cmp.wildberries.ru/cmpf/list). Вместо карточек товаров в медиакампаниях продвигаются рекламные баннеры продавца на сайте и в приложении WB.
+Только для кампаний сервиса [WB Медиа]( https://cmp.wildberries.ru/cmpf).
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 
@@ -155,7 +156,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v10/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v11/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

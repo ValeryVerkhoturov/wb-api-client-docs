@@ -1,11 +1,11 @@
 ---
 title: "Работа с товарами"
-description: "Операций модуля `items` — 55."
+description: "Операций модуля `items` — 56."
 ---
 
 # Работа с товарами · `items`
 
-Операций модуля `items` — 55.
+Операций модуля `items` — 56.
 
 [Документация спецификации ↗](https://dev.wildberries.ru/en/docs/openapi/item-management) · [Все модули](/reference/api/)
 
@@ -73,10 +73,11 @@ description: "Операций модуля `items` — 55."
 
 ## Медиафайлы
 
-| Метод  | Путь                     | Операция                                                                           |
-| ------ | ------------------------ | ---------------------------------------------------------------------------------- |
-| `POST` | `/content/v3/media/file` | [Загрузить медиафайл](/reference/api/items/post-content-v3-media-file)             |
-| `POST` | `/content/v3/media/save` | [Загрузить медиафайлы по ссылкам](/reference/api/items/post-content-v3-media-save) |
+| Метод  | Путь                                    | Операция                                                                                             |
+| ------ | --------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `POST` | `/content/v3/media/file`                | [Загрузить медиафайл](/reference/api/items/post-content-v3-media-file)                               |
+| `POST` | `/content/v3/media/save`                | [Загрузить медиафайлы по ссылкам](/reference/api/items/post-content-v3-media-save)                   |
+| `GET`  | `/api/content/v3/media/{taskId}/status` | [Проверить статус загрузки медиафайлов](/reference/api/items/get-api-content-v3-media-taskid-status) |
 
 ## Рекомендации
 

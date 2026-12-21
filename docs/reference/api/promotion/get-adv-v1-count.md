@@ -1,6 +1,6 @@
 ---
 title: "Количество медиакампаний"
-description: "Метод возвращает количество медиакампаний продавца с группировкой по статусам."
+description: "Метод возвращает количество медиакампаний продавца с группировкой по статусам. Только для кампаний сервиса WB Медиа."
 ---
 
 # Количество медиакампаний
@@ -12,6 +12,7 @@ GET /adv/v1/count
 **База:** `https://advert-media-api.wildberries.ru` · **Модуль:** [`promotion`](/reference/api/promotion/) · **Раздел:** Медиа · [Документация спецификации ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/media/operation/getV1Count)
 
 Метод возвращает количество [медиакампаний](https://dev.wildberries.ru/openapi/promotion#tag/media/operation/getV1Advert) продавца с группировкой по статусам.
+Только для кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/cmpf).
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 
@@ -108,7 +109,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v10/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v11/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

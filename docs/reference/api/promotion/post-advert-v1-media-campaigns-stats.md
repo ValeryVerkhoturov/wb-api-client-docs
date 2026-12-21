@@ -16,7 +16,7 @@ POST /advert/v1/media/campaigns/stats
 **Сервисному** токену,
 **Базовому** токену **с секретом**
 
-Метод формирует статистику кампаний сервиса [WB Медиа](https://cmp.wildberries.ru/media).
+Метод формирует статистику кампаний в [новом разделе](https://seller.wildberries.ru/news-v2/news-details?id=10044) сервиса [WB Медиа](https://cmp.wildberries.ru/media).
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 
@@ -161,7 +161,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v10/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v11/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

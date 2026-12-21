@@ -1,11 +1,11 @@
 ---
 title: "Item Management"
-description: "Module `items` has 55 operations."
+description: "Module `items` has 56 operations."
 ---
 
 # Item Management · `items`
 
-Module `items` has 55 operations.
+Module `items` has 56 operations.
 
 [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/item-management) · [All modules](/en/reference/api/)
 
@@ -73,10 +73,11 @@ You can learn how to use methods in business cases in the [instructions](https:/
 
 ## Media Files
 
-| Method | Path                     | Operation                                                                          |
-| ------ | ------------------------ | ---------------------------------------------------------------------------------- |
-| `POST` | `/content/v3/media/file` | [Upload Media File](/en/reference/api/items/post-content-v3-media-file)            |
-| `POST` | `/content/v3/media/save` | [Upload Media Files via Links](/en/reference/api/items/post-content-v3-media-save) |
+| Method | Path                                    | Operation                                                                                        |
+| ------ | --------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `POST` | `/content/v3/media/file`                | [Upload Media File](/en/reference/api/items/post-content-v3-media-file)                          |
+| `POST` | `/content/v3/media/save`                | [Upload Media Files via Links](/en/reference/api/items/post-content-v3-media-save)               |
+| `GET`  | `/api/content/v3/media/{taskId}/status` | [Check Media File Upload Status](/en/reference/api/items/get-api-content-v3-media-taskid-status) |
 
 ## Recommendations
 

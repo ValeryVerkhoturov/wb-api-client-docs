@@ -14,7 +14,7 @@ POST /content/v2/cards/upload/add
 The method lists items by merging it with existing individual listings and groups of [merged](https://dev.wildberries.ru/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items#merging-and-unmerging-listings) listings. There can be no more than 30 listings in one group of merged listings, respectively, you can list no more than 29 items in one request.
 
 The dimensions of the items can only be specified in `centimeters`, and the weight of packed items must be specified in `kilograms`.
-If this method response is Success (`200`) but listing was not updated, check errors using [failed listings with errors](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.
+If this method response is Success (`200`) but listing was not updated, check errors using the [failed listings with errors](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.
 Items are listed asynchronously. The process of synchronizing a new listing with services may take up to 30 minutes. During this time, you can't add inventory to warehouses and set prices. In the sandbox, the listing is created immediately, without waiting.
 
 To add documents to the listing, pass the document data in the `documents` request object.
@@ -193,7 +193,7 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v10/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v11/items"
 )
 
 cfg := wbitems.NewConfiguration()

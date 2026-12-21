@@ -151,6 +151,9 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
       - `status` `integer<int64>` — Listing validation result: - `1` — validation passed - `2` — validation failed
       - `reason` `reasonListing`
       - `createdAt` `string` — Listing validation date and time
+    - `issues` `object[]` — Document issues
+      - `code` `string` — Issue
+      - `documentTypes` `integer<int64>[]` — Types of documents the error relates to: - `1` — Certificate of Conformity - `2` — The Correspondence Declaration - `3` — Certificate of Registration of SGR - `4` — Registration Certificate - `5` — Certificate of Registration of the Republic of Belarus - `7` — Registration of a Pesticide - `8` — Registration of an Agrochemical - `9` — Medicine Registration Certificate
     - `excludeDocuments` `boolean` — Seller confirmation that no permits are required for the item: - `true` — yes, seller confirms that no permits are required. All values passed to `documents` will be replaced with empty values - `false` — no, seller does not confirm that no permits are required Whether the permits are required is checked when creating and changing the listing. If permits are required for the item and the value `true` is specified, the listing will not pass validation
   - `characteristics` `object[]` — Characteristics
     - `id` `integer<int64>` — Characteristic ID
@@ -249,7 +252,7 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v10/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v11/items"
 )
 
 cfg := wbitems.NewConfiguration()

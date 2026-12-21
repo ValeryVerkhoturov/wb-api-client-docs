@@ -27,7 +27,7 @@ You cannot use this method to update or delete:
 - [Set Size Prices](https://dev.wildberries.ru/openapi/item-management#tag/pricesAndDiscounts/operation/postV2UploadTaskSize), if [item](https://dev.wildberries.ru/openapi/item-management#tag/pricesAndDiscounts/operation/getV2ListGoodsFilter) has `"editablePriceSize":true`
   The dimensions of the items can only be specified in `centimeters`, and the weight of packed items must be specified in `kilograms`.
 
-If this method response is Success (`200`) but listing was not updated, check errors using [failed listings with errors](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.
+If this method response is Success (`200`) but listing was not updated, check errors using the [failed listings with errors](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsErrorList) method.
 With one request you can edit maximum 3000 listings (`nmID`). Maximum request size is 10 Mb.
 The process of synchronizing data with services may take up to 30 minutes. During this time, you can't add inventory to warehouses and set prices.
 To add documents to the listing, pass the document data in the `documents` request object.
@@ -210,7 +210,7 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v10/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v11/items"
 )
 
 cfg := wbitems.NewConfiguration()

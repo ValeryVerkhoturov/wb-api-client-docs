@@ -1,0 +1,204 @@
+---
+title: "Проверить статус загрузки медиафайлов"
+description: "Метод доступен по Персональному токену, Сервисному токену, Базовому токену с секретом"
+---
+
+# Проверить статус загрузки медиафайлов
+
+```http
+GET /api/content/v3/media/{taskId}/status
+```
+
+**База:** `https://content-api.wildberries.ru` · **Модуль:** [`items`](/reference/api/items/) · **Раздел:** Медиафайлы · [Документация спецификации ↗](https://dev.wildberries.ru/en/docs/openapi/item-management#tag/mediaFiles/operation/getV3MediaTaskIdStatus)
+
+Метод [доступен](https://dev.wildberries.ru/openapi/api-information#tag/authorization/Pravila-ispolzovaniya-tokenov-dostupa-k-API) по
+**Персональному** токену,
+**Сервисному** токену,
+**Базовому** токену **с секретом**
+
+Метод возвращает статус загрузки медиафайлов.
+
+Статус относится ко всем файлам загрузки. Метод начнёт возвращать ответ `200` со `"status":"success"` только после того, как в карточке товара будет размещён последний медиафайл в запросе. Видео всегда конвертируется дольше.
+
+Статус может быть только `success`.
+
+[Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
+
+| Период | Лимит        | Интервал | Всплеск    |
+| ------ | ------------ | -------- | ---------- |
+| 1 мин  | 200 запросов | 300 мс   | 5 запросов |
+
+## Параметры
+
+| Имя      | Где  | Тип            | Обяз. | Описание                                                                                                                                                                                                                                                                                |
+| -------- | ---- | -------------- | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `taskId` | path | `string<uuid>` | да    | ID задания на загрузку из ответов методов загрузки: - [медиафайла](https://dev.wildberries.ru/openapi/item-management#tag/mediaFiles/operation/postV3MediaFile) - [медиафайлов по ссылкам](https://dev.wildberries.ru/openapi/item-management#tag/mediaFiles/operation/postV3MediaSave) |
+
+## Ответы
+
+| Код   | Описание               | Схема         |
+| ----- | ---------------------- | ------------- |
+| `200` | Успешно                | `object`      |
+| `401` | Не авторизован         | `object`      |
+| `403` | Доступ запрещён        | `Response4XX` |
+| `404` | Не найдено             | `MediaErrors` |
+| `429` | Слишком много запросов | `object`      |
+
+**Структура `200`:**
+
+- `data` `object` (обязательно)
+  - `status` `string` = `success` (обязательно) — Статус загрузки: - `success` — успешно
+- `error` `boolean` (обязательно) — Флаг ошибки
+- `errorText` `string` (обязательно) — Описание ошибки
+- `additionalErrors` `string` (обязательно) — Дополнительные ошибки
+
+**Структура `401`:**
+
+- `title` `string` — Заголовок ошибки
+- `detail` `string` — Детали ошибки
+- `code` `string` — Внутренний код ошибки
+- `requestId` `string` — Уникальный ID запроса
+- `origin` `string` — ID внутреннего сервиса WB
+- `status` `number` — HTTP статус-код
+- `statusText` `string` — Расшифровка HTTP статус-кода
+- `timestamp` `string` — Дата и время запроса
+
+**Структура `403`:**
+
+- `title` `string` — Заголовок ошибки
+- `detail` `string` — Детали ошибки
+- `code` `string` — Внутренний код ошибки
+- `requestId` `string` — ID запроса
+- `origin` `string` — ID внутреннего сервиса WB
+- `status` `number` — HTTP статус-код
+- `statusText` `string` — Расшифровка HTTP статус-кода
+- `timestamp` `string` — Дата и время запроса
+
+**Структура `404`:**
+
+- `additionalErrors` `string` — Дополнительные ошибки
+- `data` `object` — Данные ошибки
+- `error` `boolean` — Флаг ошибки
+- `errorText` `string` — Описание ошибки
+
+**Структура `429`:**
+
+- `title` `string` — Заголовок ошибки
+- `detail` `string` — Детали ошибки
+- `code` `string` — Внутренний код ошибки
+- `requestId` `string` — Уникальный ID запроса
+- `origin` `string` — ID внутреннего сервиса WB
+- `status` `number` — HTTP статус-код
+- `statusText` `string` — Расшифровка HTTP статус-кода
+- `timestamp` `string` — Дата и время запроса
+
+## Примеры вызова
+
+Аргументы показаны именами параметров — подставьте свои значения. Языки, в клиенте которых этой операции нет, не показаны.
+
+::: code-group
+
+```python [Python]
+from wb_api_client.items import Configuration, ApiClient
+from wb_api_client.items.api import ItemsApi
+
+cfg = Configuration(access_token="<ваш JWT WB>")
+api = ItemsApi(ApiClient(cfg))
+
+result = api.get_v3_media_task_id_status(task_id=...)
+print(result)
+```
+
+```ts [TypeScript]
+import {
+  Configuration,
+  ItemsApi,
+} from "@valeryverkhoturov/wb-api-client/items";
+
+const cfg = new Configuration({});
+cfg.setAccessToken("<ваш JWT WB>");
+const api = new ItemsApi(cfg);
+
+const { data } = await api.getV3MediaTaskIdStatus(taskId);
+console.log(data);
+```
+
+```go [Go]
+import (
+	"context"
+	"fmt"
+
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v11/items"
+)
+
+cfg := wbitems.NewConfiguration()
+cfg.SetAccessToken("<ваш JWT WB>")
+client := wbitems.NewAPIClient(cfg)
+
+result, _, err := client.ItemsAPI.GetV3MediaTaskIdStatus(context.Background(), taskId).Execute()
+if err != nil {
+    panic(err)
+}
+fmt.Printf("%+v\n", result)
+```
+
+```java [Java]
+import io.github.valeryverkhoturov.wbapi.items.ApiClient;
+import io.github.valeryverkhoturov.wbapi.items.SecretString;
+import io.github.valeryverkhoturov.wbapi.items.api.ItemsApi;
+
+ApiClient client = new ApiClient();
+client.setAccessToken(new SecretString("<ваш JWT WB>"));
+ItemsApi api = new ItemsApi(client);
+
+System.out.println(api.getV3MediaTaskIdStatus(taskId));
+```
+
+```php [PHP]
+use ValeryVerkhoturov\WbApiClient\Items\Configuration;
+use ValeryVerkhoturov\WbApiClient\Items\SecretString;
+use ValeryVerkhoturov\WbApiClient\Items\Api\ItemsApi;
+use GuzzleHttp\Client;
+
+$config = (new Configuration())
+    ->setAccessTokenSecret(new SecretString('<ваш JWT WB>'));
+$api = new ItemsApi(new Client(), $config);
+
+print_r($api->getV3MediaTaskIdStatus($task_id));
+```
+
+```bsl [OneScript]
+#Использовать "wb-api-client"
+
+Настройки = Новый Конфигурация();
+Настройки.УстановитьТокен("<ваш JWT WB>");
+Клиент = Новый ItemsApi(Настройки);
+
+Сообщить(Клиент.GetV3MediaTaskIdStatus(taskId).Тело);
+```
+
+```csharp [C#]
+using ValeryVerkhoturov.WbApiClient.Items.Api;
+using ValeryVerkhoturov.WbApiClient.Items.Client;
+
+var config = new Configuration();
+config.AccessTokenSecret = new SecretString("<ваш JWT WB>");
+var api = new ItemsApi(config);
+
+Console.WriteLine(api.GetV3MediaTaskIdStatus(taskId));
+```
+
+```rust [Rust]
+use wb_api_client::items::apis::{configuration::Configuration, items_api};
+
+#[tokio::main]
+async fn main() {
+    let mut cfg = Configuration::new();
+    cfg.set_access_token("<ваш JWT WB>");
+
+    let result = items_api::get_v3_media_task_id_status(&cfg, task_id).await;
+    println!("{:#?}", result);
+}
+```
+
+:::
