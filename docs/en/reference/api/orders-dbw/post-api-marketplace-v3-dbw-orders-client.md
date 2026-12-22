@@ -56,19 +56,19 @@ The method returns buyers information by order IDs.
 **Structure `400`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
-- `detail` `string` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Unique request ID
-- `title` `string` — Error title
+- `message` `string`
+- `data` `object`
+- `detail` `string` — Error description
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -82,15 +82,15 @@ The method returns buyers information by order IDs.
 **Structure `403`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
+- `message` `string`
+- `data` `object`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

@@ -57,7 +57,7 @@ The status can only be `success`.
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -76,17 +76,17 @@ The status can only be `success`.
 
 **Structure `404`:**
 
-- `additionalErrors` `string` — Additional errors
-- `data` `object` — Error data
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
+- `additionalErrors` `string`
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

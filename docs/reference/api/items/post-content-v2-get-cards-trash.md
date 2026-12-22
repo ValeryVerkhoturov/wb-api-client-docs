@@ -119,7 +119,7 @@ POST /content/v2/get/cards/trash
     - `id` `integer<int64>` — ID характеристики
     - `name` `string` — Название характеристики
     - `value` `object` — Значение характеристики. Тип значения зависит от типа характеристики
-  - `createdAt` `string` — Date and time the item was listed
+  - `createdAt` `CreatedAt`
   - `trashedAt` `string` — Дата и время помещения в корзину
 - `cursor` `object` — Пагинатор
   - `trashedAt` `string` — Дата и время, с которых надо запрашивать следующий список карточек товаров
@@ -128,17 +128,17 @@ POST /content/v2/get/cards/trash
 
 **Структура `400`:**
 
-- `data` `object` — Данные ошибки
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
-- `additionalErrors` `object` — Дополнительные ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
+- `additionalErrors` `object`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -151,17 +151,17 @@ POST /content/v2/get/cards/trash
 
 **Структура `403`:**
 
-- `data` `object` — Данные ошибки
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
-- `additionalErrors` `string` — Дополнительные ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
+- `additionalErrors` `string`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

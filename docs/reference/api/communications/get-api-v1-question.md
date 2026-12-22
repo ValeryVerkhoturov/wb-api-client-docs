@@ -63,8 +63,8 @@ GET /api/v1/question
     - `brandName` `string` — Название бренда
   - `wasViewed` `boolean` — Просмотрен ли вопрос
   - `isWarned` `boolean` — Признак подозрительного вопроса. Если `true`, то вопрос опубликован, но на портале продавцов вы увидите баннер \*\*Сообщение подозрительное\*\*
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
 
 **Структура `401`:**
@@ -72,7 +72,7 @@ GET /api/v1/question
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -86,25 +86,25 @@ GET /api/v1/question
 **Структура `403`:**
 
 - `data` `object`
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
-- `requestId` `string`
+- `requestId` `RequestId`
 
 **Структура `422`:**
 
 - `data` `object`
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
-- `requestId` `string`
+- `requestId` `RequestId`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

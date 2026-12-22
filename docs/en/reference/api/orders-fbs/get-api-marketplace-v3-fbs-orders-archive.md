@@ -48,7 +48,7 @@ For example, this happens if the seller did not deliver one of the orders in the
 - `orders` `v3.ArchiveOrder[]` — Archived assembly orders
   - `cargoType` `string` — Type of cargo: - `mgt` — small-sized items - `sgt` — over dimensional cargo (ODC) - `kgtPlus` — dimensional cargo+ (CD+)
   - `colorCode` `string` — Color code for tinted items
-  - `createdAt` `string` — Date when the order was created
+  - `createdAt` `CreatedAt`
   - `crossBorder` `object` — Cross-border order information
     - `parcel` `string` — Parcel ID
   - `crossBorderType` `string` — Assembly order type: - `local` — Non-Cross-Border - `crossBorder` — Cross-Border
@@ -83,22 +83,22 @@ For example, this happens if the seller did not deliver one of the orders in the
 **Structure `400`:**
 
 - `code` `string` — Error code
-- `detail` `string` — Error details
+- `detail` `Detail`
 - `errors` `object[]` — Error data
   - `location` `string` — Parameter where the error occurred
-  - `message` `string` — Error text
+  - `message` `Message`
   - `value` `object` — Value of the parameter where the error occurred
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Unique request ID
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `status` `Status`
+- `title` `Title`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -118,7 +118,7 @@ For example, this happens if the seller did not deliver one of the orders in the
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

@@ -53,7 +53,7 @@ GET /api/v3/click-collect/orders
   - `article` `string` — Артикул продавца
   - `cargoType` `integer<int64>` = `1` | `2` | `3` — Тип товара: - `1` — малогабаритный товар (МГТ) - `2` — сверхгабаритный товар (СГТ) - `3` — крупногабаритный товар (КГТ+)
   - `chrtId` `integer<int64>` — ID размера товара в системе WB
-  - `createdAt` `string` — Дата и время создания сборочного задания
+  - `createdAt` `CreatedAt`
   - `price` `integer<int64>` — Цена в валюте продажи с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
   - `finalPrice` `integer<int64>` — Сумма к оплате покупателем в валюте продажи с учётом всех скидок, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях. Используйте значение поля `finalPrice`, только если в ответе метода получения [цены продавца и суммы к оплате](https://dev.wildberries.ru/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersFinalPrice) вернулось `"data": null`. Во всех остальных случаях используйте значение поля `originalFinalPrice` из ответа указанного метода
   - `convertedPrice` `integer<int64>` — Цена в валюте страны продавца с учетом всех скидок, кроме скидки по WB Кошельку, умноженная на 100. Код валюты продажи указан в поле `currencyCode`. Предоставляется в информационных целях
@@ -76,15 +76,15 @@ GET /api/v3/click-collect/orders
 **Структура `400`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные, обогащающие ошибку
+- `message` `string`
+- `data` `object`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -98,15 +98,15 @@ GET /api/v3/click-collect/orders
 **Структура `403`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные, обогащающие ошибку
+- `message` `string`
+- `data` `object`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

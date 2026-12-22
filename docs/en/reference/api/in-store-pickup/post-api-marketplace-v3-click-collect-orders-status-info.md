@@ -72,8 +72,8 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 - `orders` `api.OrderStatusV2[]` — Status data
   - `errors` `api.OrdersErrorResponse[]` — Error detail
-    - `code` `integer<int64>` — Error code
-    - `detail` `string` — - `NotFound` — the assembly order is not found
+    - `code` `Code`
+    - `detail` `Detail`
   - `orderId` `integer<int64>` — Assembly order ID
   - `supplierStatus` `string` — Assembly order status set by the seller
   - `wbStatus` `string` — Assembly order status set by WB system
@@ -81,16 +81,16 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `400`:**
 
 - `detail` `object` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Unique request ID
-- `title` `string` — Error title
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -104,16 +104,16 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `403`:**
 
 - `detail` `object` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Unique request ID
-- `title` `string` — Error title
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

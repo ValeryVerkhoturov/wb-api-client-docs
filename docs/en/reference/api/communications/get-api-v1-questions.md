@@ -73,24 +73,24 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
       - `brandName` `string` — Brand name
     - `wasViewed` `boolean` — If the question was viewed
     - `isWarned` `boolean` — Suspicious question indicator. If `true`, the question is published, but on the seller portal, you will see a banner saying \*\*Suspicious message\*\*
-- `error` `boolean` — Error presence
-- `errorText` `string` — Error description
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Additional errors
 
 **Structure `400`:**
 
 - `data` `object`
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Additional errors
-- `requestId` `string`
+- `requestId` `RequestId`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -104,17 +104,17 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `403`:**
 
 - `data` `object`
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Additional errors
-- `requestId` `string`
+- `requestId` `RequestId`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

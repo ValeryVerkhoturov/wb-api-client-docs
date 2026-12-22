@@ -45,27 +45,27 @@ For all other assembly orders, see the error reason in the `errors` array.
 
 **Structure `200`:**
 
-- `requestId` `string` — Unique request ID
+- `requestId` `RequestId`
 - `results` `api.StatusSetResponse[]`
   - `errors` `api.BatchErrorResponse[]` — Error details
-    - `code` `integer<int64>` — Error code: - `404` - `409`
+    - `code` `Code`
     - `detail` `string` — - `NotFound` — assembly order is not found - `StatusMismatch` — operation is not possible for this assembly order [status](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus)
   - `isError` `boolean` — Are there any errors
   - `orderId` `integer<int64>` — Assembly order ID
 
 **Structure `400`:**
 
-- `detail` `string` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Unique request ID
-- `title` `string` — Error title
+- `detail` `string` — Error description
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -73,17 +73,17 @@ For all other assembly orders, see the error reason in the `errors` array.
 
 **Structure `403`:**
 
-- `detail` `string` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Unique request ID
-- `title` `string` — Error title
+- `detail` `string` — Error description
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

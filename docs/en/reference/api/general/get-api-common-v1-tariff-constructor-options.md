@@ -77,11 +77,11 @@ Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/aut
 
 **Structure `400`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
+- `title` `Title`
+- `detail` `Detail`
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
-- `origin` `string` — WB internal service ID
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP status code
 - `errors` `string[]` — Request errors with specified parameters and error details
 
@@ -90,7 +90,7 @@ Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/aut
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -114,11 +114,11 @@ Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/aut
 
 **Structure `404`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
+- `title` `Title`
+- `detail` `Detail`
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
-- `origin` `string` — WB internal service ID
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP status code
 - `errors` `string[]` — Request errors with specified parameters and error details
 
@@ -127,7 +127,7 @@ Method is [available](https://dev.wildberries.ru/openapi/api-information#tag/aut
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

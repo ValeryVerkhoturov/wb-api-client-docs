@@ -44,8 +44,8 @@ POST /api/analytics/v2/item-rating
 - `orderBy` `OrderByItemRating` (обязательно)
   - `field` `string` = `feedbackRating` | `feedbackCount` | `fiveStar` | `fourStar` | `threeStar` | `twoStar` | `oneStar` | `disqualified` (обязательно) — Поле для сортировки: - `feedbackRating` — Рейтинг товара по отзывам - `feedbackCount` — Все отзывы за период - `fiveStar` — Отзывы 5 звёзд - `fourStar` — Отзывы 4 звезды - `threeStar` — Отзывы 3 звезды - `twoStar` — Отзывы 2 звезды - `oneStar` — Отзывы 1 звезда - `disqualified` — Отзывы, исключённые из рейтинга
   - `mode` `string` = `asc` | `desc` (обязательно) — Порядок сортировки: - `asc` — по возрастанию - `desc` — по убыванию
-- `limit` `integer<int64>` — Количество товаров в ответе
-- `offset` `integer<int64>` (обязательно) — Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+- `limit` `object<uint32>`
+- `offset` `object<uint32>` (обязательно)
 
 ## Ответы
 
@@ -126,17 +126,17 @@ POST /api/analytics/v2/item-rating
 
 **Структура `400`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -149,17 +149,17 @@ POST /api/analytics/v2/item-rating
 
 **Структура `403`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

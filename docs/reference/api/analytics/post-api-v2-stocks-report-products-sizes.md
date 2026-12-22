@@ -19,10 +19,13 @@ POST /api/v2/stocks-report/products/sizes
 2. Товар имеет размеры и `"includeOffice":false`, тогда в ответе будут данные об остатках по каждому из размеров без вложенной детализации по складам.
 3. Товар не имеет размера и `"includeOffice":true`, тогда в ответе будет детализация по складам. Без данных об остатках по каждому из размеров.
 4. Товар не имеет размера и `"includeOffice":false`, тогда тело ответа будет пустым.
-   Товар не имеет размера, если у него единственный размер с `"techSize":"0"`. В ответах метода получения данных по [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `"hasSizes":false`.
-   Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `"regionName":"Свой склад"` или `"regionName":"Свой склад СГТ"` и `"officeName":""`.
 
-Данные отчёта обновляются 1 раз в 2 часа.
+Товар не имеет размера, если у него единственный размер с `"techSize":"0"`. В ответах метода получения данных по [товарам](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts) у таких товаров `"hasSizes":false`.
+Данные возвращаются без детализации по конкретным складам:
+
+- по складам продавца — `"regionName":"Свой склад"` или `"regionName":"Свой склад СГТ"` и `"officeName":""`
+- по ПФЦ — `"regionName":"Склад ПФЦ"` и `"officeName":"Склад ПФЦ"`
+  Данные отчёта обновляются 1 раз в 2 часа.
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 
@@ -62,9 +65,11 @@ POST /api/v2/stocks-report/products/sizes
 
 - `data` `TableSizeResponse`
   - `offices` `TableOfficeItem[]` — Множество данных по складам
-    - `regionName` `string` — [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
-    - `officeID` `integer<int64>` — [ID склада](https://dev.wildberries.ru/release-notes?id=605)
-    - `officeName` `string` — [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+    - `regionName` `string` — [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
+    - `countryName` `string` — Страна отгрузки
+    - `officeID` `integer<int64>` — [ID склада](https://dev.wildberries.ru/release-notes?id=628)
+    - `officeName` `string` — [Название склада](https://dev.wildberries.ru/release-notes?id=628)
+    - `cargoType` `string` = `XLRG` | `` — Тип товара: - `XLRG` — сверхгабаритный товар (СГТ) - `""` — другие товары, кроме СГТ
     - `metrics` `object` — Метрики склада
       - `ordersCount` `integer<int64>` — Заказы, шт.
       - `ordersSum` `integer<int64>` — Заказы, сумма
@@ -97,9 +102,11 @@ POST /api/v2/stocks-report/products/sizes
     - `name` `string` — Название размера
     - `chrtID` `integer<int64>` — ID размера
     - `offices` `TableOfficeItem[]` — Склады
-      - `regionName` `string` — [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
-      - `officeID` `integer<int64>` — [ID склада](https://dev.wildberries.ru/release-notes?id=605)
-      - `officeName` `string` — [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+      - `regionName` `string` — [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
+      - `countryName` `string` — Страна отгрузки
+      - `officeID` `integer<int64>` — [ID склада](https://dev.wildberries.ru/release-notes?id=628)
+      - `officeName` `string` — [Название склада](https://dev.wildberries.ru/release-notes?id=628)
+      - `cargoType` `string` = `XLRG` | `` — Тип товара: - `XLRG` — сверхгабаритный товар (СГТ) - `""` — другие товары, кроме СГТ
       - `metrics` `object` — Метрики склада
         - `ordersCount` `integer<int64>` — Заказы, шт.
         - `ordersSum` `integer<int64>` — Заказы, сумма
@@ -172,17 +179,17 @@ POST /api/v2/stocks-report/products/sizes
 
 **Структура `400`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -195,17 +202,17 @@ POST /api/v2/stocks-report/products/sizes
 
 **Структура `403`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

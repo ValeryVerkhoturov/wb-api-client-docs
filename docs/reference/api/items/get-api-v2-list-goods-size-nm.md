@@ -56,21 +56,21 @@ GET /api/v2/list/goods/size/nm
     - `clubDiscount` `integer<int64>` — Скидка WB Клуба, %
     - `techSizeName` `string` — Размер товара
     - `editableSizePrice` `boolean` — Можно ли устанавливать цены отдельно для разных размеров (зависит от категории товара): - `true` — можно - `false` — нельзя
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Структура `400`:**
 
-- `data` `object` — Данные ошибки
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -83,16 +83,16 @@ GET /api/v2/list/goods/size/nm
 
 **Структура `403`:**
 
-- `data` `object` — Данные ошибки
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

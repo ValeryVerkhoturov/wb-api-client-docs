@@ -53,26 +53,26 @@ The method is available for [Jam subscription](https://seller.wildberries.ru/mon
   - `pinOn` `string` = `nm` | `imt` — Feedback pinning placement: - `nm` — listing - `imt` — group of [merged](https://dev.wildberries.ru/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items#merging-and-unmerging-listings) listings
   - `isErrors` `boolean` — Are there any errors
   - `errors` `openapi.ResultErr[]` — Error detail
-    - `origin` `string` — WB internal service ID
-    - `detail` `string` — Error detail
-    - `requestId` `string` — Request ID
+    - `origin` `Origin`
+    - `detail` `Detail`
+    - `requestId` `RequestId`
     - `status` `string` = `feedbackNotFound` | `itemNotFound` | `feedbackMismatch` | `itemNoImages` | `feedbackExcluded` | `imtNotDisplayed` | `globalLimitReached` | `unitLimitReached` | `tariffRestriction` | `subscriptionRestriction` | `alreadyPinned` | `bodyNotValid` — Status
-    - `title` `string` — Error title
+    - `title` `Title`
 
 **Structure `400`:**
 
-- `detail` `string` — Error detail
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Request ID
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
+- `detail` `Detail`
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `status` `Status`
+- `title` `Title`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -85,18 +85,18 @@ The method is available for [Jam subscription](https://seller.wildberries.ru/mon
 
 **Structure `403`:**
 
-- `detail` `string` — Error detail
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Request ID
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
+- `detail` `Detail`
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `status` `Status`
+- `title` `Title`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

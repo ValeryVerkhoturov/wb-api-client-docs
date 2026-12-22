@@ -151,7 +151,7 @@ POST /content/v2/get/cards/list
       - `isFullyChecked` `boolean` — - `true` — карточка товара проверена - `false` — карточка товара не проверена
       - `status` `integer<int64>` — Результат проверки карточки товара: - `1` — проверка пройдена - `2` — проверка не пройдена
       - `reason` `reasonListing`
-      - `createdAt` `string` — Дата и время проверки карточки товара
+      - `createdAt` `object` — Дата и время проверки карточки товара
     - `issues` `object[]` — Список документов с ошибками
       - `code` `string` — Ошибка
       - `documentTypes` `integer<int64>[]` — Типы документов, к которым относится ошибка: - `1` — Сертификат соответствия - `2` — Декларация о соответствии - `3` — Свидетельство о государственной регистрации (СГР) - `4` — Регистрационное удостоверение (РУ) на медицинские изделия - `5` — Регистрационное удостоверение Республики Беларусь - `7` — Данные о регистрации пестицида - `8` — Данные о регистрации агрохимиката - `9` — Регистрационное удостоверение (РУ) на лекарственные препараты
@@ -169,8 +169,8 @@ POST /content/v2/get/cards/list
     - `id` `integer<int64>` — ID ярлыка
     - `name` `string` — Название ярлыка
     - `color` `string` — Цвет ярлыка. Доступные цвета: - `D1CFD7` — серый - `FEE0E0` — красный - `ECDAFF` — фиолетовый - `E4EAFF` — синий - `DEF1DD` — зеленый - `FFECC7` — желтый
-  - `createdAt` `string` — Дата и время создания
-  - `updatedAt` `string` — Дата и время изменения
+  - `createdAt` `CreatedAt`
+  - `updatedAt` `UpdatedAt`
 - `cursor` `object` — Пагинатор
   - `updatedAt` `string` — Дата и время, с которых надо запрашивать следующий список карточек товаров
   - `nmID` `integer<int64>` — Артикул WB, с которого надо запрашивать следующий список карточек товаров
@@ -178,17 +178,17 @@ POST /content/v2/get/cards/list
 
 **Структура `400`:**
 
-- `data` `object` — Данные ошибки
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
-- `additionalErrors` `object` — Дополнительные ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
+- `additionalErrors` `object`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -201,17 +201,17 @@ POST /content/v2/get/cards/list
 
 **Структура `403`:**
 
-- `data` `object` — Данные ошибки
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
-- `additionalErrors` `string` — Дополнительные ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
+- `additionalErrors` `string`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

@@ -45,29 +45,29 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 - `data` `object` — Response data
   - `id` `integer<int64>` — Upload ID
   - `alreadyExists` `boolean` — Upload duplication: `true` — upload already exists
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Structure `208`:**
 
 - `data` `object` — Response data
   - `id` `integer<int64>` — Upload ID
   - `alreadyExists` `boolean` — Upload duplication: `true` — upload already exists
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Structure `400`:**
 
-- `data` `object` — Error data
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -80,28 +80,28 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 **Structure `403`:**
 
-- `data` `object` — Error data
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Structure `409`:**
 
-- `data` `object` — Error data
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Structure `422`:**
 
-- `data` `object` — Error data
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

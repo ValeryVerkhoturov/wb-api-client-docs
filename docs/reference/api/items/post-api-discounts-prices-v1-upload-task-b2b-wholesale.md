@@ -52,26 +52,26 @@ POST /api/discounts-prices/v1/upload/task/b2b/wholesale
 
 **Структура `208`:**
 
-- `status` `integer<int64>` (обязательно) — HTTP статус-код
+- `status` `Status` (обязательно)
 - `title` `string` (обязательно) — Заголовок ответа
-- `detail` `string` (обязательно) — Детали ответа
-- `requestId` `string` (обязательно) — ID запроса
-- `origin` `string` (обязательно) — ID внутреннего сервиса WB
+- `detail` `Detail` (обязательно)
+- `requestId` `RequestId` (обязательно)
+- `origin` `Origin` (обязательно)
 
 **Структура `400`:**
 
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -84,18 +84,18 @@ POST /api/discounts-prices/v1/upload/task/b2b/wholesale
 
 **Структура `403`:**
 
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

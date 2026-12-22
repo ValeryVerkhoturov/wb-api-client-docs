@@ -51,26 +51,26 @@ GET /api/supplies/v1/drafts/{draftId}/items
   - `quantity` `integer<int64>` — Количество единиц товара
   - `brandName` `string` — Бренд
   - `imgSrc` `string` — Ссылка на изображение товара
-  - `nmId` `integer<int64>` — Артикул WB
+  - `nmId` `NmId`
   - `subjectName` `string` — Предмет
-  - `techSize` `string` — Размер товара
+  - `techSize` `TechSize`
   - `title` `string` — Название товара
-  - `vendorCode` `string` — Артикул продавца
+  - `vendorCode` `VendorCode`
 
 **Структура `400`:**
 
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -94,18 +94,18 @@ GET /api/supplies/v1/drafts/{draftId}/items
 
 **Структура `404`:**
 
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

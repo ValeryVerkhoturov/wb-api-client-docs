@@ -64,19 +64,19 @@ POST /api/marketplace/v3/orders/meta
 **Структура `400`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные ошибки
+- `message` `Message`
+- `data` `Data`
 
 **Структура `401`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
+- `title` `Title`
+- `detail` `Detail`
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP статус-код
-- `statusText` `string` — Расшифровка HTTP статус-кода
-- `timestamp` `string` — Дата и время запроса
+- `statusText` `StatusText`
+- `timestamp` `Timestamp`
 
 **Структура `402`:**
 
@@ -86,25 +86,25 @@ POST /api/marketplace/v3/orders/meta
 **Структура `403`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные ошибки
+- `message` `Message`
+- `data` `Data`
 
 **Структура `404`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные ошибки
+- `message` `Message`
+- `data` `Data`
 
 **Структура `429`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
+- `title` `Title`
+- `detail` `Detail`
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP статус-код
-- `statusText` `string` — Расшифровка HTTP статус-кода
-- `timestamp` `string` — Дата и время запроса
+- `statusText` `StatusText`
+- `timestamp` `Timestamp`
 
 ## Примеры вызова
 

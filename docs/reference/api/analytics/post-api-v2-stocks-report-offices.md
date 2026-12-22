@@ -13,9 +13,11 @@ POST /api/v2/stocks-report/offices
 
 Метод формирует набор данных об остатках по складам.
 
-Данные по складам продавца приходят в агрегированном виде — без детализации по конкретным складам — эти записи будут с `"regionName":"Свой склад"` или `"regionName":"Свой склад СГТ"` и `"offices":[]`.
+Данные возвращаются без детализации по конкретным складам:
 
-Данные отчёта обновляются 1 раз в 2 часа.
+- по складам продавца — `"regionName":"Свой склад"` или `"regionName":"Свой склад СГТ"` и `"offices":[]`
+- по ПФЦ — `"regionName":"Склад ПФЦ"` и `"offices":[]`
+  Данные отчёта обновляются 1 раз в 2 часа.
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца:
 
@@ -55,7 +57,8 @@ POST /api/v2/stocks-report/offices
 
 - `data` `TableDispatchOfficeResponse`
   - `regions` `TableDispatchOfficeItem[]` — Множество данных по регионам отгрузки
-    - `regionName` `string` — [Страна отгрузки](https://dev.wildberries.ru/release-notes?id=605)
+    - `regionName` `string` — [Регион отгрузки](https://dev.wildberries.ru/release-notes?id=628)
+    - `countryName` `string` — Страна отгрузки
     - `metrics` `object` — Метрики по региону
       - `stockCount` `integer<int64>` — Остатки на текущий день, шт.
       - `stockSum` `integer<int64>` — Остатки на текущий день, сумма
@@ -64,9 +67,10 @@ POST /api/v2/stocks-report/offices
         - `hours` `integer<int32>` — Количество часов
       - `toClientCount` `integer<int64>` — В пути к покупателю, шт.
       - `fromClientCount` `integer<int64>` — В пути от покупателя, шт.
-    - `offices` `object[]` — [Данные по складам](https://dev.wildberries.ru/release-notes?id=605)
-      - `officeID` `integer<int64>` — [ID склада](https://dev.wildberries.ru/release-notes?id=605)
-      - `officeName` `string` — [Название склада](https://dev.wildberries.ru/release-notes?id=605)
+    - `offices` `object[]` — [Данные по складам](https://dev.wildberries.ru/release-notes?id=628)
+      - `officeID` `integer<int64>` — [ID склада](https://dev.wildberries.ru/release-notes?id=628)
+      - `officeName` `string` — [Название склада](https://dev.wildberries.ru/release-notes?id=628)
+      - `cargoType` `string` = `XLRG` | `` — Тип товара: - `XLRG` — сверхгабаритный товар (СГТ) - `""` — другие товары, кроме СГТ
       - `metrics` `object` — Метрики по складу
         - `stockCount` `integer<int64>` — Остатки на текущий день, шт.
         - `stockSum` `integer<int64>` — Остатки на текущий день, сумма
@@ -81,17 +85,17 @@ POST /api/v2/stocks-report/offices
 
 **Структура `400`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -104,17 +108,17 @@ POST /api/v2/stocks-report/offices
 
 **Структура `403`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

@@ -41,8 +41,8 @@ GET /api/v1/questions/count-unanswered
 - `data` `object`
   - `countUnanswered` `integer<int64>` — Количество неотвеченных вопросов
   - `countUnansweredToday` `integer<int64>` — Количество неотвеченных вопросов за сегодня
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
 
 **Структура `401`:**
@@ -50,7 +50,7 @@ GET /api/v1/questions/count-unanswered
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -64,17 +64,17 @@ GET /api/v1/questions/count-unanswered
 **Структура `403`:**
 
 - `data` `object`
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
-- `requestId` `string`
+- `requestId` `RequestId`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

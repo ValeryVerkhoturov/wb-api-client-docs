@@ -90,8 +90,8 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `subjectName` `string` — Subcategory name
   - `parentFeedbackId` `string` — ID of the original feedback (`null` if this feedback is original)
   - `childFeedbackId` `string` — ID of the updated feedback (`null` if this feedback is updated)
-- `error` `boolean` — Error presence
-- `errorText` `string` — Error description
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Additional errors
 
 **Structure `401`:**
@@ -99,7 +99,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -124,17 +124,17 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `422`:**
 
 - `data` `object`
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Additional errors
-- `requestId` `string`
+- `requestId` `RequestId`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

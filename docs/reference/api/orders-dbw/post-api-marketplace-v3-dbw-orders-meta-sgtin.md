@@ -48,10 +48,10 @@ POST /api/marketplace/v3/dbw/orders/meta/sgtin
 
 **Структура `200`:**
 
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `RequestId`
 - `results` `api.StatusSetResponse[]`
   - `errors` `api.BatchErrorResponse[]` — Детали ошибки
-    - `code` `integer<int64>` — Код ошибки: - `404` - `409`
+    - `code` `Code`
     - `detail` `string` — - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого [статуса](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders/operation/postV3DbwOrdersStatus) сборочного задания
   - `isError` `boolean` — Есть ли ошибки
   - `orderId` `integer<int64>` — ID сборочного задания
@@ -59,15 +59,15 @@ POST /api/marketplace/v3/dbw/orders/meta/sgtin
 **Структура `400`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные ошибки
+- `message` `string`
+- `data` `object`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -81,15 +81,15 @@ POST /api/marketplace/v3/dbw/orders/meta/sgtin
 **Структура `403`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные ошибки
+- `message` `string`
+- `data` `object`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

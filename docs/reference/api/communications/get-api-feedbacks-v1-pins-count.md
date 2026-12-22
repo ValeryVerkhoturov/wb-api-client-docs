@@ -51,18 +51,18 @@ GET /api/feedbacks/v1/pins/count
 
 **Структура `400`:**
 
-- `detail` `string` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — ID запроса
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — Заголовок ошибки
+- `detail` `Detail`
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `status` `Status`
+- `title` `Title`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -89,7 +89,7 @@ GET /api/feedbacks/v1/pins/count
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

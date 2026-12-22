@@ -44,9 +44,9 @@ The method returns supply details by ID.
 **Structure `200`:**
 
 - `phone` `string` — Phone number of the user that created the supply
-- `statusID` `integer<int64>` = `1` | `2` | `3` | `4` | `5` | `6` — Supply status ID: - `1` — Not planned - `2` — Planned - `3` — Dispatch allowed - `4` — Accepting - `5` — Accepted - `6` — Unloaded at the gate
+- `statusID` `object`
 - `virtualTypeID` `integer<int64>` — ID of virtual supply type. Displayed only for supplies with `"boxTypeID":0`. - `0` — Carryover of stock - `1` — Depersonalization - `4` — QR supply - `5` — Additional acceptance - `6` — Scan acceptance
-- `boxTypeID` `integer<int64>` — Supply type ID: - `0` — Without boxes (virtual supply) - `1` and `2` — Boxes - `5` — Monopallets - `6` — Supersafe
+- `boxTypeID` `BoxTypeId`
 - `createDate` `string` — Date and time the supply was created
 - `supplyDate` `string` — Planned dispatch date
 - `factDate` `string` — Actual dispatch date
@@ -61,7 +61,7 @@ The method returns supply details by ID.
 - `paidAcceptanceCoefficient` `number` — Acceptance coefficient
 - `rejectReason` `string` — Reason why the supply cannot be accepted
 - `supplierAssignName` `string` — Short seller's name
-- `storageCoef` `string` — Storage coefficient
+- `storageCoef` `StorageCoef`
 - `deliveryCoef` `string` — Logistics coefficient
 - `quantity` `integer<int64>` — Added to the supply/order, pcs
 - `readyForSaleQuantity` `integer<int64>` — Ready for sale, pcs
@@ -74,18 +74,18 @@ The method returns supply details by ID.
 
 **Structure `400`:**
 
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error ID
-- `detail` `string` — Error description
-- `requestId` `string` — Request ID
-- `origin` `string` — Service that returned the error
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -109,18 +109,18 @@ The method returns supply details by ID.
 
 **Structure `404`:**
 
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error ID
-- `detail` `string` — Error description
-- `requestId` `string` — Request ID
-- `origin` `string` — Service that returned the error
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

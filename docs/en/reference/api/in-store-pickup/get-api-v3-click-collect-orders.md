@@ -52,7 +52,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `article` `string` — Seller item number
   - `cargoType` `integer<int64>` = `1` | `2` | `3` — Type of cargo: - `1` — small-sized items - `2` — over dimensional cargo (ODC) - `3` — dimensional cargo+ (CD+)
   - `chrtId` `integer<int64>` — Item size ID in WB systems
-  - `createdAt` `string` — Date and time the assembly order was created
+  - `createdAt` `CreatedAt`
   - `price` `integer<int64>` — The price in the currency of sale including all discounts, except WB Wallet discount, multiplied by 100. You can find a currency code in the `currencyCode`. Provided for informational purposes only
   - `finalPrice` `integer<int64>` — The sum charged to the buyer in the currency of sale including all discounts, multiplied by 100. You can find a currency code in the `currencyCode` field. Provided for informational purposes only. Use the value of the `finalPrice` field only if the response of the method for getting [seller prices and amounts charged to the buyer](https://dev.wildberries.ru/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/postV3ClickCollectOrdersFinalPrice) returned `"data": null`. In all other cases, use the value of the `originalFinalPrice` field from the response of the specified methodd
   - `convertedPrice` `integer<int64>` — The price in the currency of the seller country including all discounts, except WB Wallet discount, multiplied by 100. You can find a currency code in the `currencyCode` field. Provided for informational purposes only
@@ -75,15 +75,15 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `400`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data enriching the error
+- `message` `string`
+- `data` `object`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -97,15 +97,15 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `403`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data enriching the error
+- `message` `string`
+- `data` `object`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

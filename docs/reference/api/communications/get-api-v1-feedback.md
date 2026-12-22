@@ -58,7 +58,7 @@ GET /api/v1/feedback
     - `state` `string` — Статус: - `none` — новый - `wbRu`— отображается на сайте - `reviewRequired` — ответ проходит проверку - `rejected` — ответ отклонён
     - `editable` `boolean` — Можно ли отредактировать ответ: - `false` — нет - `true` — да
   - `state` `string` — Статус отзыва: - `none` - не обработан (новый) - `wbRu` - обработан
-  - `productDetails` `object` — Item information
+  - `productDetails` `object` — Информация о товаре
     - `nmId` `integer<int64>` — Артикул WB
     - `imtId` `integer<int64>` — ID для [объединённых](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров
     - `productName` `string` — Название товара
@@ -90,8 +90,8 @@ GET /api/v1/feedback
   - `subjectName` `string` — Название предмета
   - `parentFeedbackId` `string` — ID начального отзыва (`null`, если этот отзыв начальный)
   - `childFeedbackId` `string` — ID дополненного отзыва (`null`, если этот отзыв дополненный)
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
 
 **Структура `401`:**
@@ -99,7 +99,7 @@ GET /api/v1/feedback
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -124,17 +124,17 @@ GET /api/v1/feedback
 **Структура `422`:**
 
 - `data` `object`
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
-- `requestId` `string`
+- `requestId` `RequestId`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

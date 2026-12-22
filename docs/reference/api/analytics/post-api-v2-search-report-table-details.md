@@ -52,8 +52,8 @@ POST /api/v2/search-report/table/details
 - `positionCluster` `string` = `all` | `firstHundred` | `secondHundred` | `below` (обязательно) — Товары с какой средней позицией в поиске показывать в отчёте: - `all` — все - `firstHundred` — от 1 до 100 - `secondHundred` — от 101 до 200 - `below` — от 201 и ниже
 - `includeSubstitutedSKUs` `boolean` — Показать данные по прямым запросам с [подменным артикулом](https://seller.wildberries.ru/help-center/article/A-524)
 - `includeSearchTexts` `boolean` — Показать данные по поисковым запросам без учёта подменного артикула
-- `limit` `integer<int64>` (обязательно) — Количество товаров в ответе
-- `offset` `integer<int64>` (обязательно) — После какого элемента выдавать данные
+- `limit` `object<uint32>` (обязательно)
+- `offset` `object<uint32>` (обязательно)
 
 ## Ответы
 
@@ -109,17 +109,17 @@ POST /api/v2/search-report/table/details
 
 **Структура `400`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -132,17 +132,17 @@ POST /api/v2/search-report/table/details
 
 **Структура `403`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

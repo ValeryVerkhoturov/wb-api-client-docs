@@ -36,7 +36,7 @@ POST /api/finance/v1/sales-reports/detailed/{reportId}
 
 `application/json` — схема `FinancialReportsDetailedReportIdReq`, обязательно
 
-- `limit` `integer<int64>` — Количество строк в ответе
+- `limit` `object`
 - `rrdId` `integer<int64>` — ID строки ответа. Необходим для получения отчёта частями. Начинайте загрузку отчёта с `"rrdid":0`. В последующих запросах передавайте значение `rrdId` из последней строки предыдущего ответа. Повторяйте запрос, пока не получите ответ `204`
 - `fields` `string[]` — Список полей, которые вернутся в ответе. Если параметр не указан, возвращаются все поля
 
@@ -154,18 +154,18 @@ POST /api/finance/v1/sales-reports/detailed/{reportId}
 
 **Структура `400`:**
 
-- `status` `integer<int64>` (обязательно) — HTTP статус-код
-- `title` `string` (обязательно) — Заголовок ошибки
-- `detail` `string` (обязательно) — Детали ошибки
-- `requestId` `string` (обязательно) — ID запроса
-- `origin` `string` (обязательно) — ID внутреннего сервиса WB
+- `status` `Status` (обязательно)
+- `title` `Title` (обязательно)
+- `detail` `Detail` (обязательно)
+- `requestId` `RequestId` (обязательно)
+- `origin` `Origin` (обязательно)
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -189,18 +189,18 @@ POST /api/finance/v1/sales-reports/detailed/{reportId}
 
 **Структура `404`:**
 
-- `status` `integer<int64>` (обязательно) — HTTP статус-код
-- `title` `string` (обязательно) — Заголовок ошибки
-- `detail` `string` (обязательно) — Детали ошибки
-- `requestId` `string` (обязательно) — ID запроса
-- `origin` `string` (обязательно) — ID внутреннего сервиса WB
+- `status` `Status` (обязательно)
+- `title` `Title` (обязательно)
+- `detail` `Detail` (обязательно)
+- `requestId` `RequestId` (обязательно)
+- `origin` `Origin` (обязательно)
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

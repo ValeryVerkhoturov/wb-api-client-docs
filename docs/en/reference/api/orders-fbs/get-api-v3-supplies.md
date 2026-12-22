@@ -43,7 +43,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `isB2b` `boolean` — Indicator of a B2B sale: - `true` — B2B sale - `false` — not B2B sale - `null` — no value, no assembly orders added to the supply
   - `isPickupPointShipmentAllowed` `boolean` — Whether you can dispatch the order to a pickup point: - `false` — no - `true` — yes
   - `done` `boolean` — An indication that the supply is closed - `true` — closed - `false` — open
-  - `createdAt` `string` — Supply creation date (RFC3339)
+  - `createdAt` `string`
   - `closedAt` `string` — Supply close date (RFC3339)
   - `scanDt` `string` — Supply scan date (RFC3339). If `"scanDt":null`, the supply was not scanned
   - `name` `string` — Supply name
@@ -60,19 +60,19 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `400`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
+- `message` `string`
+- `data` `object`
 
 **Structure `401`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
+- `title` `Title`
+- `detail` `Detail`
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
-- `origin` `string` — WB internal service ID
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP status code
-- `statusText` `string` — Text of the HTTP status code
-- `timestamp` `string` — Request date and time
+- `statusText` `StatusText`
+- `timestamp` `Timestamp`
 
 **Structure `402`:**
 
@@ -82,19 +82,19 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `403`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
+- `message` `string`
+- `data` `object`
 
 **Structure `429`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
+- `title` `Title`
+- `detail` `Detail`
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
-- `origin` `string` — WB internal service ID
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP status code
-- `statusText` `string` — Text of the HTTP status code
-- `timestamp` `string` — Request date and time
+- `statusText` `StatusText`
+- `timestamp` `Timestamp`
 
 ## Call examples
 

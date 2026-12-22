@@ -30,8 +30,8 @@ The method returns acquiring expenses reports list in the [report table](https:/
 
 - `dateFrom` `string` (required) — Report start date. Date in the [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339) format. You may send date or date with time. Time could be specified in seconds or milliseconds. The time stands in Moscow time zone `UTC+3`. Examples: - `2025-06-20` - `2025-06-20T23:59:59` - `2025-06-20T00:00:00.12345` - `2025-06-25T00:00:00`
 - `dateTo` `string` (required) — Report end date. Date in the [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339) format. You may send date or date with time. Time could be specified in seconds or milliseconds. The time stands in Moscow time zone `UTC+3`. Examples: - `2025-06-20` - `2025-06-20T23:59:59` - `2025-06-20T00:00:00.12345` - `2025-06-20T00:00:00`
-- `limit` `integer<int64>` — Number of reports in the response
-- `offset` `integer<int64>` — How many results to skip. For example, with value `10`, the response will start with the 11 element
+- `limit` `object`
+- `offset` `object`
 
 ## Responses
 
@@ -57,18 +57,18 @@ The method returns acquiring expenses reports list in the [report table](https:/
 
 **Structure `400`:**
 
-- `status` `integer<int64>` (required) — HTTP status code
-- `title` `string` (required) — Error title
-- `detail` `string` (required) — Error details
-- `requestId` `string` (required) — Request ID
-- `origin` `string` (required) — WB internal service ID
+- `status` `Status` (required)
+- `title` `Title` (required)
+- `detail` `Detail` (required)
+- `requestId` `RequestId` (required)
+- `origin` `Origin` (required)
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -90,7 +90,7 @@ The method returns acquiring expenses reports list in the [report table](https:/
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

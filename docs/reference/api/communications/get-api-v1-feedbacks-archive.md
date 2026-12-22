@@ -101,24 +101,24 @@ GET /api/v1/feedbacks/archive
     - `subjectName` `string` — Название предмета
     - `parentFeedbackId` `string` — ID начального отзыва (`null`, если этот отзыв начальный)
     - `childFeedbackId` `string` — ID дополненного отзыва (`null`, если этот отзыв дополненный)
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
 
 **Структура `400`:**
 
 - `data` `object`
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
-- `requestId` `string`
+- `requestId` `RequestId`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -132,25 +132,25 @@ GET /api/v1/feedbacks/archive
 **Структура `403`:**
 
 - `data` `object`
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
-- `requestId` `string`
+- `requestId` `RequestId`
 
 **Структура `422`:**
 
 - `data` `object`
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
-- `requestId` `string`
+- `requestId` `RequestId`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

@@ -45,14 +45,14 @@ POST /api/v1/calendar/promotions/upload
 
 **Структура `400`:**
 
-- `errorText` `string` — Текст ошибки
+- `errorText` `ErrorText`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -76,14 +76,14 @@ POST /api/v1/calendar/promotions/upload
 
 **Структура `422`:**
 
-- `errorText` `string` — Текст ошибки
+- `errorText` `ErrorText`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

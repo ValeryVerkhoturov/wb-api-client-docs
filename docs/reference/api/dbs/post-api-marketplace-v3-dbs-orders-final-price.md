@@ -42,7 +42,7 @@ POST /api/marketplace/v3/dbs/orders/final-price
 
 **Структура `200`:**
 
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `RequestId`
 - `results` `api.OrderFinalPriceResult[]`
   - `orderId` `integer<int64>` — ID сборочного задания
   - `data` `object` — Данные сборочного задания. Если `"data":{}`, данные формируются. Повторите запрос позднее. Максимальное время формирования данных около 1 минуты. Если `data` отсутствует, данных по сборочному заданию не предусмотрено. Используйте данные из ответов методов: - [Получить список новых сборочных заданий](https://dev.wildberries.ru/docs/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrdersNew) - [Получить информацию о завершенных сборочных заданиях](https://dev.wildberries.ru/docs/openapi/dbs#tag/dbsAssemblyOrders/operation/getV3DbsOrders)
@@ -53,23 +53,23 @@ POST /api/marketplace/v3/dbs/orders/final-price
     - `currencyCode` `integer<ISO 4217>` — Код валюты продажи
     - `convertedCurrencyCode` `integer<ISO 4217>` — Код валюты страны продавца
   - `errors` `api.BatchErrorFinalPriceResponse[]` — Детали ошибки
-    - `code` `integer<int64>` — Код ошибки: - `404` — `NotFound` - `400` — `StatusMismatch` - `422` — `PriceNotCalculated`
+    - `code` `Code`
     - `detail` `string` — - `NotFound` — сборочное задание не найдено (`404`) - `StatusMismatch` — операция невозможна для этого статуса сборочного задания (`400`) - `PriceNotCalculated` — операция невозможна для сборочных заданий, созданных ранее 23.07.2026 (`422`)
   - `isError` `boolean` — Есть ли ошибки
 
 **Структура `400`:**
 
 - `detail` `object` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — Уникальный ID запроса
-- `title` `string` — Заголовок ошибки
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -83,16 +83,16 @@ POST /api/marketplace/v3/dbs/orders/final-price
 **Структура `403`:**
 
 - `detail` `object` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — Уникальный ID запроса
-- `title` `string` — Заголовок ошибки
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

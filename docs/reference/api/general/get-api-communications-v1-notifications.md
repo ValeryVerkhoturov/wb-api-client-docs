@@ -56,22 +56,22 @@ GET /api/communications/v1/notifications
 
 **Структура `400`:**
 
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `origin` `Origin`
 - `errors` `object[]` — Список ошибок
   - `location` `string` — Параметр запроса, вызвавший ошибку
-  - `message` `string` — Описание ошибки
+  - `message` `Message`
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — ID запроса
+- `requestId` `RequestId`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -86,7 +86,7 @@ GET /api/communications/v1/notifications
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

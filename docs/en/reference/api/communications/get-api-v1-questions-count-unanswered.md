@@ -41,8 +41,8 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 - `data` `object`
   - `countUnanswered` `integer<int64>` — Number of unanswered questions
   - `countUnansweredToday` `integer<int64>` — Number of unanswered questions for today
-- `error` `boolean` — Error presence
-- `errorText` `string` — Error description
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Additional errors
 
 **Structure `401`:**
@@ -50,7 +50,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -64,17 +64,17 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `403`:**
 
 - `data` `object`
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Additional errors
-- `requestId` `string`
+- `requestId` `RequestId`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

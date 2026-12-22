@@ -1,6 +1,6 @@
 ---
 title: "Media Campaign Statistics"
-description: "The method allows to get statistics of WB Media campaigns."
+description: "The method allows to get statistics of campaigns in the new section of the WB Media service."
 ---
 
 # Media Campaign Statistics
@@ -11,7 +11,7 @@ POST /advert/v1/media/campaigns/stats
 
 **Base URL:** `https://advert-media-api.wildberries.ru` · **Module:** [`promotion`](/en/reference/api/promotion/) · **Section:** Statistics · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/statistics/operation/postV1MediaCampaignsStats)
 
-The method allows to get statistics of [WB Media](https://cmp.wildberries.ru/media) campaigns.
+The method allows to get statistics of campaigns in the [new section](https://seller.wildberries.ru/news-v2/news-details?id=10044) of the [WB Media](https://cmp.wildberries.ru/media) service.
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
 
@@ -72,14 +72,14 @@ The method allows to get statistics of [WB Media](https://cmp.wildberries.ru/med
 
 **Structure `400`:**
 
-- `title` `string` — Error title
-- `status` `integer<int64>` — HTTP status code
-- `detail` `string` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Request ID
+- `title` `Title`
+- `status` `Status`
+- `detail` `Detail`
+- `origin` `Origin`
+- `requestId` `RequestId`
 - `errors` `object[]`
   - `location` `string` — Parameter where the error occurred
-  - `message` `string` — Error text
+  - `message` `Message`
   - `value` `object` — Value of the parameter where the error occurred
 
 **Structure `401`:**
@@ -87,7 +87,7 @@ The method allows to get statistics of [WB Media](https://cmp.wildberries.ru/med
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -99,14 +99,14 @@ The method allows to get statistics of [WB Media](https://cmp.wildberries.ru/med
 
 **Structure `422`:**
 
-- `title` `string` — Error title
-- `status` `integer<int64>` — HTTP status code
-- `detail` `string` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Request ID
+- `title` `Title`
+- `status` `Status`
+- `detail` `Detail`
+- `origin` `Origin`
+- `requestId` `RequestId`
 - `errors` `object[]`
   - `location` `string` — Parameter where the error occurred
-  - `message` `string` — Error text
+  - `message` `Message`
   - `value` `object` — Value of the parameter where the error occurred
 
 **Structure `429`:**
@@ -114,7 +114,7 @@ The method allows to get statistics of [WB Media](https://cmp.wildberries.ru/med
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

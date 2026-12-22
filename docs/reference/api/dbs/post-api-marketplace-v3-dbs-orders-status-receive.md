@@ -45,10 +45,10 @@ POST /api/marketplace/v3/dbs/orders/status/receive
 
 **Структура `200`:**
 
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `RequestId`
 - `results` `object[]`
   - `errors` `object[]` — Детали ошибки
-    - `code` `integer<int64>` — Код ошибки
+    - `code` `Code`
     - `detail` `string` — - `NotFound` — сборочное задание не найдено - `StatusMismatch` — операция невозможна для этого статуса сборочного задания - `SGTINIsNotFilled` — обязательный [код маркировки](https://dev.wildberries.ru/openapi/dbs#tag/dbsLabelIdentifiers/operation/postV3DbsOrdersMetaSgtin) не указан
   - `isError` `boolean` — Есть ли ошибки
   - `orderId` `integer<int64>` — ID сборочного задания с успешно обновлёнными данными
@@ -56,16 +56,16 @@ POST /api/marketplace/v3/dbs/orders/status/receive
 **Структура `400`:**
 
 - `detail` `object` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — Уникальный ID запроса
-- `title` `string` — Заголовок ошибки
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -79,16 +79,16 @@ POST /api/marketplace/v3/dbs/orders/status/receive
 **Структура `403`:**
 
 - `detail` `object` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — Уникальный ID запроса
-- `title` `string` — Заголовок ошибки
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

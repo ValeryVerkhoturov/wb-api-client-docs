@@ -33,8 +33,8 @@ POST /api/analytics/v1/stocks-report/seller-warehouses
 
 - `nmIds` `integer<int64>[]` — Артикулы WB
 - `chrtIds` `integer<int64>[]` — ID размеров. Используется только для указанных в массиве `nmIds` артикулов
-- `limit` `integer<int64>` — Количество строк в ответе
-- `offset` `integer<int64>` — Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+- `limit` `object<uint32>`
+- `offset` `object<uint32>`
 
 ## Ответы
 
@@ -57,21 +57,23 @@ POST /api/analytics/v1/stocks-report/seller-warehouses
     - `warehouseId` `integer<int64>` — ID склада
     - `warehouseName` `string` — Название склада
     - `regionName` `string` — Регион отгрузки
+    - `countryName` `string` — Страна отгрузки
+    - `cargoType` `string` = `XLRG` | `` — Тип товара: - `XLRG` — сверхгабаритный товар (СГТ) - `""` — другие товары, кроме СГТ
     - `quantity` `integer<int64>` — Количество товара на складе, доступное покупателям для добавления в корзину
 
 **Структура `400`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -84,17 +86,17 @@ POST /api/analytics/v1/stocks-report/seller-warehouses
 
 **Структура `403`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

@@ -45,9 +45,9 @@ GET /api/v1/supplies/{ID}/goods
 **Структура `200` — `models.GoodInSupply[]`:**
 
 - `barcode` `string` — Баркод товара
-- `vendorCode` `string` — Артикул продавца
-- `nmID` `integer<int64>` — Артикул WB
-- `needKiz` `boolean` — Нужен ли [код маркировки Честного знака](https://честныйзнак.рф/) для этого товара: - `false` — не нужен - `true` — нужен
+- `vendorCode` `VendorCode`
+- `nmID` `NmId`
+- `needKiz` `NeedKiz`
 - `tnved` `string` — Код ТНВЭД. Если `"needKiz":true`, а `"tnved":null`, нужно заполнить характеристику товара \*\*ТН ВЭД\*\* в [личном кабинете](https://seller.wildberries.ru/new-goods) или по [API](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsUpdate)
 - `techSize` `string` — Размер товара, указанный продавцом
 - `color` `string` — Цвет товара
@@ -60,18 +60,18 @@ GET /api/v1/supplies/{ID}/goods
 
 **Структура `400`:**
 
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — ID ошибки
-- `detail` `string` — Описание ошибки
-- `requestId` `string` — ID запроса
-- `origin` `string` — Сервис, вернувший ошибку
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -98,7 +98,7 @@ GET /api/v1/supplies/{ID}/goods
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

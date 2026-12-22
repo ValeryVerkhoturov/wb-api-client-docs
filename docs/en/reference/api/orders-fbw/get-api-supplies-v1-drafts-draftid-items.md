@@ -51,26 +51,26 @@ The method returns the list of items added to the supply draft.
   - `quantity` `integer<int64>` — Item quantity
   - `brandName` `string` — Brand
   - `imgSrc` `string` — Link to item image
-  - `nmId` `integer<int64>` — WB item number
+  - `nmId` `NmId`
   - `subjectName` `string` — Subcategory
-  - `techSize` `string` — Item size
+  - `techSize` `TechSize`
   - `title` `string` — Item title
-  - `vendorCode` `string` — Seller item number
+  - `vendorCode` `VendorCode`
 
 **Structure `400`:**
 
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Service name
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -94,18 +94,18 @@ The method returns the list of items added to the supply draft.
 
 **Structure `404`:**
 
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Service name
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

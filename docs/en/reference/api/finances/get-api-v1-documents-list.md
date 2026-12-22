@@ -59,18 +59,18 @@ Returns seller documents list
 
 **Structure `400`:**
 
-- `title` `string` — Error title
-- `status` `number` — HTTP status code
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — WB internal service ID
+- `title` `Title`
+- `status` `Status`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -97,7 +97,7 @@ Returns seller documents list
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

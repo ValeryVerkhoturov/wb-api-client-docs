@@ -63,9 +63,9 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `hasFilter` `boolean` — Key characteristic. Is it an important characteristic for buyers: - `true` — yes - `false` — no
   - `isVariable` `boolean` — A sign of [variable characteristic](https://dev.wildberries.ru/en/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/working-with-items#merging-and-unmerging-listings). The value marks out the characteristics by which the variations differ from each other: - `true` — item variations differ by this characteristic - `false` — item variations do not differ by this characteristic
   - `existNamedField` `boolean` — How to transfer a characteristic in requests for [creating](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload), [creating with merge](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUploadAdd), and [editing](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsUpdate) listings: - `true` — as a separate parameter in the request - `false` — in the `characteristics` array
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
-- `additionalErrors` `string` — Additional errors
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
+- `additionalErrors` `string`
 
 **Structure `400`:**
 
@@ -76,7 +76,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -84,17 +84,17 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 **Structure `403`:**
 
-- `data` `object` — Error data
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
-- `additionalErrors` `string` — Additional errors
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
+- `additionalErrors` `string`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

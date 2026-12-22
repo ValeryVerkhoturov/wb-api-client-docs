@@ -33,8 +33,8 @@ The data is updated once every 30 minutes.
 
 - `nmIds` `integer<int64>[]` — WB item numbers
 - `chrtIds` `integer<int64>[]` — Size IDs. It is used only for the item numbers specified in the `nmIds` array
-- `limit` `integer<int64>` — Number of rows in the response
-- `offset` `integer<int64>` — How many results to skip. For example, with value `10`, the response will start with the 11 element
+- `limit` `object<uint32>`
+- `offset` `object<uint32>`
 
 ## Responses
 
@@ -57,21 +57,23 @@ The data is updated once every 30 minutes.
     - `warehouseId` `integer<int64>` — Warehouse ID
     - `warehouseName` `string` — Warehouse name
     - `regionName` `string` — Dispatch region
+    - `countryName` `string` — Dispatch country
+    - `cargoType` `string` = `XLRG` | `` — Type of cargo: - `XLRG` — over dimensional cargo (ODC) - `""` — other items, except for ODC
     - `quantity` `integer<int64>` — Warehouse inventory available to buyers to add to cart
 
 **Structure `400`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Internal WB service ID
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -84,17 +86,17 @@ The data is updated once every 30 minutes.
 
 **Structure `403`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Internal WB service ID
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

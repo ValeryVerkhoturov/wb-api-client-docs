@@ -60,8 +60,8 @@ Pagination can be used.
 - `orderBy` `OrderBy`
   - `field` `string` = `openCard` | `addToCart` | `orderCount` | `orderSum` | `buyoutCount` | `buyoutSum` | `cancelCount` | `cancelSum` | `avgPrice` | `stockMpQty` | `stockWbQty` | `shareOrderPercent` | `addToWishlist` | `timeToReady` | `localizationPercent` | `wbClub.orderCount` | `wbClub.orderSum` | `wbClub.buyoutSum` | `wbClub.cancelSum` | `wbClub.buyoutCount` | `wbClub.avgPrice` | `wbClub.buyoutPercent` | `wbClub.avgOrderCountPerDay` | `wbClub.cancelCount` (required) — Sort field: - `openCard` — Click-throughs - `addToCart` — Adds-to-Cart - `orderCount` — Items ordered - `orderSum` — Total order value - `buyoutCount` — Items purchased - `buyoutSum` — Total purchase value - `cancelCount` — Items canceled and returned - `cancelSum` — Canceled and returned item value - `avgPrice` — Average item price - `stockMpQty` — Seller warehouse inventory - `stockWbQty` — WB warehouse inventory - `shareOrderPercent` — Share in revenue - `addToWishlist` — Adds-to-Favorites - `timeToReady` — Average delivery time - `localizationPercent` — Local orders within the same region - `wbClub.orderCount` — Items ordered (WB Club) - `wbClub.orderSum` — Total order value (WB Club) - `wbClub.buyoutSum` — Total purchase value (WB Club) - `wbClub.buyoutCount` — Items purchased (WB Club) - `wbClub.cancelSum` — Canceled and returned item value (WB Club) - `wbClub.avgPrice` — Average item price (WB Club) - `wbClub.buyoutPercent` — Purchase rate (WB Club) - `wbClub.avgOrderCountPerDay` — Average daily orders (WB Club) - `wbClub.cancelCount` — Items canceled and returned (WB Club)
   - `mode` `string` = `asc` | `desc` (required) — Sorting order: - `asc` — ascending - `desc` — descending
-- `limit` `integer<int64>` — Number of listings in the response
-- `offset` `integer<int64>` — How many results to skip. For example, with value `10`, the response will start with the 11 element
+- `limit` `object<uint32>`
+- `offset` `object<uint32>`
 
 ## Responses
 
@@ -250,17 +250,17 @@ Pagination can be used.
 
 **Structure `400`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — WB internal service ID
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -273,17 +273,17 @@ Pagination can be used.
 
 **Structure `403`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — WB internal service ID
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

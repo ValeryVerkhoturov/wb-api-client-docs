@@ -56,22 +56,22 @@ Available only for sellers from the Russian Federation.
 
 **Structure `400`:**
 
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `origin` `string` — WB internal service ID
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `origin` `Origin`
 - `errors` `object[]` — Errors list
   - `location` `string` — Request parameter that caused the error
-  - `message` `string` — Error description
+  - `message` `Message`
 - `code` `string` — Internal error code
-- `requestId` `string` — Request ID
+- `requestId` `RequestId`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -86,7 +86,7 @@ Available only for sellers from the Russian Federation.
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

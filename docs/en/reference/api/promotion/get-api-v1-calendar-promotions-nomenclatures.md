@@ -46,14 +46,14 @@ Not applicable for auto promos
 
 **Structure `400`:**
 
-- `errorText` `string` — Error text
+- `errorText` `ErrorText`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -77,14 +77,14 @@ Not applicable for auto promos
 
 **Structure `422`:**
 
-- `errorText` `string` — Error text
+- `errorText` `ErrorText`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

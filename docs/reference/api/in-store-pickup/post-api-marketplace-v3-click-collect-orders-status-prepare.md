@@ -43,22 +43,22 @@ POST /api/marketplace/v3/click-collect/orders/status/prepare
 
 **Структура `200`:**
 
-- `requestId` `object` — Уникальный ID запроса
+- `requestId` `RequestId`
 - `results` `object`
 
 **Структура `400`:**
 
 - `detail` `object` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — Уникальный ID запроса
-- `title` `string` — Заголовок ошибки
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -72,16 +72,16 @@ POST /api/marketplace/v3/click-collect/orders/status/prepare
 **Структура `403`:**
 
 - `detail` `object` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — Уникальный ID запроса
-- `title` `string` — Заголовок ошибки
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

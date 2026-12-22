@@ -36,7 +36,7 @@ The data is available since January 29, 2024.
 
 `application/json` — schema `FinancialReportsDetailedReportIdReq`, required
 
-- `limit` `integer<int64>` — Number of rows in the response
+- `limit` `object`
 - `rrdId` `integer<int64>` — Response row ID. Required to get the report in parts. Start report uploading with `"rrdid":0`. In subsequent requests, specify the `rrdId` value from the last row of the previous response. Repeat the request until you get `204` response
 - `fields` `string[]` — List of fields that will be returned in response. If the parameter is not specified, all fields are returned
 
@@ -154,18 +154,18 @@ The data is available since January 29, 2024.
 
 **Structure `400`:**
 
-- `status` `integer<int64>` (required) — HTTP status code
-- `title` `string` (required) — Error title
-- `detail` `string` (required) — Error details
-- `requestId` `string` (required) — Request ID
-- `origin` `string` (required) — WB internal service ID
+- `status` `Status` (required)
+- `title` `Title` (required)
+- `detail` `Detail` (required)
+- `requestId` `RequestId` (required)
+- `origin` `Origin` (required)
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -189,18 +189,18 @@ The data is available since January 29, 2024.
 
 **Structure `404`:**
 
-- `status` `integer<int64>` (required) — HTTP status code
-- `title` `string` (required) — Error title
-- `detail` `string` (required) — Error details
-- `requestId` `string` (required) — Request ID
-- `origin` `string` (required) — WB internal service ID
+- `status` `Status` (required)
+- `title` `Title` (required)
+- `detail` `Detail` (required)
+- `requestId` `RequestId` (required)
+- `origin` `Origin` (required)
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

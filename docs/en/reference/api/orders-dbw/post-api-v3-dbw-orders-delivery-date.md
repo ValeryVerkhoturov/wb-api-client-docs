@@ -55,15 +55,15 @@ Method provides information about the delivery date and time selected by the buy
 **Structure `400`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
+- `message` `string`
+- `data` `object`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -77,15 +77,15 @@ Method provides information about the delivery date and time selected by the buy
 **Structure `403`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
+- `message` `string`
+- `data` `object`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

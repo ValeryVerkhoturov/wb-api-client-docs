@@ -47,16 +47,16 @@ The method returns list of brands by subcategory ID.
   - `logoUrl` `string` — Brand logo URL
   - `name` `string` — Brand name
 - `next` `integer<int64>` — Pagination parameter. Specify this value in the request to get the next batch. If the field is missing, you received all the data
-- `total` `integer<int64>` — Total number of brands of the subcategory
+- `total` `Total`
 
 **Structure `400`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Unique request ID
+- `title` `Title`
+- `detail` `Detail`
+- `origin` `Origin`
+- `requestId` `RequestId`
 - `errors` `object[]`
-  - `message` `string` — Error text
+  - `message` `Message`
   - `location` `string` — Parameter where the error occurred
   - `value` `object` — Value of the parameter where the error occurred
 
@@ -65,7 +65,7 @@ The method returns list of brands by subcategory ID.
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -84,12 +84,12 @@ The method returns list of brands by subcategory ID.
 
 **Structure `404`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Unique request ID
+- `title` `Title`
+- `detail` `Detail`
+- `origin` `Origin`
+- `requestId` `RequestId`
 - `errors` `object[]`
-  - `message` `string` — Error text
+  - `message` `Message`
   - `location` `string` — Parameter where the error occurred
   - `value` `object` — Value of the parameter where the error occurred
 
@@ -98,7 +98,7 @@ The method returns list of brands by subcategory ID.
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

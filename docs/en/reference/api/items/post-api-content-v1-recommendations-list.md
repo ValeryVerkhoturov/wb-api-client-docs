@@ -28,7 +28,7 @@ The method returns item [recommendations](https://seller.wildberries.ru/recommen
 `application/json` — schema `GetRecomReq`, optional
 
 - `brandNames` `string[]` — Brands
-- `limit` `integer<int64>` — Number of items in the response
+- `limit` `object`
 - `next` `integer<int64>` — Cursor. The last `nmId` in the response
 - `search` `string` — Search: - by WB item number `nmId` — full match - by seller item number `vendorCode` — partial match
 - `subjectIds` `integer<int64>[]` — Subject IDs
@@ -63,17 +63,17 @@ The method returns item [recommendations](https://seller.wildberries.ru/recommen
 
 **Structure `400`:**
 
-- `requestId` `string` — Request ID
-- `origin` `string` — WB internal service ID
-- `title` `string` — Error title
-- `detail` `string` — Error details
+- `requestId` `RequestId`
+- `origin` `Origin`
+- `title` `Title`
+- `detail` `Detail`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -100,7 +100,7 @@ The method returns item [recommendations](https://seller.wildberries.ru/recommen
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

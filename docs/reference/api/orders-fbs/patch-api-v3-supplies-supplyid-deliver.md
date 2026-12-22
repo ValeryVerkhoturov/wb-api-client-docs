@@ -50,19 +50,19 @@ PATCH /api/v3/supplies/{supplyId}/deliver
 **Структура `400`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные ошибки
+- `message` `string`
+- `data` `object`
 
 **Структура `401`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
+- `title` `Title`
+- `detail` `Detail`
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP статус-код
-- `statusText` `string` — Расшифровка HTTP статус-кода
-- `timestamp` `string` — Дата и время запроса
+- `statusText` `StatusText`
+- `timestamp` `Timestamp`
 
 **Структура `402`:**
 
@@ -72,19 +72,19 @@ PATCH /api/v3/supplies/{supplyId}/deliver
 **Структура `403`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные ошибки
+- `message` `string`
+- `data` `object`
 
 **Структура `404`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные ошибки
+- `message` `string`
+- `data` `object`
 
 **Структура `409`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
+- `message` `string`
 - `data` `object` — Дополнительные данные ошибки
   - `orders` `object[]` — Сборочные задания, идентификаторы маркировки которых не прошли или ещё не завершили проверку
     - `id` `integer<int64>` — ID сборочного задания
@@ -95,14 +95,14 @@ PATCH /api/v3/supplies/{supplyId}/deliver
 
 **Структура `429`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
+- `title` `Title`
+- `detail` `Detail`
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP статус-код
-- `statusText` `string` — Расшифровка HTTP статус-кода
-- `timestamp` `string` — Дата и время запроса
+- `statusText` `StatusText`
+- `timestamp` `Timestamp`
 
 ## Примеры вызова
 

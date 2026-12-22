@@ -53,10 +53,10 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 **Structure `200`:**
 
-- `requestId` `string` — Unique request ID
+- `requestId` `RequestId`
 - `results` `api.StatusSetResponse[]`
   - `errors` `api.BatchErrorResponse[]` — Error details
-    - `code` `integer<int64>` — Error code: - `404` - `409` - `400`
+    - `code` `Code`
     - `detail` `string` — - `NotFound` — assembly order is not found - `StatusMismatch` — operation is not possible for this assembly order status - `ImeiIsNotFilled` — IMEI is not filled - `OrderNotB2B` — operation is available only for assembly orders with the B2B sale indicator `"isB2B": true` - `InvalidOriginCountryCode` — invalid country of origin code
   - `isError` `boolean` — Are there any errors
   - `orderId` `integer<int64>` — Assembly order ID with successfully set data
@@ -64,15 +64,15 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `400`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
+- `message` `string`
+- `data` `object`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -86,27 +86,27 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `403`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
+- `message` `string`
+- `data` `object`
 
 **Structure `404`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
+- `message` `string`
+- `data` `object`
 
 **Structure `409`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
+- `message` `string`
+- `data` `object`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

@@ -48,28 +48,28 @@ The method is [temporary disabled](https://dev.wildberries.ru/en/release-notes?i
 - `warehouseName` `string` — Warehouse name
 - `allowUnload` `boolean` — Availability of acceptance for deliveries of this type, see the value of the field `boxTypeID`: - `true` — available - `false` — not available
 - `boxTypeID` `integer<int64>` — Supply type ID: - `2` — Box - `5` — Monopallets - `6` — Super safe For the \*\*QR-delivery with boxes\*\* supply type the field is not returned
-- `storageCoef` `string` — Storage coefficient
+- `storageCoef` `StorageCoef`
 - `deliveryCoef` `string` — Logistic coefficient
-- `deliveryBaseLiter` `string` — Cost of logistic for the first liter
+- `deliveryBaseLiter` `DeliveryBaseLiter`
 - `deliveryAdditionalLiter` `string` — Cost of logistic for each additional liter
-- `storageBaseLiter` `string` — Storage cost: - for pallets — cost per pallet - for boxes — storage cost for the first liter
+- `storageBaseLiter` `StorageBaseLiter`
 - `storageAdditionalLiter` `string` — Storage cost for each additional liter: - for pallets — will always be `null` since the storage cost per pallet is defined in `StorageBaseLiter` - for boxes — storage cost for each additional liter
 - `isSortingCenter` `boolean` — Warehouse type: - `true` — a sorting center (SC) - `false` — regular
 
 **Structure `400`:**
 
-- `status` `integer<int64>` — HTTP status code
+- `status` `Status`
 - `title` `string` — Error ID
-- `detail` `string` — Error description
-- `requestId` `string` — Request ID
-- `origin` `string` — Service that returned the error
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -85,7 +85,7 @@ The method is [temporary disabled](https://dev.wildberries.ru/en/release-notes?i
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

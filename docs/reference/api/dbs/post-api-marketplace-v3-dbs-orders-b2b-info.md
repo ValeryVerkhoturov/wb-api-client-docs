@@ -43,31 +43,31 @@ POST /api/marketplace/v3/dbs/orders/b2b/info
 
 **Структура `200`:**
 
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `RequestId`
 - `results` `api.B2bClientInfoResponse[]`
   - `data` `api.B2bClientInfo`
     - `inn` `string` — Индивидуальный номер налогоплательщика (ИНН)
     - `kpp` `string` — Код причины постановки на учёт (КПП)
     - `orgName` `string` — Наименование организации
   - `errors` `object[]` — Детали ошибки
-    - `code` `integer<int64>` — Код ошибки
-    - `detail` `string` — Описание ошибки
+    - `code` `Code`
+    - `detail` `Detail`
   - `isError` `boolean` — Есть ли ошибки
   - `orderId` `integer<int64>` — ID сборочного задания
 
 **Структура `400`:**
 
 - `detail` `object` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — Уникальный ID запроса
-- `title` `string` — Заголовок ошибки
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -81,16 +81,16 @@ POST /api/marketplace/v3/dbs/orders/b2b/info
 **Структура `403`:**
 
 - `detail` `object` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — Уникальный ID запроса
-- `title` `string` — Заголовок ошибки
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

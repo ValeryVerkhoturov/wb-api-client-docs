@@ -43,7 +43,7 @@ GET /api/v3/supplies
   - `isB2b` `boolean` — Признак B2B-продажи: - `true` — B2B-продажа - `false` — не B2B-продажа - `null` — признак отсутствует, сборочные задания не добавлены к поставке
   - `isPickupPointShipmentAllowed` `boolean` — Можно ли отгрузить заказ на ПВЗ: - `false` — нет - `true` — да
   - `done` `boolean` — Флаг закрытия поставки: - `true` — закрыта - `false` — открыта
-  - `createdAt` `string` — Дата создания поставки (RFC3339)
+  - `createdAt` `string`
   - `closedAt` `string` — Дата закрытия поставки (RFC3339)
   - `scanDt` `string` — Дата сканирования поставки (RFC3339). Если `"scanDt":null`, поставка не сканировалась
   - `name` `string` — Наименование поставки
@@ -60,19 +60,19 @@ GET /api/v3/supplies
 **Структура `400`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные ошибки
+- `message` `string`
+- `data` `object`
 
 **Структура `401`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
+- `title` `Title`
+- `detail` `Detail`
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP статус-код
-- `statusText` `string` — Расшифровка HTTP статус-кода
-- `timestamp` `string` — Дата и время запроса
+- `statusText` `StatusText`
+- `timestamp` `Timestamp`
 
 **Структура `402`:**
 
@@ -82,19 +82,19 @@ GET /api/v3/supplies
 **Структура `403`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные ошибки
+- `message` `string`
+- `data` `object`
 
 **Структура `429`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
+- `title` `Title`
+- `detail` `Detail`
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP статус-код
-- `statusText` `string` — Расшифровка HTTP статус-кода
-- `timestamp` `string` — Дата и время запроса
+- `statusText` `StatusText`
+- `timestamp` `Timestamp`
 
 ## Примеры вызова
 

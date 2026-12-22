@@ -56,18 +56,18 @@ PATCH /adv/v0/auction/nms
 
 **Структура `400`:**
 
-- `detail` `string` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `request_id` `string` — Уникальный ID запроса
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — Заголовок ошибки
+- `detail` `Detail`
+- `origin` `Origin`
+- `request_id` `RequestId`
+- `status` `Status`
+- `title` `Title`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -89,7 +89,7 @@ PATCH /adv/v0/auction/nms
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

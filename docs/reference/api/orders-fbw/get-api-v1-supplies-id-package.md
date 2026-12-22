@@ -50,18 +50,18 @@ GET /api/v1/supplies/{ID}/package
 
 **Структура `400`:**
 
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — ID ошибки
-- `detail` `string` — Описание ошибки
-- `requestId` `string` — ID запроса
-- `origin` `string` — Сервис, вернувший ошибку
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -88,7 +88,7 @@ GET /api/v1/supplies/{ID}/package
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

@@ -28,7 +28,7 @@ POST /api/content/v1/recommendations/list
 `application/json` — схема `GetRecomReq`, необязательно
 
 - `brandNames` `string[]` — Бренды
-- `limit` `integer<int64>` — Количество товаров в ответе
+- `limit` `object`
 - `next` `integer<int64>` — Курсор. Последний `nmId` в ответе
 - `search` `string` — Поиск: - по артикулу WB `nmId` — полное совпадение - по артикулу продавца `vendorCode` — частичное совпадение
 - `subjectIds` `integer<int64>[]` — ID предметов
@@ -63,17 +63,17 @@ POST /api/content/v1/recommendations/list
 
 **Структура `400`:**
 
-- `requestId` `string` — ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
+- `requestId` `RequestId`
+- `origin` `Origin`
+- `title` `Title`
+- `detail` `Detail`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -100,7 +100,7 @@ POST /api/content/v1/recommendations/list
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

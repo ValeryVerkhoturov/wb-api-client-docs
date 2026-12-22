@@ -44,9 +44,9 @@ GET /api/v1/supplies/{ID}
 **Структура `200`:**
 
 - `phone` `string` — Телефон пользователя, создавшего поставку
-- `statusID` `integer<int64>` = `1` | `2` | `3` | `4` | `5` | `6` — ID статуса поставки: - `1` — Не запланировано - `2` — Запланировано - `3` — Отгрузка разрешена - `4` — Идёт приёмка - `5` — Принято - `6` — Отгружено на воротах
+- `statusID` `object`
 - `virtualTypeID` `integer<int64>` — ID типа виртуальной поставки. Отображается только для поставок с `"boxTypeID":0`. - `0` — Перенос остатков - `1` — Обезличка - `4` — QR-поставка - `5` — Допринято - `6` — Скан-приёмка
-- `boxTypeID` `integer<int64>` — ID типа поставки: - `0` — Без коробов (виртуальная поставка) - `1` и `2` — Короба - `5` — Монопаллеты - `6` — Суперсейф
+- `boxTypeID` `BoxTypeId`
 - `createDate` `string` — Дата и время создания поставки
 - `supplyDate` `string` — Плановая дата отгрузки поставки
 - `factDate` `string` — Дата фактической отгрузки поставки
@@ -61,7 +61,7 @@ GET /api/v1/supplies/{ID}
 - `paidAcceptanceCoefficient` `number` — Коэффициент приёмки
 - `rejectReason` `string` — Причина, по которой поставка не может быть принята
 - `supplierAssignName` `string` — Краткое название продавца
-- `storageCoef` `string` — Коэффициент хранения
+- `storageCoef` `StorageCoef`
 - `deliveryCoef` `string` — Коэффициент логистики
 - `quantity` `integer<int64>` — Добавлено в поставку/заказ, шт
 - `readyForSaleQuantity` `integer<int64>` — Поступило в продажу, шт
@@ -74,18 +74,18 @@ GET /api/v1/supplies/{ID}
 
 **Структура `400`:**
 
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — ID ошибки
-- `detail` `string` — Описание ошибки
-- `requestId` `string` — ID запроса
-- `origin` `string` — Сервис, вернувший ошибку
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -109,18 +109,18 @@ GET /api/v1/supplies/{ID}
 
 **Структура `404`:**
 
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — ID ошибки
-- `detail` `string` — Описание ошибки
-- `requestId` `string` — ID запроса
-- `origin` `string` — Сервис, вернувший ошибку
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

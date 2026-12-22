@@ -51,8 +51,8 @@ The report data is updated once every 2 hours.
 - `positionCluster` `string` = `all` | `firstHundred` | `secondHundred` | `below` (required) — Which average search position of items to display in the report: - `all` — all - `firstHundred` — from 1 to 100 - `secondHundred` — from 101 to 200 - `below` — from 201 and below
 - `includeSubstitutedSKUs` `boolean` — Show data for direct queries with [promo items](https://seller.wildberries.ru/help-center/article/A-524)
 - `includeSearchTexts` `boolean` — Show data for search queries without promo items
-- `limit` `integer<int64>` (required) — Number of items in the response
-- `offset` `integer<int64>` (required) — From which element to start outputting data
+- `limit` `object<uint32>` (required)
+- `offset` `object<uint32>` (required)
 
 ## Responses
 
@@ -108,17 +108,17 @@ The report data is updated once every 2 hours.
 
 **Structure `400`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Internal WB service ID
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -131,17 +131,17 @@ The report data is updated once every 2 hours.
 
 **Structure `403`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Internal WB service ID
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

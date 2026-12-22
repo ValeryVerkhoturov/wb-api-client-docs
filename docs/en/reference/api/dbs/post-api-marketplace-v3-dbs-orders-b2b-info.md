@@ -43,31 +43,31 @@ The method returns B2B buyers data by assembly orders ID:
 
 **Structure `200`:**
 
-- `requestId` `string` — Unique request ID
+- `requestId` `RequestId`
 - `results` `api.B2bClientInfoResponse[]`
   - `data` `api.B2bClientInfo`
     - `inn` `string` — Taxpayer Identification Number (TIN or INN in Russian)
     - `kpp` `string` — Code of Reason for Registration (CRR or KPP in Russian)
     - `orgName` `string` — Company name
   - `errors` `object[]` — Error details
-    - `code` `integer<int64>` — Error code
-    - `detail` `string` — Error description
+    - `code` `Code`
+    - `detail` `Detail`
   - `isError` `boolean` — Are there any errors
   - `orderId` `integer<int64>` — Assembly order ID
 
 **Structure `400`:**
 
 - `detail` `object` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Unique request ID
-- `title` `string` — Error title
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -81,16 +81,16 @@ The method returns B2B buyers data by assembly orders ID:
 **Structure `403`:**
 
 - `detail` `object` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Unique request ID
-- `title` `string` — Error title
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

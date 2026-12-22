@@ -52,28 +52,28 @@ The method updates, adds or delete item [recommendations](https://seller.wildber
 - `errors` `object[]` — Errors. If `"isError":true`
   - `mainNm` `string` — The `nmId` parameter value
   - `recomNm` `string` — The `recomNm` parameter value
-  - `message` `string` — Error message
+  - `message` `Message`
 
 **Structure `208`:**
 
-- `requestId` `string` — Request ID
-- `origin` `string` — WB internal service ID
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `title` `string` — Response title
-- `detail` `string` — Response details
+- `detail` `Detail`
 
 **Structure `400`:**
 
-- `requestId` `string` — Request ID
-- `origin` `string` — WB internal service ID
-- `title` `string` — Error title
-- `detail` `string` — Error details
+- `requestId` `RequestId`
+- `origin` `Origin`
+- `title` `Title`
+- `detail` `Detail`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -100,7 +100,7 @@ The method updates, adds or delete item [recommendations](https://seller.wildber
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

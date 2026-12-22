@@ -17,9 +17,9 @@ The names of the query parameters are not validated. If invalid names are sent, 
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for all **inventory** methods except for the [deleting inventory](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId) method:
 
-| Period                                                           | Limit      | Interval | Burst      |
-| ---------------------------------------------------------------- | ---------- | -------- | ---------- |
-| 1 min                                                            | 3 requests | 20 s     | 2 requests |
+| Period                                                           | Limit        | Interval | Burst       |
+| ---------------------------------------------------------------- | ------------ | -------- | ----------- |
+| 1 min                                                            | 300 requests | 200 ms   | 20 requests |
 | One request with `4XX` response codes is counted as 10 requests. |
 
 ---
@@ -51,14 +51,14 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `400`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error details
+- `message` `Detail`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -72,17 +72,17 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `403`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error details
+- `message` `Detail`
 
 **Structure `404`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error details
+- `message` `Detail`
 
 **Structure `406`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error details
+- `message` `Message`
 
 **Structure `409` — `object[]`:**
 
@@ -91,14 +91,14 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `chrtId` `integer<int64>` — Size ID
   - `amount` `integer<int64>` — Inventory
 - `code` `string` — Error code
-- `message` `string` — Error details
+- `message` `Message`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

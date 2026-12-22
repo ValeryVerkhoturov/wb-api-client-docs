@@ -50,23 +50,23 @@ GET /api/content/v2/directory/okpd
 - `data` `object[]` — Данные
   - `okpd2` `string` — Код ОКПД2
   - `description` `string` — Текстовое описание товаров, которые входят в группу
-- `error` `boolean` — Флаг наличия ошибки
-- `errorText` `string` — Текст ошибки
-- `additionalErrors` `string` — Дополнительные ошибки
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
+- `additionalErrors` `string`
 
 **Структура `400`:**
 
-- `data` `object` — Данные ошибки
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
-- `additionalErrors` `object` — Дополнительные ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
+- `additionalErrors` `object`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -74,17 +74,17 @@ GET /api/content/v2/directory/okpd
 
 **Структура `403`:**
 
-- `data` `object` — Данные ошибки
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
-- `additionalErrors` `string` — Дополнительные ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
+- `additionalErrors` `string`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

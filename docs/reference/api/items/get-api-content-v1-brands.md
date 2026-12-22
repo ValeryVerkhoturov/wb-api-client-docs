@@ -47,16 +47,16 @@ GET /api/content/v1/brands
   - `logoUrl` `string` — URL логотипа бренда
   - `name` `string` — Название бренда
 - `next` `integer<int64>` — Параметр пагинации. Укажите это значение в запросе, чтобы получить следующий пакет данных. Если поле отсутствует, вы получили все данные
-- `total` `integer<int64>` — Общее количество брендов предмета
+- `total` `Total`
 
 **Структура `400`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — Уникальный ID запроса
+- `title` `Title`
+- `detail` `Detail`
+- `origin` `Origin`
+- `requestId` `RequestId`
 - `errors` `object[]`
-  - `message` `string` — Текст ошибки
+  - `message` `Message`
   - `location` `string` — Параметр, где произошла ошибка
   - `value` `object` — Значение параметра, где произошла ошибка
 
@@ -65,7 +65,7 @@ GET /api/content/v1/brands
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -84,12 +84,12 @@ GET /api/content/v1/brands
 
 **Структура `404`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — Уникальный ID запроса
+- `title` `Title`
+- `detail` `Detail`
+- `origin` `Origin`
+- `requestId` `RequestId`
 - `errors` `object[]`
-  - `message` `string` — Текст ошибки
+  - `message` `Message`
   - `location` `string` — Параметр, где произошла ошибка
   - `value` `object` — Значение параметра, где произошла ошибка
 
@@ -98,7 +98,7 @@ GET /api/content/v1/brands
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

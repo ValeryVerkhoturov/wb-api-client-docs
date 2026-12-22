@@ -57,16 +57,16 @@ GET /content/v2/object/all
   - `parentID` `integer<int64>` — ID родительской категории
   - `subjectName` `string` — Название предмета
   - `parentName` `string` — Название родительской категории
-- `error` `boolean` — Флаг наличия ошибки
-- `errorText` `string` — Описание ошибки
-- `additionalErrors` `string` — Дополнительные ошибки
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
+- `additionalErrors` `string`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -88,7 +88,7 @@ GET /content/v2/object/all
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

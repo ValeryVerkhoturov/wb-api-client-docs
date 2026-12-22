@@ -34,8 +34,8 @@ POST /api/v1/supplies
 `application/json` — схема `models.SuppliesFiltersRequest`, обязательно
 
 - `dates` `models.DateFilterRequest[]` — Фильтр по датам
-  - `from` `string<ISO 8601>` — Дата начала периода
-  - `till` `string<ISO 8601>` — Дата окончания периода
+  - `from` `object<ISO 8601>`
+  - `till` `object<ISO 8601>`
   - `type` `string` = `factDate` | `createDate` | `supplyDate` | `updatedDate` (обязательно) — Тип дат: - `factDate` — дата фактической отгрузки поставки - `createDate` — дата создания поставки - `supplyDate` — плановая дата отгрузки поставки - `updatedDate` — дата изменения поставки
 - `statusIDs` `models.HandySupplyStatus[]` — Фильтр поставок по статусам. Возможные значения: - `1` — Не запланировано - `2` — Запланировано - `3` — Отгрузка разрешена - `4` — Идёт приёмка - `5` — Принято - `6` — Отгружено на воротах
 
@@ -59,24 +59,24 @@ POST /api/v1/supplies
 - `supplyDate` `string` — Плановая дата отгрузки поставки
 - `factDate` `string` — Дата фактической отгрузки поставки
 - `updatedDate` `string` — Дата изменения поставки
-- `statusID` `integer<int64>` = `1` | `2` | `3` | `4` | `5` | `6` — ID статуса поставки: - `1` — Не запланировано - `2` — Запланировано - `3` — Отгрузка разрешена - `4` — Идёт приёмка - `5` — Принято - `6` — Отгружено на воротах
-- `boxTypeID` `object` — ID типа поставки: - `0` — Без коробов (виртуальная поставка) - `1` и `2` — Короба - `5` — Монопаллеты - `6` — Суперсейф
+- `statusID` `object`
+- `boxTypeID` `BoxTypeId`
 - `isBoxOnPallet` `boolean` — Тип поставки — **Поштучная палета**: - `true` — да - `false` — нет Поле возвращается только при `"boxTypeID": 2`
 
 **Структура `400`:**
 
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — ID ошибки
-- `detail` `string` — Описание ошибки
-- `requestId` `string` — ID запроса
-- `origin` `string` — Сервис, вернувший ошибку
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -103,7 +103,7 @@ POST /api/v1/supplies
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

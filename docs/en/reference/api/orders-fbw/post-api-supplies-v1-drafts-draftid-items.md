@@ -58,24 +58,24 @@ The method works on the principle of atomicity:
 
 - `results` `models.DraftAddItemsResultItem[]` — List of invalid SKUs with errors
   - `error` `object` — Error detail
-    - `detail` `string` — Error details
-    - `title` `string` — Error title
+    - `detail` `Detail`
+    - `title` `Title`
   - `sku` `string` — SKU
 
 **Structure `400`:**
 
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Service name
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -99,18 +99,18 @@ The method works on the principle of atomicity:
 
 **Structure `404`:**
 
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Service name
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

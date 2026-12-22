@@ -49,10 +49,10 @@ The method provides a file or image from the message by its ID.
 **Structure `400`:**
 
 - `status` `number` — HTTP status code
-- `title` `string` — Error title
-- `origin` `string` — WB internal service ID
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
+- `title` `Title`
+- `origin` `Origin`
+- `detail` `Detail`
+- `requestId` `RequestId`
 - `error` `string` — Error text
 
 **Structure `401`:**
@@ -60,7 +60,7 @@ The method provides a file or image from the message by its ID.
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -87,7 +87,7 @@ The method provides a file or image from the message by its ID.
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -95,11 +95,11 @@ The method provides a file or image from the message by its ID.
 
 **Structure `451`:**
 
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
-- `origin` `string` — WB internal service ID
-- `detail` `string` — Error detail
-- `requestId` `string` — Request ID
+- `status` `Status`
+- `title` `Title`
+- `origin` `Origin`
+- `detail` `Detail`
+- `requestId` `RequestId`
 
 ## Call examples
 

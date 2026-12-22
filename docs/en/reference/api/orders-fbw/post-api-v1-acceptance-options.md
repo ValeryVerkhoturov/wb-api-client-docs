@@ -52,8 +52,8 @@ The method is [temporary disabled](https://dev.wildberries.ru/en/release-notes?i
 - `result` `object[]`
   - `barcode` `string` — Listing barcode
   - `error` `object` — Error data. If an error is present
-    - `title` `string` — Error ID
-    - `detail` `string` — Error description
+    - `title` `Title`
+    - `detail` `Detail`
   - `isError` `boolean` — Presence of an error: - `true` — there is an error - Field is absent — there is no error
   - `warehouses` `object[]` — Warehouses list. Will be `null` if an error is present
     - `warehouseID` `integer<int64>` — Warehouse ID. With it, you can get [information about the warehouse](https://dev.wildberries.ru/openapi/orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)
@@ -61,22 +61,22 @@ The method is [temporary disabled](https://dev.wildberries.ru/en/release-notes?i
     - `canMonopallet` `boolean` — **Monopallet** package type: - `true` — available - `false` — not available
     - `canSupersafe` `boolean` — **Super safe** package type: - `true` — available - `false` — not available
     - `isBoxOnPallet` `boolean` — **Pallet with Single Items** supply type: - `true` — available - `false` — not available
-- `requestId` `string` — Request ID if an error is present
+- `requestId` `RequestId`
 
 **Structure `400`:**
 
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error ID
-- `detail` `string` — Error description
-- `requestId` `string` — Request ID
-- `origin` `string` — Service that returned the error
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -103,7 +103,7 @@ The method is [temporary disabled](https://dev.wildberries.ru/en/release-notes?i
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

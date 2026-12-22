@@ -44,8 +44,8 @@ The report data is updated once an hour.
 - `orderBy` `OrderByItemRating` (required)
   - `field` `string` = `feedbackRating` | `feedbackCount` | `fiveStar` | `fourStar` | `threeStar` | `twoStar` | `oneStar` | `disqualified` (required) — Sorting field: - `feedbackRating` — Review-based rating - `feedbackCount` — Total reviews - `fiveStar` — 5 star reviews - `fourStar` — 4 star reviews - `threeStar` — 3 star reviews - `twoStar` — 2 star reviews - `oneStar` — 1 star reviews - `disqualified` — Excluded reviews
   - `mode` `string` = `asc` | `desc` (required) — Sorting order: - `asc` — ascending - `desc` — descending
-- `limit` `integer<int64>` — Number of items in the response
-- `offset` `integer<int64>` (required) — How many results to skip. For example, with value `10`, the response will start with the 11 element
+- `limit` `object<uint32>`
+- `offset` `object<uint32>` (required)
 
 ## Responses
 
@@ -126,17 +126,17 @@ The report data is updated once an hour.
 
 **Structure `400`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Internal WB service ID
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -149,17 +149,17 @@ The report data is updated once an hour.
 
 **Structure `403`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Internal WB service ID
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

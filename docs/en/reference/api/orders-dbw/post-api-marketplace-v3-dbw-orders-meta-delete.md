@@ -52,10 +52,10 @@ Specify the label identifiers type in the request:
 
 **Structure `200`:**
 
-- `requestId` `string` — Unique request ID. Displayed for responses with errors
+- `requestId` `RequestId`
 - `results` `object[]`
   - `errors` `object[]` — Error details
-    - `code` `integer<int64>` — Error code: - `404` - `409`
+    - `code` `Code`
     - `detail` `string` — - `NotFound` — assembly order is not found - `StatusMismatch` — operation is not possible for this assembly order status - `ImeiIsNotFilled` — IMEI is not filled
   - `isError` `boolean` — Are there any errors
   - `orderId` `integer<int64>` — Assembly order ID with successfully set data
@@ -63,15 +63,15 @@ Specify the label identifiers type in the request:
 **Structure `400`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
+- `message` `string`
+- `data` `object`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -85,15 +85,15 @@ Specify the label identifiers type in the request:
 **Structure `403`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data for the error
+- `message` `string`
+- `data` `object`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

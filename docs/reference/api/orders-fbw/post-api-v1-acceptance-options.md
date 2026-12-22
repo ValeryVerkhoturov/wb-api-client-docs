@@ -52,8 +52,8 @@ POST /api/v1/acceptance/options
 - `result` `object[]`
   - `barcode` `string` — Баркод из карточки товара
   - `error` `object` — Данные ошибки. При наличии
-    - `title` `string` — ID ошибки
-    - `detail` `string` — Описание ошибки
+    - `title` `Title`
+    - `detail` `Detail`
   - `isError` `boolean` — Наличие ошибки: - `true` — ошибка есть - Поля нет — ошибка отсутствует
   - `warehouses` `object[]` — Список складов. При наличии ошибки будет `null`
     - `warehouseID` `integer<int64>` — ID склада. По нему можно получить [информацию о складе](https://dev.wildberries.ru/openapi/orders-fbw#tag/informationForFormingSupplies/operation/getV1Warehouses)
@@ -61,22 +61,22 @@ POST /api/v1/acceptance/options
     - `canMonopallet` `boolean` — Тип упаковки **Монопаллета**: - `true` — доступен - `false` — недоступен
     - `canSupersafe` `boolean` — Тип упаковки **Суперсейф**: - `true` — доступен - `false` — недоступен
     - `isBoxOnPallet` `boolean` — Тип поставки **Поштучная палета**: - `true` — доступен - `false` — недоступен
-- `requestId` `string` — ID запроса при наличии ошибок
+- `requestId` `RequestId`
 
 **Структура `400`:**
 
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — ID ошибки
-- `detail` `string` — Описание ошибки
-- `requestId` `string` — ID запроса
-- `origin` `string` — Сервис, вернувший ошибку
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -103,7 +103,7 @@ POST /api/v1/acceptance/options
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

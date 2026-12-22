@@ -37,14 +37,14 @@ The method returns information about auto-return settings set by the seller.
 
 **Structure `401`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
+- `title` `Title`
+- `detail` `Detail`
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
-- `origin` `string` — WB internal service ID
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP status code
-- `statusText` `string` — Text of the HTTP status code
-- `timestamp` `string` — Request date and time
+- `statusText` `StatusText`
+- `timestamp` `Timestamp`
 
 **Structure `402`:**
 
@@ -64,19 +64,19 @@ The method returns information about auto-return settings set by the seller.
 
 **Structure `406`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
+- `title` `Title`
+- `detail` `Detail`
 
 **Structure `429`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
+- `title` `Title`
+- `detail` `Detail`
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
-- `origin` `string` — WB internal service ID
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP status code
-- `statusText` `string` — Text of the HTTP status code
-- `timestamp` `string` — Request date and time
+- `statusText` `StatusText`
+- `timestamp` `Timestamp`
 
 ## Call examples
 

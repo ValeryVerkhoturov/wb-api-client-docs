@@ -97,25 +97,25 @@ POST /content/v2/cards/upload/add
 
 **Структура `200`:**
 
-- `data` `object` — Данные ответа
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `object` — Дополнительные ошибки
   - один из вариантов: `object`, `string`, `object`
 
 **Структура `400`:**
 
-- `data` `object` — Данные ошибки
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
-- `additionalErrors` `object` — Дополнительные ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
+- `additionalErrors` `object`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -139,20 +139,20 @@ POST /content/v2/cards/upload/add
 
 **Структура `413`:**
 
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
+- `title` `Title`
+- `detail` `Detail`
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP статус-код
-- `statusText` `string` — Расшифровка HTTP статус-кода
+- `statusText` `StatusText`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

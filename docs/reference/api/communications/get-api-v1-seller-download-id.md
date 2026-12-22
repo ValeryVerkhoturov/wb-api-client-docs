@@ -49,10 +49,10 @@ GET /api/v1/seller/download/{id}
 **Структура `400`:**
 
 - `status` `number` — HTTP статус-код
-- `title` `string` — Заголовок ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `title` `Title`
+- `origin` `Origin`
+- `detail` `Detail`
+- `requestId` `RequestId`
 - `error` `string` — Текст ошибки
 
 **Структура `401`:**
@@ -60,7 +60,7 @@ GET /api/v1/seller/download/{id}
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -87,7 +87,7 @@ GET /api/v1/seller/download/{id}
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -95,11 +95,11 @@ GET /api/v1/seller/download/{id}
 
 **Структура `451`:**
 
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — Заголовок ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `detail` `string` — Детали ошибки
-- `requestId` `string` — ID запроса
+- `status` `Status`
+- `title` `Title`
+- `origin` `Origin`
+- `detail` `Detail`
+- `requestId` `RequestId`
 
 ## Примеры вызова
 

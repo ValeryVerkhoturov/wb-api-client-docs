@@ -1,6 +1,6 @@
 ---
 title: "Media Campaigns Number"
-description: "Method allows you to get the number of the seller media campaigns."
+description: "Method allows you to get the number of the seller media campaigns. Only for WB Media service campaigns."
 ---
 
 # Media Campaigns Number
@@ -12,6 +12,7 @@ GET /adv/v1/count
 **Base URL:** `https://advert-media-api.wildberries.ru` · **Module:** [`promotion`](/en/reference/api/promotion/) · **Section:** Media · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/media/operation/getV1Count)
 
 Method allows you to get the number of the seller media campaigns.
+Only for [WB Media](https://cmp.wildberries.ru/cmpf) service campaigns.
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
 
@@ -44,7 +45,7 @@ Method allows you to get the number of the seller media campaigns.
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -66,7 +67,7 @@ Method allows you to get the number of the seller media campaigns.
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

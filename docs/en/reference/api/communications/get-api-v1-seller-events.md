@@ -100,10 +100,10 @@ To retrieve all events:
 **Structure `400`:**
 
 - `status` `number` — HTTP status code
-- `title` `string` — Error title
-- `origin` `string` — WB internal service ID
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
+- `title` `Title`
+- `origin` `Origin`
+- `detail` `Detail`
+- `requestId` `RequestId`
 - `error` `string` — Error text
 
 **Structure `401`:**
@@ -111,7 +111,7 @@ To retrieve all events:
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -138,7 +138,7 @@ To retrieve all events:
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

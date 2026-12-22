@@ -53,15 +53,15 @@ POST /api/v3/click-collect/orders/client/identity
 **Структура `400`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные, обогащающие ошибку
+- `message` `string`
+- `data` `object`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -75,27 +75,27 @@ POST /api/v3/click-collect/orders/client/identity
 **Структура `403`:**
 
 - `code` `string` — Код ошибки
-- `message` `string` — Описание ошибки
-- `data` `object` — Дополнительные данные, обогащающие ошибку
+- `message` `string`
+- `data` `object`
 
 **Структура `404`:**
 
 - `code` `string`
 - `data` `object`
-- `message` `string`
+- `message` `Message`
 
 **Структура `409`:**
 
 - `code` `string`
 - `data` `object`
-- `message` `string`
+- `message` `Message`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

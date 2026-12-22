@@ -103,13 +103,13 @@ GET /adv/v3/fullstats
 **Структура `400`:**
 
 - `errors` `object[]`
-  - `detail` `string` — Детали ошибки
+  - `detail` `Detail`
   - `field` `string` — Параметр с ошибкой
-- `detail` `string` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `request_id` `string` — ID запроса
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — Заголовок ошибки
+- `detail` `Detail`
+- `origin` `Origin`
+- `request_id` `RequestId`
+- `status` `Status`
+- `title` `Title`
 - `type` `string` — Тип ошибки
 
 **Структура `401`:**
@@ -117,7 +117,7 @@ GET /adv/v3/fullstats
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -139,7 +139,7 @@ GET /adv/v3/fullstats
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

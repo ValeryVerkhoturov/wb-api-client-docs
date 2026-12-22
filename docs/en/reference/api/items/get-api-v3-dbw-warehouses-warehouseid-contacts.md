@@ -46,14 +46,14 @@ Only for warehouses with delivery type `3` — Delivery WB ([DBW](https://dev.wi
 **Structure `400`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error details
+- `message` `Detail`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -67,14 +67,14 @@ Only for warehouses with delivery type `3` — Delivery WB ([DBW](https://dev.wi
 **Structure `403`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error details
+- `message` `Detail`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

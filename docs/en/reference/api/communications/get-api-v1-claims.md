@@ -55,20 +55,20 @@ Returns buyers applications for item returns for the current 14 days.
   - `srid` `string` — Unique order ID for which a item claim was created
   - `origin_id_info` `string` — Result of [IMEI](https://seller.wildberries.ru/instructions/ru/ru/material/items-labeling-in-fbs#imei) verification for a return via a Wildberries pickup point. The value indicates whether the IMEI specified by the seller or scanned during acceptance at a Wildberries warehouse matches the IMEI from the buyer's application, which allows for more efficient [return application processing](https://dev.wildberries.ru/openapi/customer-communication#tag/buyersReturns/operation/patchV1Claim). Applicable only to \*\*Apple\*\* items of the `Smartphones` subject (`"subjectId":515`) with a price of 40,000 rubles and above, taking into account the seller discount ([only](https://dev.wildberries.ru/openapi/item-management#tag/pricesAndDiscounts/operation/postV2UploadTask) `price` and `discount` parameters and fields)
   - `delivery_dt` `string` — Date and time the buyer received the order
-- `total` `integer<int64>` — Number of applications matching the query parameters. Except `limit` and `offset`
+- `total` `Total`
 
 **Structure `400`:**
 
 - `title` `string` — Error ID
-- `detail` `string` — Error description
-- `requestId` `string` — Request ID
+- `detail` `Detail`
+- `requestId` `RequestId`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -95,7 +95,7 @@ Returns buyers applications for item returns for the current 14 days.
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

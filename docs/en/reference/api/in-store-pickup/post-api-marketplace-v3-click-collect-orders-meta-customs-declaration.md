@@ -51,27 +51,27 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 **Structure `200`:**
 
-- `requestId` `object` — Unique request ID
+- `requestId` `RequestId`
 - `results` `api.StatusSetCustomsDeclarationResponse[]`
   - `orderId` `integer<int64>` — Assembly order ID
   - `isError` `boolean` — Are there any errors
   - `errors` `api.BatchCustomsDeclarationErrorResponse[]` — Error details
-    - `code` `integer<int64>` — Error code: - `404` - `409` - `400`
+    - `code` `Code`
     - `detail` `string` — - `NotFound` — the assembly order is not found - `StatusMismatch` — operation is not possible for this assembly order status - `OrderNotB2B` — operation is available only for assembly orders with the B2B sale indicator `"isB2b": true` - `InvalidOriginCountryCode` — invalid country of origin code
 
 **Structure `400`:**
 
 - `detail` `object` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Unique request ID
-- `title` `string` — Error title
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -85,15 +85,15 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 **Structure `403`:**
 
 - `code` `string` — Error code
-- `message` `string` — Error description
-- `data` `object` — Additional data enriching the error
+- `message` `string`
+- `data` `object`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

@@ -48,28 +48,28 @@ GET /api/tariffs/v1/acceptance/coefficients
 - `warehouseName` `string` — Название склада
 - `allowUnload` `boolean` — Доступность приёмки для поставок данного типа, смотри значение поля `boxTypeID`: - `true` — приёмка доступна - `false` — приёмка не доступна
 - `boxTypeID` `integer<int64>` — ID типа поставки: - `2` — Короба - `5` — Монопаллеты - `6` — Суперсейф Для типа поставки \*\*QR-поставка с коробами\*\* поле не возвращается
-- `storageCoef` `string` — Коэффициент хранения
+- `storageCoef` `StorageCoef`
 - `deliveryCoef` `string` — Коэффициент логистики
-- `deliveryBaseLiter` `string` — Стоимость логистики первого литра
+- `deliveryBaseLiter` `DeliveryBaseLiter`
 - `deliveryAdditionalLiter` `string` — Стоимость логистики каждого следующего литра
-- `storageBaseLiter` `string` — Стоимость хранения: - для паллет — стоимость за одну паллету - для коробов — стоимость хранения за первый литр
+- `storageBaseLiter` `StorageBaseLiter`
 - `storageAdditionalLiter` `string` — Стоимость хранения каждого последующего литра: - для паллет — всегда будет `null`, т.к. стоимость хранения за единицу паллеты определяется в `StorageBaseLiter` - для коробов — стоимость хранения за каждый последующий литр
 - `isSortingCenter` `boolean` — Тип склада: - `true` — сортировочный центр (СЦ) - `false` — обычный
 
 **Структура `400`:**
 
-- `status` `integer<int64>` — HTTP статус-код
+- `status` `Status`
 - `title` `string` — ID ошибки
-- `detail` `string` — Описание ошибки
-- `requestId` `string` — ID запроса
-- `origin` `string` — Сервис, вернувший ошибку
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -85,7 +85,7 @@ GET /api/tariffs/v1/acceptance/coefficients
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

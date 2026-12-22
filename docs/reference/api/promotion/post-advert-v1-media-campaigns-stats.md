@@ -77,14 +77,14 @@ POST /advert/v1/media/campaigns/stats
 
 **Структура `400`:**
 
-- `title` `string` — Заголовок ошибки
-- `status` `integer<int64>` — HTTP статус-код
-- `detail` `string` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — ID запроса
+- `title` `Title`
+- `status` `Status`
+- `detail` `Detail`
+- `origin` `Origin`
+- `requestId` `RequestId`
 - `errors` `object[]`
   - `location` `string` — Параметр, где произошла ошибка
-  - `message` `string` — Текст ошибки
+  - `message` `Message`
   - `value` `object` — Значение параметра, где произошла ошибка
 
 **Структура `401`:**
@@ -92,7 +92,7 @@ POST /advert/v1/media/campaigns/stats
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -104,14 +104,14 @@ POST /advert/v1/media/campaigns/stats
 
 **Структура `422`:**
 
-- `title` `string` — Заголовок ошибки
-- `status` `integer<int64>` — HTTP статус-код
-- `detail` `string` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — ID запроса
+- `title` `Title`
+- `status` `Status`
+- `detail` `Detail`
+- `origin` `Origin`
+- `requestId` `RequestId`
 - `errors` `object[]`
   - `location` `string` — Параметр, где произошла ошибка
-  - `message` `string` — Текст ошибки
+  - `message` `Message`
   - `value` `object` — Значение параметра, где произошла ошибка
 
 **Структура `429`:**
@@ -119,7 +119,7 @@ POST /advert/v1/media/campaigns/stats
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

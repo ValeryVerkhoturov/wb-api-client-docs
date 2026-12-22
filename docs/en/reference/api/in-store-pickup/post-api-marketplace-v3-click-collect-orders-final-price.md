@@ -42,7 +42,7 @@ The method returns:
 
 **Structure `200`:**
 
-- `requestId` `string` — Unique request ID
+- `requestId` `RequestId`
 - `results` `api.OrderFinalPriceResult[]` — Response data
   - `orderId` `integer<int64>` — Assembly order ID
   - `data` `object` — Assembly order data. If `{}`, the data is being generated. Please try again later. Maximum data generation time is approximately 1 minute. If `data` absent, assembly order data is not provided. Use the data from the responses of the methods: - [Get New Assembly Orders List](https://dev.wildberries.ru/en/docs/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/getV3ClickCollectOrdersNew) - [Get Information on Completed Orders](https://dev.wildberries.ru/en/docs/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders/operation/getV3ClickCollectOrders)
@@ -53,23 +53,23 @@ The method returns:
     - `currencyCode` `integer<ISO 4217>` — Sale currency code
     - `convertedCurrencyCode` `integer<ISO 4217>` — Currency code of the seller country
   - `errors` `api.BatchErrorFinalPriceResponse[]` — Error detail
-    - `code` `integer<int64>` — Error code: - `404` — `NotFound` - `400` — `StatusMismatch` - `422` — `PriceNotCalculated`
+    - `code` `Code`
     - `detail` `string` — - `NotFound` — the assembly order is not found (`404`) - `StatusMismatch` — operation is not possible for this assembly order status (`400`) - `PriceNotCalculated` — operation is not available for assembly orders created before 23.07.2026 (`422`)
   - `isError` `boolean` — Are there any errors
 
 **Structure `400`:**
 
 - `detail` `object` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Unique request ID
-- `title` `string` — Error title
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -83,16 +83,16 @@ The method returns:
 **Structure `403`:**
 
 - `detail` `object` — Error details
-- `origin` `string` — WB internal service ID
-- `requestId` `string` — Unique request ID
-- `title` `string` — Error title
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `title` `Title`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

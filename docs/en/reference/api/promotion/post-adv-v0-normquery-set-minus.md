@@ -44,18 +44,18 @@ Sending an empty array deletes all minus phrases
 
 **Structure `400`:**
 
-- `detail` `string` — Error details
-- `origin` `string` — WB internal service ID
-- `request_id` `string` — Unique request ID
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
+- `detail` `Detail`
+- `origin` `Origin`
+- `request_id` `RequestId`
+- `status` `Status`
+- `title` `Title`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -63,18 +63,18 @@ Sending an empty array deletes all minus phrases
 
 **Structure `403`:**
 
-- `detail` `string` — Error details
-- `origin` `string` — WB internal service ID
-- `request_id` `string` — Unique request ID
-- `status` `integer<int64>` — HTTP Status Code
-- `title` `string` — Error title
+- `detail` `Detail`
+- `origin` `Origin`
+- `request_id` `RequestId`
+- `status` `Status`
+- `title` `Title`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

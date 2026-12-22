@@ -40,10 +40,10 @@ The method removes a user from the [seller users list](https://dev.wildberries.r
 
 **Structure `400`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Request ID
-- `origin` `string` — Internal service name
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `status` `number` — HTTP status code
 
 **Structure `401`:**
@@ -51,7 +51,7 @@ The method removes a user from the [seller users list](https://dev.wildberries.r
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -73,7 +73,7 @@ The method removes a user from the [seller users list](https://dev.wildberries.r
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

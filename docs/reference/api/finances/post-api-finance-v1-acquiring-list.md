@@ -30,8 +30,8 @@ POST /api/finance/v1/acquiring/list
 
 - `dateFrom` `string` (обязательно) — Начальная дата отчёта. Можно передать дату или дату со временем. Время можно указывать с точностью до секунд или миллисекунд. Дата передаётся в формате [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339), время — в часовом поясе Москва `UTC+3`. Примеры: - `2025-06-20` - `2025-06-20T23:59:59` - `2025-06-20T00:00:00.12345` - `2025-06-20T00:00:00`
 - `dateTo` `string` (обязательно) — Конечная дата отчёта. Дата в формате [RFC3339](https://datatracker.ietf.org/doc/html/rfc3339). Можно передать дату или дату со временем. Время можно указывать с точностью до секунд или миллисекунд. Время передаётся в часовом поясе Москва `UTC+3`. Примеры: - `2025-06-20` - `2025-06-20T23:59:59` - `2025-06-20T00:00:00.12345` - `2025-06-20T00:00:00`
-- `limit` `integer<int64>` — Количество отчётов в ответе
-- `offset` `integer<int64>` — Сколько элементов пропустить. Например, для значения `10` ответ начнётся с 11 элемента
+- `limit` `object`
+- `offset` `object`
 
 ## Ответы
 
@@ -57,18 +57,18 @@ POST /api/finance/v1/acquiring/list
 
 **Структура `400`:**
 
-- `status` `integer<int64>` (обязательно) — HTTP статус-код
-- `title` `string` (обязательно) — Заголовок ошибки
-- `detail` `string` (обязательно) — Детали ошибки
-- `requestId` `string` (обязательно) — ID запроса
-- `origin` `string` (обязательно) — ID внутреннего сервиса WB
+- `status` `Status` (обязательно)
+- `title` `Title` (обязательно)
+- `detail` `Detail` (обязательно)
+- `requestId` `RequestId` (обязательно)
+- `origin` `Origin` (обязательно)
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -90,7 +90,7 @@ POST /api/finance/v1/acquiring/list
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

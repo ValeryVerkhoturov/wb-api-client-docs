@@ -19,11 +19,13 @@ Possible cases:
 2. The item has dimensions and `"includeOffice":false`, then the response body will contain data on the inventory for each of the sizes without nested details by warehouse.
 3. The item has no size and `"include Office":true`, then the response body will contain details by warehouse without data on the inventory for each of the sizes.
 4. The item has no size and `"include Office":false`, then the response body will be empty.
-   `The item has no size` means the size of the item is the same and has `"techSize":"0"`. In responses of the method for getting data on [items](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts), such items have `hasSizes':false`.
 
-The data on the seller warehouses are in an aggregated form — without detailing specific warehouses — and responses contain `"regionName":"Свой склад"` or `"regionName":"Свой склад СГТ"` and `"officeName":""` in such cases.
+`The item has no size` means the size of the item is the same and has `"techSize":"0"`. In responses of the method for getting data on [items](https://dev.wildberries.ru/openapi/analytics#tag/stocksReport/operation/postV2StocksReportProductsProducts), such items have `"hasSizes":false`.
+The data returns without detailing specific warehouses:
 
-The report data is updated once every 2 hours.
+- on seller warehouses — `"regionName":"Свой склад"` or `"regionName":"Свой склад СГТ"` and `"officeName":""`
+- on PFC — `"regionName":"Склад ПФЦ"` and `"officeName":"Склад ПФЦ"`
+  The report data is updated once every 2 hours.
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
 
@@ -63,9 +65,11 @@ The report data is updated once every 2 hours.
 
 - `data` `TableSizeResponse`
   - `offices` `TableOfficeItem[]` — Set of warehouse data
-    - `regionName` `string` — [Dispatch country](https://dev.wildberries.ru/en/release-notes?id=605)
-    - `officeID` `integer<int64>` — [Warehouse ID](https://dev.wildberries.ru/en/release-notes?id=605)
-    - `officeName` `string` — [Warehouse name](https://dev.wildberries.ru/en/release-notes?id=605)
+    - `regionName` `string` — [Dispatch region](https://dev.wildberries.ru/en/release-notes?id=628)
+    - `countryName` `string` — Dispatch country
+    - `officeID` `integer<int64>` — [Warehouse ID](https://dev.wildberries.ru/en/release-notes?id=628)
+    - `officeName` `string` — [Warehouse name](https://dev.wildberries.ru/en/release-notes?id=628)
+    - `cargoType` `string` = `XLRG` | `` — Type of cargo: - `XLRG` — over dimensional cargo (ODC) - `""` — other items, except for ODC
     - `metrics` `object` — Warehouse metrics
       - `ordersCount` `integer<int64>` — Items ordered
       - `ordersSum` `integer<int64>` — Total order value
@@ -98,9 +102,11 @@ The report data is updated once every 2 hours.
     - `name` `string` — Size name
     - `chrtID` `integer<int64>` — Size ID
     - `offices` `TableOfficeItem[]` — Warehouses
-      - `regionName` `string` — [Dispatch country](https://dev.wildberries.ru/en/release-notes?id=605)
-      - `officeID` `integer<int64>` — [Warehouse ID](https://dev.wildberries.ru/en/release-notes?id=605)
-      - `officeName` `string` — [Warehouse name](https://dev.wildberries.ru/en/release-notes?id=605)
+      - `regionName` `string` — [Dispatch region](https://dev.wildberries.ru/en/release-notes?id=628)
+      - `countryName` `string` — Dispatch country
+      - `officeID` `integer<int64>` — [Warehouse ID](https://dev.wildberries.ru/en/release-notes?id=628)
+      - `officeName` `string` — [Warehouse name](https://dev.wildberries.ru/en/release-notes?id=628)
+      - `cargoType` `string` = `XLRG` | `` — Type of cargo: - `XLRG` — over dimensional cargo (ODC) - `""` — other items, except for ODC
       - `metrics` `object` — Warehouse metrics
         - `ordersCount` `integer<int64>` — Items ordered
         - `ordersSum` `integer<int64>` — Total order value
@@ -173,17 +179,17 @@ The report data is updated once every 2 hours.
 
 **Structure `400`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Internal WB service ID
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -196,17 +202,17 @@ The report data is updated once every 2 hours.
 
 **Structure `403`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Internal WB service ID
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

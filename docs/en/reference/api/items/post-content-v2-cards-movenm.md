@@ -61,9 +61,9 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 **Structure `200`:**
 
-- `data` `object` — Response data
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `object` — Any additional errors
   - one of: `object`, `string`, `object`
 
@@ -76,7 +76,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -89,9 +89,9 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 **Structure `403`:**
 
-- `data` `object` — Response data
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `object` — Any additional errors
   - one of: `object`, `string`, `object`
 
@@ -100,7 +100,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

@@ -150,7 +150,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
       - `isFullyChecked` `boolean` — - `true` — the listing is validated - `false` — the listing is not validated
       - `status` `integer<int64>` — Listing validation result: - `1` — validation passed - `2` — validation failed
       - `reason` `reasonListing`
-      - `createdAt` `string` — Listing validation date and time
+      - `createdAt` `object` — Listing validation date and time
     - `issues` `object[]` — Document issues
       - `code` `string` — Issue
       - `documentTypes` `integer<int64>[]` — Types of documents the error relates to: - `1` — Certificate of Conformity - `2` — The Correspondence Declaration - `3` — Certificate of Registration of SGR - `4` — Registration Certificate - `5` — Certificate of Registration of the Republic of Belarus - `7` — Registration of a Pesticide - `8` — Registration of an Agrochemical - `9` — Medicine Registration Certificate
@@ -168,8 +168,8 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
     - `id` `integer<int64>` — Label ID
     - `name` `string` — Label name
     - `color` `string` — Label color: - `D1CFD7` — grey - `FEE0E0` — red - `ECDAFF` — purple - `E4EAFF` — blue - `DEF1DD` — green - `FFECC7` — yellow
-  - `createdAt` `string` — Creation date and time
-  - `updatedAt` `string` — Update date and time
+  - `createdAt` `CreatedAt`
+  - `updatedAt` `UpdatedAt`
 - `cursor` `object` — Paginator
   - `updatedAt` `string` — Date and time for the next listing page
   - `nmID` `integer<int64>` — WB item number for the next listing page
@@ -177,17 +177,17 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 **Structure `400`:**
 
-- `data` `object` — Error data
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
-- `additionalErrors` `object` — Additional errors
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
+- `additionalErrors` `object`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -200,17 +200,17 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 **Structure `403`:**
 
-- `data` `object` — Error data
-- `error` `boolean` — Error flag
-- `errorText` `string` — Error description
-- `additionalErrors` `string` — Additional errors
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
+- `additionalErrors` `string`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

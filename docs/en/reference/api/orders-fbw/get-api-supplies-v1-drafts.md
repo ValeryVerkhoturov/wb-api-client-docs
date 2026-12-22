@@ -45,29 +45,29 @@ The method returns a list of supply drafts
 
 **Structure `200`:**
 
-- `total` `integer<int64>` — Total number of drafts
+- `total` `Total`
 - `drafts` `models.DraftItem[]` — Drafts list
-  - `draftId` `string` — Draft ID
+  - `draftId` `DraftId`
   - `phone` `string` — Phone number of the user that created the draft
-  - `createdAt` `string<ISO 8601>` — Date and time the draft was created
-  - `updatedAt` `string<ISO 8601>` — Date and time the draft was updated
+  - `createdAt` `object<ISO 8601>`
+  - `updatedAt` `object<ISO 8601>`
   - `skuQuantity` `integer<int64>` — SKU quantity
   - `itemQuantity` `integer<int64>` — Item quantity
 
 **Structure `400`:**
 
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Service name
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -94,7 +94,7 @@ The method returns a list of supply drafts
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

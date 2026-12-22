@@ -49,29 +49,29 @@ POST /api/v2/upload/task
 - `data` `object` — Данные ответа
   - `id` `integer<int64>` — ID загрузки
   - `alreadyExists` `boolean` — Флаг дублирования загрузки: `true` — такая загрузка уже есть
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Структура `208`:**
 
 - `data` `object` — Данные ответа
   - `id` `integer<int64>` — ID загрузки
   - `alreadyExists` `boolean` — Флаг дублирования загрузки: `true` — такая загрузка уже есть
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Структура `400`:**
 
-- `data` `object` — Данные ошибки
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -84,28 +84,28 @@ POST /api/v2/upload/task
 
 **Структура `403`:**
 
-- `data` `object` — Данные ошибки
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Структура `409`:**
 
-- `data` `object` — Данные ошибки
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Структура `422`:**
 
-- `data` `object` — Данные ошибки
-- `error` `boolean` — Флаг ошибки
-- `errorText` `string` — Описание ошибки
+- `data` `object`
+- `error` `fieldsErrors_Error`
+- `errorText` `ErrorText`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

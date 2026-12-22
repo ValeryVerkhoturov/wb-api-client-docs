@@ -50,26 +50,26 @@ The method sets wholesale discounts for B2B.
 
 **Structure `208`:**
 
-- `status` `integer<int64>` (required) — HTTP status code
+- `status` `Status` (required)
 - `title` `string` (required) — Response title
-- `detail` `string` (required) — Response details
-- `requestId` `string` (required) — Request ID
-- `origin` `string` (required) — WB internal service ID
+- `detail` `Detail` (required)
+- `requestId` `RequestId` (required)
+- `origin` `Origin` (required)
 
 **Structure `400`:**
 
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Request ID
-- `origin` `string` — WB internal service ID
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -82,18 +82,18 @@ The method sets wholesale discounts for B2B.
 
 **Structure `403`:**
 
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Request ID
-- `origin` `string` — WB internal service ID
+- `status` `Status`
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

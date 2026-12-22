@@ -1,6 +1,6 @@
 ---
 title: "Media Campaign Statistics"
-description: "The deprecated method will be disabled on February 15."
+description: "Only for WB Media service campaigns. The deprecated method will be disabled on February 15."
 ---
 
 # Media Campaign Statistics
@@ -11,6 +11,7 @@ POST /adv/v1/stats
 
 **Base URL:** `https://advert-media-api.wildberries.ru` · **Module:** [`promotion`](/en/reference/api/promotion/) · **Section:** Statistics · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/statistics/operation/postV1Stats)
 
+Only for [WB Media](https://cmp.wildberries.ru/cmpf) service campaigns.
 The deprecated method will be disabled on [February 15](https://dev.wildberries.ru/en/release-notes?id=621).
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
@@ -51,7 +52,7 @@ The deprecated method will be disabled on [February 15](https://dev.wildberries.
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -73,7 +74,7 @@ The deprecated method will be disabled on [February 15](https://dev.wildberries.
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

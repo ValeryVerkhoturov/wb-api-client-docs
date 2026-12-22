@@ -13,9 +13,11 @@ POST /api/v2/stocks-report/offices
 
 Forms a dataset for inventory by warehouses.
 
-The data on the seller warehouses are in an aggregated form — without detailing specific warehouses — and responses contain `"regionName":"Свой склад"` or `"regionName":"Свой склад СГТ"` and `"offices":[]` in such cases.
+The data returns without detailing specific warehouses:
 
-The report data is updated once every 2 hours.
+- on seller warehouses — `"regionName":"Свой склад"` or `"regionName":"Свой склад СГТ"` and `"offices":[]`
+- on PFC — `"regionName":"Склад ПФЦ"` and `"offices":[]`
+  The report data is updated once every 2 hours.
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account:
 
@@ -55,7 +57,8 @@ The report data is updated once every 2 hours.
 
 - `data` `TableDispatchOfficeResponse`
   - `regions` `TableDispatchOfficeItem[]` — Set of data on dispatch regions
-    - `regionName` `string` — [Dispatch country](https://dev.wildberries.ru/release-notes?id=605)
+    - `regionName` `string` — [Dispatch region](https://dev.wildberries.ru/release-notes?id=628)
+    - `countryName` `string` — Dispatch country
     - `metrics` `object` — Metrics by region
       - `stockCount` `integer<int64>` — Current inventory
       - `stockSum` `integer<int64>` — Current inventory value
@@ -64,9 +67,10 @@ The report data is updated once every 2 hours.
         - `hours` `integer<int32>` — Number of hours
       - `toClientCount` `integer<int64>` — On the way to buyer
       - `fromClientCount` `integer<int64>` — On the way from buyer
-    - `offices` `object[]` — [Warehouse data](https://dev.wildberries.ru/en/release-notes?id=605)
-      - `officeID` `integer<int64>` — [Warehouse ID](https://dev.wildberries.ru/en/release-notes?id=605)
-      - `officeName` `string` — [Warehouse name](https://dev.wildberries.ru/en/release-notes?id=605)
+    - `offices` `object[]` — [Warehouse data](https://dev.wildberries.ru/en/release-notes?id=628)
+      - `officeID` `integer<int64>` — [Warehouse ID](https://dev.wildberries.ru/en/release-notes?id=628)
+      - `officeName` `string` — [Warehouse name](https://dev.wildberries.ru/en/release-notes?id=628)
+      - `cargoType` `string` = `XLRG` | `` — Type of cargo: - `XLRG` — over dimensional cargo (ODC) - `""` — other items, except for ODC
       - `metrics` `object` — Warehouse metrics
         - `stockCount` `integer<int64>` — Current inventory
         - `stockSum` `integer<int64>` — Current inventory value
@@ -81,17 +85,17 @@ The report data is updated once every 2 hours.
 
 **Structure `400`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Internal WB service ID
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `401`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -104,17 +108,17 @@ The report data is updated once every 2 hours.
 
 **Structure `403`:**
 
-- `title` `string` — Error title
-- `detail` `string` — Error details
-- `requestId` `string` — Unique request ID
-- `origin` `string` — Internal WB service ID
+- `title` `Title`
+- `detail` `Detail`
+- `requestId` `RequestId`
+- `origin` `Origin`
 
 **Structure `429`:**
 
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code

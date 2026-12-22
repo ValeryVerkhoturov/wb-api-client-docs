@@ -53,26 +53,26 @@ POST /api/feedbacks/v1/pins
   - `pinOn` `string` = `nm` | `imt` — Место закрепления отзыва: - `nm` — карточка товара - `imt` — группа [объединённых](https://dev.wildberries.ru/knowledge-base/articles/019d49a4-1320-71bb-9dac-8ba07e7177ce/rabota-s-tovarami#obuedinenie-i-razuedinenie-kartochek-tovarov) карточек товаров
   - `isErrors` `boolean` — Есть ли ошибки
   - `errors` `openapi.ResultErr[]` — Детали ошибок
-    - `origin` `string` — ID внутреннего сервиса WB
-    - `detail` `string` — Детали ошибки
-    - `requestId` `string` — ID запроса
+    - `origin` `Origin`
+    - `detail` `Detail`
+    - `requestId` `RequestId`
     - `status` `string` = `feedbackNotFound` | `itemNotFound` | `feedbackMismatch` | `itemNoImages` | `feedbackExcluded` | `imtNotDisplayed` | `globalLimitReached` | `unitLimitReached` | `tariffRestriction` | `subscriptionRestriction` | `alreadyPinned` | `bodyNotValid` — Статус
-    - `title` `string` — Заголовок ошибки
+    - `title` `Title`
 
 **Структура `400`:**
 
-- `detail` `string` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — ID запроса
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — Заголовок ошибки
+- `detail` `Detail`
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `status` `Status`
+- `title` `Title`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -85,18 +85,18 @@ POST /api/feedbacks/v1/pins
 
 **Структура `403`:**
 
-- `detail` `string` — Детали ошибки
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — ID запроса
-- `status` `integer<int64>` — HTTP статус-код
-- `title` `string` — Заголовок ошибки
+- `detail` `Detail`
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `status` `Status`
+- `title` `Title`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

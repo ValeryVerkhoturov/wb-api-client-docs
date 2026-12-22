@@ -49,24 +49,24 @@ POST /api/v1/feedbacks/order/return
 **Структура `200`:**
 
 - `data` `object`
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
 
 **Структура `400`:**
 
 - `data` `object`
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
-- `requestId` `string`
+- `requestId` `RequestId`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -91,17 +91,17 @@ POST /api/v1/feedbacks/order/return
 **Структура `422`:**
 
 - `data` `object`
-- `error` `boolean` — Есть ли ошибка
-- `errorText` `string` — Описание ошибки
+- `error` `Error`
+- `errorText` `ErrorText`
 - `additionalErrors` `string[]` — Дополнительные ошибки
-- `requestId` `string`
+- `requestId` `RequestId`
 
 **Структура `429`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

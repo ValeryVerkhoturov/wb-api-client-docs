@@ -48,7 +48,7 @@ GET /api/marketplace/v3/fbs/orders/archive
 - `orders` `v3.ArchiveOrder[]` — Архивные сборочные задания
   - `cargoType` `string` — Тип товара: - `mgt` — малогабаритный товар (МГТ) - `sgt` — сверхгабаритный товар (СГТ) - `kgtPlus` — крупногабаритный товар (КГТ+)
   - `colorCode` `string` — Код цвета для колеруемых товаров
-  - `createdAt` `string` — Дата создания заказа
+  - `createdAt` `CreatedAt`
   - `crossBorder` `object` — Информация о трансграничной поставке
     - `parcel` `string` — ID посылки
   - `crossBorderType` `string` — Тип сборочного задания: - `local` — внутренняя поставка - `crossBorder` — трансграничная поставка
@@ -83,22 +83,22 @@ GET /api/marketplace/v3/fbs/orders/archive
 **Структура `400`:**
 
 - `code` `string` — Код ошибки
-- `detail` `string` — Детали ошибки
+- `detail` `Detail`
 - `errors` `object[]` — Информация об ошибке
   - `location` `string` — Параметр, где произошла ошибка
-  - `message` `string` — Текст ошибки
+  - `message` `Message`
   - `value` `object` — Значение параметра, где произошла ошибка
-- `origin` `string` — ID внутреннего сервиса WB
-- `requestId` `string` — Уникальный ID запроса
-- `status` `integer<int64>` — HTTP статус-код ответа
-- `title` `string` — Заголовок ошибки
+- `origin` `Origin`
+- `requestId` `RequestId`
+- `status` `Status`
+- `title` `Title`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -118,7 +118,7 @@ GET /api/marketplace/v3/fbs/orders/archive
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

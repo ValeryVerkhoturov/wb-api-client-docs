@@ -52,28 +52,28 @@ POST /api/content/v1/recommendations/set
 - `errors` `object[]` — Ошибки. При `"isError":true`
   - `mainNm` `string` — Значение параметра `nmId`
   - `recomNm` `string` — Значение параметра `recomNm`
-  - `message` `string` — Сообщение об ошибке
+  - `message` `Message`
 
 **Структура `208`:**
 
-- `requestId` `string` — ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
+- `requestId` `RequestId`
+- `origin` `Origin`
 - `title` `string` — Заголовок ответа
-- `detail` `string` — Детали ответа
+- `detail` `Detail`
 
 **Структура `400`:**
 
-- `requestId` `string` — ID запроса
-- `origin` `string` — ID внутреннего сервиса WB
-- `title` `string` — Заголовок ошибки
-- `detail` `string` — Детали ошибки
+- `requestId` `RequestId`
+- `origin` `Origin`
+- `title` `Title`
+- `detail` `Detail`
 
 **Структура `401`:**
 
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода
@@ -100,7 +100,7 @@ POST /api/content/v1/recommendations/set
 - `title` `string` — Заголовок ошибки
 - `detail` `string` — Детали ошибки
 - `code` `string` — Внутренний код ошибки
-- `requestId` `string` — Уникальный ID запроса
+- `requestId` `string` — ID запроса
 - `origin` `string` — ID внутреннего сервиса WB
 - `status` `number` — HTTP статус-код
 - `statusText` `string` — Расшифровка HTTP статус-кода

@@ -103,13 +103,13 @@ The deprecated method will be disabled on [February 8](https://dev.wildberries.r
 **Structure `400`:**
 
 - `errors` `object[]`
-  - `detail` `string` — Error details
+  - `detail` `Detail`
   - `field` `string` — Parameter with error
-- `detail` `string` — Error details
-- `origin` `string` — WB internal service ID
-- `request_id` `string` — Request ID
-- `status` `integer<int64>` — HTTP status code
-- `title` `string` — Error title
+- `detail` `Detail`
+- `origin` `Origin`
+- `request_id` `RequestId`
+- `status` `Status`
+- `title` `Title`
 - `type` `string` — Error type
 
 **Structure `401`:**
@@ -117,7 +117,7 @@ The deprecated method will be disabled on [February 8](https://dev.wildberries.r
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
@@ -139,7 +139,7 @@ The deprecated method will be disabled on [February 8](https://dev.wildberries.r
 - `title` `string` — Error title
 - `detail` `string` — Error details
 - `code` `string` — Internal error code
-- `requestId` `string` — Unique request ID
+- `requestId` `string` — Request ID
 - `origin` `string` — WB internal service ID
 - `status` `number` — HTTP status code
 - `statusText` `string` — Text of the HTTP status code
