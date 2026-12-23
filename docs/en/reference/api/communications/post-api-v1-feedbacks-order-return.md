@@ -1,6 +1,6 @@
 ---
 title: "Return Item by Feedback ID"
-description: "The method allows requesting a return for a item for which a feedback has been left."
+description: "The method allows requesting a return for an item for which a feedback has been left."
 ---
 
 # Return Item by Feedback ID
@@ -11,7 +11,7 @@ POST /api/v1/feedbacks/order/return
 
 **Base URL:** `https://feedbacks-api.wildberries.ru` · **Module:** [`communications`](/en/reference/api/communications/) · **Section:** Feedbacks · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/customer-communication#tag/feedbacks/operation/postV1FeedbacksOrderReturn)
 
-The method allows requesting a return for a item for which a feedback has been left.
+The method allows requesting a return for an item for which a feedback has been left.
 
 Return is available for feedbacks with `"isAbleReturnProductOrders": true`
 

@@ -39,10 +39,13 @@ POST /content/v2/get/cards/trash
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов категории **Контент**:
 
-| Период               | Лимит        | Интервал | Всплеск    |
-| -------------------- | ------------ | -------- | ---------- |
-| 1 мин                | 100 запросов | 600 мс   | 5 запросов |
-| Исключение — методы: |
+| Период | Лимит        | Интервал | Всплеск    |
+| ------ | ------------ | -------- | ---------- |
+| 1 мин  | 100 запросов | 600 мс   | 5 запросов |
+
+---
+
+Исключение — методы:
 
 - [создания карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUpload)
 - [создания карточек товаров с присоединением](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/postV2CardsUploadAdd)

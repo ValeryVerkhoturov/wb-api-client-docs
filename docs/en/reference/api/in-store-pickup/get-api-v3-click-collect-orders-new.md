@@ -58,7 +58,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `currencyCode` `integer<ISO 4217>` — Sale currency code
   - `convertedCurrencyCode` `integer<ISO 4217>` — Seller country currency code
   - `cargoType` `integer<int64>` = `1` | `2` | `3` — Type of cargo: - `1` — small-sized items - `2` — over dimensional cargo (ODC) - `3` — dimensional cargo+ (CD+)
-  - `isZeroOrder` `boolean` — Indicator of an order for a item with zero inventory: - `false` — the order is made for a item with a non-zero inventory - `true` — the order is made for a item with zero inventory. Such an order can be canceled without a cancellation fee
+  - `isZeroOrder` `boolean` — Indicator of an order for an item with zero inventory: - `false` — the order is made for an item with a non-zero inventory - `true` — the order is made for an item with zero inventory. Such an order can be canceled without a cancellation fee
   - `tireService` `boolean` — Whether the buyer indicated that he needs a tire service: - `false` — no, tire service is not needed - `true` — yes, tire service is needed
   - `options` `object` — Order options
     - `isB2b` `boolean` — Indicator of a B2B sale: - `false` — not B2B sale - `true` — B2B sale

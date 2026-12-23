@@ -1,6 +1,6 @@
 ---
 title: "Add Item to the Promo"
-description: "Creates a item upload for the promo. The upload status can be checked using separate methods. Not applicable for auto promos"
+description: "Creates an item upload for the promo. The upload status can be checked using separate methods. Not applicable for auto promos"
 ---
 
 # Add Item to the Promo
@@ -11,7 +11,7 @@ POST /api/v1/calendar/promotions/upload
 
 **Base URL:** `https://dp-calendar-api.wildberries.ru` · **Module:** [`promotion`](/en/reference/api/promotion/) · **Section:** Promo Calendar · [Specification doc ↗](https://dev.wildberries.ru/en/docs/openapi/promotion#tag/promoCalendar/operation/postV1CalendarPromotionsUpload)
 
-Creates a item upload for the promo.
+Creates an item upload for the promo.
 The upload status can be checked using [separate methods](https://dev.wildberries.ru/openapi/item-management#tag/pricesAndDiscounts/operation/getV2HistoryTasks).
 Not applicable for auto promos
 

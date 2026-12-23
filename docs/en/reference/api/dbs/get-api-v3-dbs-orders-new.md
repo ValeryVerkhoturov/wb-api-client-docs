@@ -65,7 +65,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `currencyCode` `integer<ISO 4217>` — Sale currency code
   - `convertedCurrencyCode` `integer<ISO 4217>` — Currency code of the seller country
   - `cargoType` `integer<int64>` = `1` | `2` | `3` — Type of cargo: - `1` — small-sized items - `2` — over dimensional cargo (ODC) - `3` — dimensional cargo+ (CD+)
-  - `isZeroOrder` `boolean` — Indicator of an order for a item with zero inventory: - `false` — the order is made for a item with a non-zero inventory - `true` — the order is made for a item with zero inventory. Such an order can be canceled without a cancellation fee
+  - `isZeroOrder` `boolean` — Indicator of an order for an item with zero inventory: - `false` — the order is made for an item with a non-zero inventory - `true` — the order is made for an item with zero inventory. Such an order can be canceled without a cancellation fee
   - `wbStickerId` `integer<int64>` — Sticker ID. Only displayed for orders to pickup point
 
 **Structure `401`:**

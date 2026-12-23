@@ -74,7 +74,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `finalPrice` `integer<int64>` — The sum charged to the buyer in the currency of sale including all discounts, multiplied by 100. You can find a currency code in the `currencyCode` field. Provided for informational purposes only. Use the value of the `finalPrice` field only if the response of the method for getting [seller prices and amounts charged to the buyer](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders/operation/postV3DbsOrdersFinalPrice) returned `"data": null`. In all other cases, use the value of the `originalFinalPrice` field from the response of the same method
   - `cargoType` `integer<int64>` = `1` | `2` | `3` — Type of cargo: - `1` — small-sized items - `2` — over dimensional cargo (ODC) - `3` — dimensional cargo+ (CD+)
   - `comment` `string` — Buyer comment
-  - `isZeroOrder` `boolean` — Indicator of an order for a item with zero inventory: - `false` — the order is made for a item with a non-zero inventory - `true` — the order is made for a item with zero inventory. Such an order can be canceled without a cancellation fee
+  - `isZeroOrder` `boolean` — Indicator of an order for an item with zero inventory: - `false` — the order is made for an item with a non-zero inventory - `true` — the order is made for an item with zero inventory. Such an order can be canceled without a cancellation fee
   - `wbStickerId` `integer<int64>` — Sticker ID. Only displayed for orders to pickup point
 
 **Structure `400`:**

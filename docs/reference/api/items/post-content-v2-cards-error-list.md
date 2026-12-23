@@ -44,9 +44,9 @@ POST /content/v2/cards/error/list
 - [получения лимитов карточек товаров](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/getV2CardsLimits)
 - [получения несозданных карточек товаров с ошибками](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsErrorList)
 
-| Период | Лимит      | Интервал | Всплеск    |
-| ------ | ---------- | -------- | ---------- |
-| 1 мин  | 8 запросов | 7500 мс  | 5 запросов |
+| Период | Лимит       | Интервал | Всплеск    |
+| ------ | ----------- | -------- | ---------- |
+| 1 мин  | 10 запросов | 6 сек    | 5 запросов |
 
 ---
 

@@ -75,7 +75,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `cargoType` `integer<int64>` = `1` | `2` | `3` — Type of cargo: - `1` — small-sized items - `2` — over dimensional cargo (ODC) - `3` — dimensional cargo+ (CD+)
   - `crossBorderType` `integer<int32>` = `0` | `1` — Assembly order type: - `0` — Non-Cross-Border - `1` — Cross-Border
   - `comment` `string` — Buyer's comment
-  - `isZeroOrder` `boolean` — Indicator of an order for a item with zero inventory: - `false` — the order is made for a item with a non-zero inventory - `true` — the order is made for a item with zero inventory. Such an order can be canceled without a cancellation fee
+  - `isZeroOrder` `boolean` — Indicator of an order for an item with zero inventory: - `false` — the order is made for an item with a non-zero inventory - `true` — the order is made for an item with zero inventory. Such an order can be canceled without a cancellation fee
   - `trackNumber` `string` — Track number for Cross-Border
   - `isPickupPointShipmentAllowed` `boolean` — Not used
   - `options` `object` — Order options

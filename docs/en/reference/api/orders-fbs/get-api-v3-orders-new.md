@@ -49,7 +49,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `sellerDate` `string` — The date when [it is necessary to dispatch](https://seller.wildberries.ru/instructions/ru/ru/material/packing-and-delivery-of-oversized-items-in-fbs) the over dimensional items (ODC) to the warehouse. Time zone — UTC+3. The field is displayed for assembly orders with `ODC` items, `cargoType: 2`
   - `salePrice` `integer<int64>` — Seller price in the currency of sale, including seller discount, except the WB Club discount, multiplied by 100
   - `requiredMeta` `string[]` — List of label identifiers need to be added to the assembly order to tranfer a supply with this assembly order to the delivery
-  - `optionalMeta` `string[]` — List of label identifiers that can to be added to the assembly order. A supply with the assembly order without these label identifiers can be transferred to the delivery, but label identifiers may be required, for example, when a customer returns a item
+  - `optionalMeta` `string[]` — List of label identifiers that can to be added to the assembly order. A supply with the assembly order without these label identifiers can be transferred to the delivery, but label identifiers may be required, for example, when a customer returns an item
   - `deliveryType` `string` = `fbs` — Delivery type: - `fbs` — Fulfillment By Seller (FBS)
   - `comment` `string` — Buyer's comment
   - `scanPrice` `number<uint32>` — Acceptance price in kopecks. Displayed after the actual acceptance of the order. For this method will `null` always be returned
@@ -74,7 +74,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `convertedCurrencyCode` `integer<ISO 4217>` — Currency code of the seller country
   - `cargoType` `integer<int64>` = `1` | `2` | `3` — Type of cargo: - `1` — small-sized items - `2` — over dimensional cargo (ODC) - `3` — dimensional cargo+ (CD+)
   - `crossBorderType` `integer<int32>` = `0` | `1` — Assembly order type: - `0` — Non-Cross-Border - `1` — Cross-Border
-  - `isZeroOrder` `boolean` — Indicator of an order for a item with zero inventory: - `false` — the order is made for a item with a non-zero inventory - `true` — the order is made for a item with zero inventory. Such an order can be canceled without a cancellation fee
+  - `isZeroOrder` `boolean` — Indicator of an order for an item with zero inventory: - `false` — the order is made for an item with a non-zero inventory - `true` — the order is made for an item with zero inventory. Such an order can be canceled without a cancellation fee
   - `isPickupPointShipmentAllowed` `boolean` — Whether you can dispatch the order to a pickup point: - `false` — no - `true` — yes
   - `options` `object` — Order options
     - `isB2B` `boolean` — Indicator of a B2B sale: - `false` — not B2B sale - `true` — B2B sale

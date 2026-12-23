@@ -60,7 +60,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `currencyCode` `integer<ISO 4217>` — Sale currency code
   - `convertedCurrencyCode` `integer<ISO 4217>` — Seller country currency code
   - `id` `integer<int64>` — Assembly order ID
-  - `isZeroOrder` `boolean` — Indicator of an order for a item with zero inventory: - `false` — the order is made for a item with a non-zero inventory - `true` — the order is made for a item with zero inventory. Such an order can be canceled without a cancellation fee
+  - `isZeroOrder` `boolean` — Indicator of an order for an item with zero inventory: - `false` — the order is made for an item with a non-zero inventory - `true` — the order is made for an item with zero inventory. Such an order can be canceled without a cancellation fee
   - `nmId` `integer<int64>` — WB item number
   - `orderCode` `string` — Unique buyer order ID
   - `payMode` `string` — Pay mode: - `prepaid` — prepaid - `postpaid` — postpaid - `unknown` — unknown

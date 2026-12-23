@@ -44,9 +44,9 @@ To delete listing from the errors list, repeat the request for creating or creat
 - [getting limits for the listings](https://dev.wildberries.ru/openapi/item-management#tag/listingItems/operation/getV2CardsLimits)
 - [getting failed listings with errors](https://dev.wildberries.ru/openapi/item-management#tag/listings/operation/postV2CardsErrorList)
 
-| Period | Limit      | Interval | Burst      |
-| ------ | ---------- | -------- | ---------- |
-| 1 min  | 8 requests | 7500 ms  | 5 requests |
+| Period | Limit       | Interval | Burst      |
+| ------ | ----------- | -------- | ---------- |
+| 1 min  | 10 requests | 6 s      | 5 requests |
 
 ---
 
