@@ -17,9 +17,9 @@ The names of the query parameters are not validated. If invalid names are sent, 
 
 [Request limit](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Rate-Limits) per one seller account for all **inventory** methods except for the [deleting inventory](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId) method:
 
-| Period                                                           | Limit      | Interval | Burst      |
-| ---------------------------------------------------------------- | ---------- | -------- | ---------- |
-| 1 min                                                            | 3 requests | 20 s     | 2 requests |
+| Period                                                           | Limit        | Interval | Burst      |
+| ---------------------------------------------------------------- | ------------ | -------- | ---------- |
+| 1 min                                                            | 300 requests | 200 ms   | 2 requests |
 | One request with `4XX` response codes is counted as 10 requests. |
 
 ---
@@ -140,7 +140,7 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v11/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v12/items"
 )
 
 cfg := wbitems.NewConfiguration()

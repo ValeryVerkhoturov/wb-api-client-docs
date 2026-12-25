@@ -46,7 +46,7 @@ The method allows to get statistics of campaigns in the [new section](https://se
   - `clicks` `integer<int64>` — Number of clicks
   - `ctr` `number<double>` — Click-through rate — the ratio of clicks to displays, %
   - `reach` `integer<int64>` — Number of unique users who saw the ad
-  - `sum` `string` — Expenses, ₽
+  - `sum` `string` — The total amount of costs in rubles. Includes promo bonuses: 1 promo bonus equals ₽1
   - `currency` `string<ISO 4217>` — Currency
   - `cpc` `string` — Cost per click, ₽
   - `cpm` `string` — Cost per 1000 impressions, ₽. Returns for CPM campaigns
@@ -156,7 +156,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v11/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v12/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

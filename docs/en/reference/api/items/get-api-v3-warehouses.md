@@ -36,11 +36,12 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
 
 **Structure `200` — `Warehouse[]`:**
 
-- `name` `string` — Name
-- `officeId` `integer<int64>` — Office ID
-- `id` `integer<int64>` — ID
+- `name` `string` — Warehouse name
+- `officeId` `integer<int64>` — WB office ID
+- `storeId` `integer<int64>` — Warehouse internal technical ID
+- `id` `integer<int64>` — Warehouse ID
 - `cargoType` `integer<int64>` = `1` | `2` | `3` — The type of items: - `1` — small-sized items - `2` — over dimensional cargo (ODC) - `3` — dimensional cargo+ (CD+)
-- `deliveryType` `integer<int64>` = `1` | `2` | `3` | `5` | `6` — The type of deliveries: - `1` — Fulfillment By Seller (FBS) - `2` — Delivery By Seller (DBS) - `3` — Delivery WB (DBW) - `5` — In-Store Pickup (C&C) - `6` — Express Delivery By Seller (EDBS)
+- `deliveryType` `integer<int64>` = `1` | `2` | `3` | `5` | `6` — The type of delivery: - `1` — Fulfillment By Seller (FBS) - `2` — Delivery By Seller (DBS) - `3` — Delivery WB (DBW) - `5` — In-Store Pickup (C&C) - `6` — Express Delivery By Seller (EDBS)
 - `isDeleting` `boolean` — Warehouse is being deleted: - `false` — no - `true` — yes After deletion, the warehouse will disappear from the list
 - `isProcessing` `boolean` — Warehouse is being updated: - `false` — no - `true` — yes, update and deletion of inventory is not available Data update may take several minutes
 
@@ -112,7 +113,7 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v11/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v12/items"
 )
 
 cfg := wbitems.NewConfiguration()

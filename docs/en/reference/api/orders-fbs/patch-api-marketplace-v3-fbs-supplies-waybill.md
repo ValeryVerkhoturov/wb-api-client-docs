@@ -55,7 +55,7 @@ Available only for sellers from the Russian Federation.
 **Structure `200`:**
 
 - `results` `UpdatedSuppliesWaybill[]`
-  - `error` `object` — Error processing the request for the supply. Possible errors: - `400 IncorrectRequestBody`: - incorrect supply ID - destination warehouse is not located in the Russian Federation - `404 NotFound` — supply not found - `404 LogisticsWaybillNotFound` — waybill not found - `409 SupplyAlreadyScanned` — the supply or its shipping units have already been scanned at the dispatch point - `409 SupplyShippingRequired` — the supply dispatch point is not specified - `409 UnsuitableShippingType` — the dispatch method is not specified or the dispatch method is not `transportCompany` - `409 WaybillUUIDIsProcessing` — the electronic waybill is currently being processed - `409 WaybillUUIDNotSpecified` — supply waybill is not specified - `409 WaybillUUIDAlreadyUsedInSupply` — this waybill is already used in the supply - `409 WaybillUUIDAlreadyUsed` — this waybill is used by another seller - `409 LogisticsConsignorTitleNotFound` — the waybill Title 1 not found - `409 LogisticsCargoNotFound` — shipping unit information was not found in the waybill Title 1 - `409 LogisticsMixedPackageTareTypes` — multiple cargo location types are specified in the waybill Title 1
+  - `error` `object` — Error processing the request for the supply. Possible errors: - `400 IncorrectRequestBody`: - incorrect supply ID - destination warehouse is not located in the Russian Federation - `404 NotFound` — supply not found - `409 LogisticsWaybillNotFound` — waybill not found - `409 SupplyAlreadyScanned` — the supply or its shipping units have already been scanned at the dispatch point - `409 SupplyShippingRequired` — the supply dispatch point is not specified - `409 UnsuitableShippingType` — the dispatch method is not specified or the dispatch method is not `transportCompany` - `409 WaybillUUIDIsProcessing` — the electronic waybill is currently being processed - `409 WaybillUUIDNotSpecified` — supply waybill is not specified - `409 WaybillUUIDAlreadyUsedInSupply` — this waybill is already used in the supply - `409 WaybillUUIDAlreadyUsed` — this waybill is used by another seller - `409 LogisticsConsignorTitleNotFound` — the waybill Title 1 not found - `409 LogisticsCargoNotFound` — shipping unit information was not found in the waybill Title 1 - `409 LogisticsMixedPackageTareTypes` — multiple cargo location types are specified in the waybill Title 1
     - `code` `integer<int64>` — Error code
     - `detail` `string` — Additional error data
   - `success` `boolean` — Whether the request was processed successfully for this supply. Can only be `true`
@@ -136,7 +136,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v11/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v12/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

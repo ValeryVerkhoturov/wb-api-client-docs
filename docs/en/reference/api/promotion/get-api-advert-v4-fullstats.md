@@ -57,7 +57,7 @@ For campaigns in statuses `7`, `9` and `11`.
   - `clicks` `integer<int64>` — Number of clicks. Only for `"conversionType":"direct"`
   - `ctr` `number<double>` — Click-through rate — the ratio of clicks to displays, %
   - `cpc` `number<double>` — Cost per click in the base units of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency
-  - `sum` `number<double>` — Costs in the base units of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency. Only for `"conversionType":"direct"`
+  - `sum` `number<double>` — Costs in the base units of the [seller account](https://cmp.wildberries.ru/campaigns/finances) currency. Only for `"conversionType":"direct"`. May differ from the actual costs in the [cost history](https://dev.wildberries.ru/openapi/promotion#tag/finances/operation/getV1Upd)
   - `atbs` `integer<int64>` — Number of item added to the cart
   - `orders` `integer<int64>` — Number of orders
   - `cr` `number<double>` — The ratio of the number of orders to the total number of clicks
@@ -143,7 +143,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v11/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v12/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

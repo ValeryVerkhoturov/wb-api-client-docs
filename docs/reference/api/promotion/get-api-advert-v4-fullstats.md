@@ -57,7 +57,7 @@ GET /api/advert/v4/fullstats
   - `clicks` `integer<int64>` — Количество кликов. Только для `"conversionType":"direct"`
   - `ctr` `number<double>` — Кликабельность — отношение числа кликов к количеству показов, %
   - `cpc` `number<double>` — Стоимость клика в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances)
-  - `sum` `number<double>` — Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `"conversionType":"direct"`
+  - `sum` `number<double>` — Затраты в базовых единицах валюты [профиля продавца](https://cmp.wildberries.ru/campaigns/finances). Только для `"conversionType":"direct"`. Может отличаться от фактических списаний в методе получения [истории затрат](https://dev.wildberries.ru/openapi/promotion#tag/finances/operation/getV1Upd)
   - `atbs` `integer<int64>` — Сколько раз товар добавили в корзину
   - `orders` `integer<int64>` — Количество заказов
   - `cr` `number<double>` — Отношение количества заказов к общему количеству кликов
@@ -143,7 +143,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v11/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v12/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

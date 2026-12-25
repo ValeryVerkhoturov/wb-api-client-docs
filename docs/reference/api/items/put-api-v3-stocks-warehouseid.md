@@ -17,9 +17,9 @@ PUT /api/v3/stocks/{warehouseId}
 
 [Лимит запросов](https://dev.wildberries.ru/openapi/api-information#tag/introduction/Limity-zaprosov) на один профиль продавца для всех методов **остатков на складах продавца** кроме метода [удаления остатков](https://dev.wildberries.ru/openapi/item-management#tag/sellerWarehousesInventory/operation/deleteV3StocksWarehouseId):
 
-| Период | Лимит        | Интервал | Всплеск     |
-| ------ | ------------ | -------- | ----------- |
-| 1 мин  | 300 запросов | 200 мс   | 20 запросов |
+| Период | Лимит        | Интервал | Всплеск   |
+| ------ | ------------ | -------- | --------- |
+| 1 мин  | 300 запросов | 200 мс   | 2 запроса |
 
 ---
 
@@ -143,7 +143,7 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v11/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v12/items"
 )
 
 cfg := wbitems.NewConfiguration()

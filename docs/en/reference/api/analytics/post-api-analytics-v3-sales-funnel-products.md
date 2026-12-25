@@ -145,7 +145,7 @@ Pagination can be used.
             - …
           - `cartToOrderPercent` `integer<int>` — Conversion to order. What percentage of visitors who added the item to the cart, placed an order, %
             - …
-          - `buyoutPercent` `integer<int>` — Buyout Percentage. Percentage of visitors who ordered a item and successfully completed the purchase. Excludes items still in transit to the buyer, %
+          - `buyoutPercent` `integer<int>` — Buyout Percentage. Percentage of visitors who ordered an item and successfully completed the purchase. Excludes items still in transit to the buyer, %
             - …
       - `past` `object`
         - `period` `object`
@@ -197,7 +197,7 @@ Pagination can be used.
             - …
           - `cartToOrderPercent` `integer<int>` — Conversion to order. What percentage of visitors who added the item to the cart, placed an order, %
             - …
-          - `buyoutPercent` `integer<int>` — Buyout Percentage. Percentage of visitors who ordered a item and successfully completed the purchase. Excludes items still in transit to the buyer, %
+          - `buyoutPercent` `integer<int>` — Buyout Percentage. Percentage of visitors who ordered an item and successfully completed the purchase. Excludes items still in transit to the buyer, %
             - …
       - `comparison` `object`
         - `openCountDynamic` `integer<int>` — Dynamics of click-throughs
@@ -244,7 +244,7 @@ Pagination can be used.
             - …
           - `cartToOrderPercent` `integer<int>` — Conversion to order. What percentage of visitors who added the item to the cart, placed an order, %
             - …
-          - `buyoutPercent` `integer<int>` — Buyout Percentage. Percentage of visitors who ordered a item and successfully completed the purchase. Excludes items still in transit to the buyer, %
+          - `buyoutPercent` `integer<int>` — Buyout Percentage. Percentage of visitors who ordered an item and successfully completed the purchase. Excludes items still in transit to the buyer, %
             - …
   - `currency` `Currency`
 
@@ -325,7 +325,7 @@ import (
 	"context"
 	"fmt"
 
-	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v11/analytics"
+	wbanalytics "github.com/ValeryVerkhoturov/wb-api-client-go/v12/analytics"
 )
 
 cfg := wbanalytics.NewConfiguration()

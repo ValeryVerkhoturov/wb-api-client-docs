@@ -56,7 +56,7 @@ ID ЭТрН нужно указать до [передачи поставки в
 **Структура `200`:**
 
 - `results` `UpdatedSuppliesWaybill[]`
-  - `error` `object` — Ошибка обработки запроса для поставки. Возможные варианты ошибок: - `400 IncorrectRequestBody`: - некорректный ID поставки - склад назначения находится не в РФ - `404 NotFound` — поставка не найдена - `404 LogisticsWaybillNotFound` — ЭТрН не найдена - `409 SupplyAlreadyScanned` — поставка или её грузоместа уже отсканированы в пункте отгрузки - `409 SupplyShippingRequired` — не указан пункт отгрузки поставки - `409 UnsuitableShippingType` — не указан способ доставки либо способ доставки не `transportCompany` - `409 WaybillUUIDIsProcessing` — ЭТрН находится в обработке - `409 WaybillUUIDNotSpecified` — не указана ЭТрН поставки - `409 WaybillUUIDAlreadyUsedInSupply` — эта ЭТрН уже используется в поставке - `409 WaybillUUIDAlreadyUsed` — эта ЭТрН используется другим продавцом - `409 LogisticsConsignorTitleNotFound` — не найден титул 1 ЭТрН - `409 LogisticsCargoNotFound` — не найдена информация о грузоместах в титуле 1 ЭТрН - `409 LogisticsMixedPackageTareTypes` — в титуле 1 ЭТрН указано несколько типов грузомест
+  - `error` `object` — Ошибка обработки запроса для поставки. Возможные варианты ошибок: - `400 IncorrectRequestBody`: - некорректный ID поставки - склад назначения находится не в РФ - `404 NotFound` — поставка не найдена - `409 LogisticsWaybillNotFound` — ЭТрН не найдена - `409 SupplyAlreadyScanned` — поставка или её грузоместа уже отсканированы в пункте отгрузки - `409 SupplyShippingRequired` — не указан пункт отгрузки поставки - `409 UnsuitableShippingType` — не указан способ доставки либо способ доставки не `transportCompany` - `409 WaybillUUIDIsProcessing` — ЭТрН находится в обработке - `409 WaybillUUIDNotSpecified` — не указана ЭТрН поставки - `409 WaybillUUIDAlreadyUsedInSupply` — эта ЭТрН уже используется в поставке - `409 WaybillUUIDAlreadyUsed` — эта ЭТрН используется другим продавцом - `409 LogisticsConsignorTitleNotFound` — не найден титул 1 ЭТрН - `409 LogisticsCargoNotFound` — не найдена информация о грузоместах в титуле 1 ЭТрН - `409 LogisticsMixedPackageTareTypes` — в титуле 1 ЭТрН указано несколько типов грузомест
     - `code` `integer<int64>` — Код ошибки
     - `detail` `string` — Дополнительная информация об ошибке
   - `success` `boolean` — Успешна ли обработка запроса для данной поставки. Может быть только `true`
@@ -137,7 +137,7 @@ import (
 	"context"
 	"fmt"
 
-	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v11/orders_fbs"
+	wbordersfbs "github.com/ValeryVerkhoturov/wb-api-client-go/v12/orders_fbs"
 )
 
 cfg := wbordersfbs.NewConfiguration()

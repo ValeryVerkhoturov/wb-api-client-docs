@@ -51,7 +51,7 @@ POST /advert/v1/media/campaigns/stats
   - `clicks` `integer<int64>` — Количество кликов
   - `ctr` `number<double>` — Кликабельность — отношение числа кликов к количеству показов, %
   - `reach` `integer<int64>` — Количество уникальных пользователей, увидевших рекламу
-  - `sum` `string` — Затраты, ₽
+  - `sum` `string` — Сумма затрат в рублях. Включает промо-бонусы — 1 промо-бонус равен 1₽
   - `currency` `string<ISO 4217>` — Валюта
   - `cpc` `string` — Стоимость клика, ₽
   - `cpm` `string` — Стоимость за 1000 показов, ₽. Возвращается для кампаний с оплатой CPM
@@ -161,7 +161,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v11/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v12/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()
