@@ -122,7 +122,7 @@ POST /content/v2/get/cards/list
   - `video` `string` — URL видео
   - `wholesale` `object` — B2B-продажа
     - `enabled` `boolean` — Предназначен ли товар для продажи только B2B-покупателям: - `true` — товар предназначен для продажи только B2B-покупателям - `false` — товар предназначен для продажи B2B и B2C-покупателям
-    - `quantum` `number<uint64>` — Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enable":true`
+    - `quantum` `number<uint64>` — Минимальное количество единиц товара в одной корзине B2B-покупателя. Только при `"enabled":true`
   - `dimensions` `object` — Габариты и вес товара c упаковкой, см и кг
     - `length` `integer<int64>` — Длина, см
     - `width` `integer<int64>` — Ширина, см
@@ -253,7 +253,7 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v12/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v13/items"
 )
 
 cfg := wbitems.NewConfiguration()

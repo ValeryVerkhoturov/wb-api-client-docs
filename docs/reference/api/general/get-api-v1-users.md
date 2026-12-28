@@ -150,7 +150,7 @@ import (
 	"context"
 	"fmt"
 
-	wbgeneral "github.com/ValeryVerkhoturov/wb-api-client-go/v12/general"
+	wbgeneral "github.com/ValeryVerkhoturov/wb-api-client-go/v13/general"
 )
 
 cfg := wbgeneral.NewConfiguration()

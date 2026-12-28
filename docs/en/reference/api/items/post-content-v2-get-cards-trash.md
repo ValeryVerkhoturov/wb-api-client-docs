@@ -102,7 +102,7 @@ In [Sandbox](https://dev.wildberries.ru/en/sandbox) — maximum of 1 request per
   - `video` `string` — Video URL
   - `wholesale` `object` — B2B sale
     - `enabled` `boolean` — Is the item intended for sale only to B2B buyers: - `true` — the item is intended for sale only to B2B buyers - `false` — the item is intended for sale to B2B and B2C buyers
-    - `quantum` `number<uint64>` — Minimum number of items in one cart of B2B buyer. Only when `"enable":true`
+    - `quantum` `number<uint64>` — Minimum number of items in one cart of B2B buyer. Only when `"enabled":true`
   - `sizes` `object[]` — Item sizes
     - `chrtID` `integer<int64>` — Size ID
     - `techSize` `string` — Item size (eg S, M, L, XL, 42, 42-43)
@@ -202,7 +202,7 @@ import (
 	"context"
 	"fmt"
 
-	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v12/items"
+	wbitems "github.com/ValeryVerkhoturov/wb-api-client-go/v13/items"
 )
 
 cfg := wbitems.NewConfiguration()

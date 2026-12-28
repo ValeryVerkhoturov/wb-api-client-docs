@@ -152,7 +152,7 @@ import (
 	"context"
 	"fmt"
 
-	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v12/promotion"
+	wbpromotion "github.com/ValeryVerkhoturov/wb-api-client-go/v13/promotion"
 )
 
 cfg := wbpromotion.NewConfiguration()

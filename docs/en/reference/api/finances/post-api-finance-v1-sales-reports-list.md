@@ -55,13 +55,13 @@ The list contains data since January 29, 2024.
 - `dateTo` `string` — Reporting period end date
 - `createDate` `string` — Report date
 - `currency` `string` — Report currency
-- `reportType` `integer<int64>` = `1` | `2` — Report type: - `1` — general - `2` — by purchase
+- `reportType` `integer<int64>` = `1` | `2` — Report type: - `1` — general - `2` — by purchase
 - `retailAmountSum` `string` — Sales
 - `forPaySum` `string` — Net revenue
 - `avgSalePercent` `number` — Agreed discount (%)
-- `deliveryServiceSum` `string` — Logistics cost
+- `deliveryServiceSum` `string` — Delivery cost
 - `paidStorageSum` `string` — Storage cost
-- `paidAcceptanceSum` `string` — Acceptance cost
+- `paidAcceptanceSum` `string` — Processing cost
 - `deductionSum` `string` — Other deductions and payments
 - `penaltySum` `string` — Total penalties
 - `additionalPaymentSum` `string` — WB fee adjustment
@@ -69,6 +69,7 @@ The list contains data since January 29, 2024.
 - `cashbackDiscountSum` `string` — Loyalty Program discount compensation
 - `cashbackCommissionChangeSum` `string` — Loyalty Program participation cost
 - `paymentSchedule` `string` — One-time payment period change
+- `agencyVatSum` `string` — Tax agent VAT withholding
 - `bankPaymentSum` `string` — Total
 
 **Structure `400`:**
@@ -148,7 +149,7 @@ import (
 	"context"
 	"fmt"
 
-	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v12/finances"
+	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v13/finances"
 )
 
 cfg := wbfinances.NewConfiguration()

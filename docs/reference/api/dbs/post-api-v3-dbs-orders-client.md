@@ -136,7 +136,7 @@ import (
 	"context"
 	"fmt"
 
-	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v12/dbs"
+	wbdbs "github.com/ValeryVerkhoturov/wb-api-client-go/v13/dbs"
 )
 
 cfg := wbdbs.NewConfiguration()

@@ -121,7 +121,7 @@ POST /api/finance/v1/sales-reports/detailed/{reportId}
 - `rebillLogisticOrg` `string` — Организатор перевозки
 - `paidStorage` `string` — Хранение
 - `deduction` `string` — Удержания
-- `paidAcceptance` `string` — Операции на приёмке
+- `paidAcceptance` `string` — Операции при приёмке
 - `orderId` `integer<int64>` — ID сборочного задания
 - `kiz` `string` — Код маркировки [Честного знака](https://честныйзнак.рф)
 - `isB2b` `boolean` — Признак B2B-продажи
@@ -141,7 +141,6 @@ POST /api/finance/v1/sales-reports/detailed/{reportId}
 - `salePricePromocodeDiscountPrc` `number` — Скидка за промокод, %
 - `articleSubstitution` `string` — ID подменного артикула
 - `salePriceAffiliatedDiscountPrc` `number` — Скидка по подменному артикулу, %
-- `agencyVat` `number` — Удержание Агентского НДС, %. Только для продавцов из Кыргызстана
 - `salePriceWholesaleDiscountPrc` `number` — Оптовая скидка для бизнеса, %
 - `b2bCustomerTin` `string` — ИНН B2B-покупателя
 - `paidWithSocialCertificate` `boolean` — Оплата социальным сертификатом
@@ -149,6 +148,7 @@ POST /api/finance/v1/sales-reports/detailed/{reportId}
 - `buyerTaxRegistrationReasonCode` `string` — КПП B2B-покупателя
 - `utdUcdNumber` `string` — Номер УПД или УКД
 - `utdUcdDate` `string` — Дата УПД или УКД
+- `agencyVatAmount` `string` — Удержание Агентского НДС
 - `orderUid` `string` — ID корзины заказа — транзакции. Заказы в одной корзине покупателя будут иметь одинаковый `orderUid`
 - `srid` `string` — ID заказа. В ответах методов сборочных заданий [FBS](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders), [DBW](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders), [DBS](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders) и [Самовывоз](https://dev.wildberries.ru/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) `srid` равен `rid`
 
@@ -242,7 +242,7 @@ import (
 	"context"
 	"fmt"
 
-	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v12/finances"
+	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v13/finances"
 )
 
 cfg := wbfinances.NewConfiguration()

@@ -55,20 +55,21 @@ POST /api/finance/v1/sales-reports/list
 - `dateTo` `string` — Дата конца отчётного периода
 - `createDate` `string` — Дата формирования отчёта
 - `currency` `string` — Валюта отчёта
-- `reportType` `integer<int64>` = `1` | `2` — Тип отчёта: - `1` — основной - `2` — по выкупам
+- `reportType` `integer<int64>` = `1` | `2` — Тип отчёта: - `1` — основной - `2` — по выкупам
 - `retailAmountSum` `string` — Продажа
 - `forPaySum` `string` — К перечислению за товар
 - `avgSalePercent` `number` — Согласованная скидка, %
 - `deliveryServiceSum` `string` — Стоимость доставки
 - `paidStorageSum` `string` — Стоимость хранения
-- `paidAcceptanceSum` `string` — Стоимость операций при приёмке
+- `paidAcceptanceSum` `string` — Стоимость обработки товара
 - `deductionSum` `string` — Прочие удержания/выплаты
 - `penaltySum` `string` — Общая сумма штрафов
 - `additionalPaymentSum` `string` — Корректировка Вознаграждения Wildberries (ВВ)
 - `cashbackAmountSum` `string` — Сумма баллов, удержанных по программе лояльности
-- `cashbackDiscountSum` `string` — Компенсация скидки по программе лояльности
+- `cashbackDiscountSum` `string` — В том числе Компенсация скидки по программе лояльности
 - `cashbackCommissionChangeSum` `string` — Стоимость участия в программе лояльности
 - `paymentSchedule` `string` — Разовое изменение срока перечисления денежных средств
+- `agencyVatSum` `string` — Удержание Агентского НДС
 - `bankPaymentSum` `string` — Итого к оплате
 
 **Структура `400`:**
@@ -148,7 +149,7 @@ import (
 	"context"
 	"fmt"
 
-	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v12/finances"
+	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v13/finances"
 )
 
 cfg := wbfinances.NewConfiguration()

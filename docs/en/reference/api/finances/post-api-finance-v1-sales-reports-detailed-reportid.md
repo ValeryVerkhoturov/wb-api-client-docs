@@ -121,7 +121,7 @@ The data is available since January 29, 2024.
 - `rebillLogisticOrg` `string` — Carrier
 - `paidStorage` `string` — Storage
 - `deduction` `string` — Deductions/payments
-- `paidAcceptance` `string` — Acceptance expenses
+- `paidAcceptance` `string` — Acceptance
 - `orderId` `integer<int64>` — Assembly order ID
 - `kiz` `string` — Labeling code [Chestny ZNAK](https://chestnyznak.ru/en)
 - `isB2b` `boolean` — B2B sale
@@ -141,7 +141,6 @@ The data is available since January 29, 2024.
 - `salePricePromocodeDiscountPrc` `number` — Promo code discount (%)
 - `articleSubstitution` `string` — Promo item number ID
 - `salePriceAffiliatedDiscountPrc` `number` — Promo item number discount (%)
-- `agencyVat` `number` — Tax agent VAT withholding (%). Only for sellers from Kyrgyzstan
 - `salePriceWholesaleDiscountPrc` `number` — Wholesale discount for businesses (%)
 - `b2bCustomerTin` `string` — Taxpayer identification number of B2B buyer
 - `paidWithSocialCertificate` `boolean` — Paid with social voucher
@@ -149,6 +148,7 @@ The data is available since January 29, 2024.
 - `buyerTaxRegistrationReasonCode` `string` — Tax registration reason code of B2B-buyer
 - `utdUcdNumber` `string` — Universal transfer or adjustment document number
 - `utdUcdDate` `string` — Universal transfer or adjustment document date
+- `agencyVatAmount` `string` — Tax agent VAT withholding
 - `orderUid` `string` — Cart ID. Orders in the same buyer's cart will have the same `orderUid`
 - `srid` `string` — Order ID. In the responses of the [FBS](https://dev.wildberries.ru/openapi/orders-fbs#tag/fbsAssemblyOrders), [DBW](https://dev.wildberries.ru/openapi/orders-dbw#tag/dbwAssemblyOrders), [DBS](https://dev.wildberries.ru/openapi/dbs#tag/dbsAssemblyOrders), and [In-Store Pickup](https://dev.wildberries.ru/openapi/in-store-pickup#tag/inStorePickupAssemblyOrders) assembly order methods, `srid` is `rid`
 
@@ -242,7 +242,7 @@ import (
 	"context"
 	"fmt"
 
-	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v12/finances"
+	wbfinances "github.com/ValeryVerkhoturov/wb-api-client-go/v13/finances"
 )
 
 cfg := wbfinances.NewConfiguration()
